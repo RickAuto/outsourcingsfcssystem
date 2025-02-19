@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="ATSDeploySystem.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="ATSDeploySystem_WebserverGetWipData_WS_WIP" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://w1sprod02.wneweb.com.cn:8005/WS_ERP/WS_WIP.asmx</Value>
+    </Setting>
+    <Setting Name="ATSDeploySystem_PPIDMOTest_ATS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/ATS.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

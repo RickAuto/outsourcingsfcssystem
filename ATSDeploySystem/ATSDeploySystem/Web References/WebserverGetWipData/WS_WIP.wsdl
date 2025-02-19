@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMOList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMOListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMOListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAssetEmpForERP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="employee_number" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAssetEmpForERPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetAssetEmpForERPResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNAssetEmp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="owner" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNAssetEmpResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetNAssetEmpResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpFromERP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="employee_number" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEmpFromERPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetEmpFromERPResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="org_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_Mo_Release_Date">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ORG_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Release_Date" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_Mo_Release_DateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_Mo_Release_DateResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_GIB_Packing">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Invoice_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DN_no" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="P_date_F" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="P_date_T" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_GIB_PackingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_GIB_PackingResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMOListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMOList" />
+  </wsdl:message>
+  <wsdl:message name="GetMOListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMOListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAssetEmpForERPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAssetEmpForERP" />
+  </wsdl:message>
+  <wsdl:message name="GetAssetEmpForERPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAssetEmpForERPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNAssetEmpSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNAssetEmp" />
+  </wsdl:message>
+  <wsdl:message name="GetNAssetEmpSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNAssetEmpResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpFromERPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEmpFromERP" />
+  </wsdl:message>
+  <wsdl:message name="GetEmpFromERPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEmpFromERPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMOSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMO" />
+  </wsdl:message>
+  <wsdl:message name="GetMOSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMOResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_Mo_Release_DateSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_Mo_Release_Date" />
+  </wsdl:message>
+  <wsdl:message name="Get_Mo_Release_DateSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_Mo_Release_DateResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_GIB_PackingSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_GIB_Packing" />
+  </wsdl:message>
+  <wsdl:message name="Get_GIB_PackingSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_GIB_PackingResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WS_WIPSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMOList">
+      <wsdl:input message="tns:GetMOListSoapIn" />
+      <wsdl:output message="tns:GetMOListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssetEmpForERP">
+      <wsdl:input message="tns:GetAssetEmpForERPSoapIn" />
+      <wsdl:output message="tns:GetAssetEmpForERPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNAssetEmp">
+      <wsdl:input message="tns:GetNAssetEmpSoapIn" />
+      <wsdl:output message="tns:GetNAssetEmpSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpFromERP">
+      <wsdl:input message="tns:GetEmpFromERPSoapIn" />
+      <wsdl:output message="tns:GetEmpFromERPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMO">
+      <wsdl:input message="tns:GetMOSoapIn" />
+      <wsdl:output message="tns:GetMOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_Mo_Release_Date">
+      <wsdl:input message="tns:Get_Mo_Release_DateSoapIn" />
+      <wsdl:output message="tns:Get_Mo_Release_DateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_GIB_Packing">
+      <wsdl:input message="tns:Get_GIB_PackingSoapIn" />
+      <wsdl:output message="tns:Get_GIB_PackingSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WS_WIPSoap" type="tns:WS_WIPSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMOList">
+      <soap:operation soapAction="http://tempuri.org/GetMOList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssetEmpForERP">
+      <soap:operation soapAction="http://tempuri.org/GetAssetEmpForERP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNAssetEmp">
+      <soap:operation soapAction="http://tempuri.org/GetNAssetEmp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpFromERP">
+      <soap:operation soapAction="http://tempuri.org/GetEmpFromERP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMO">
+      <soap:operation soapAction="http://tempuri.org/GetMO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_Mo_Release_Date">
+      <soap:operation soapAction="http://tempuri.org/Get_Mo_Release_Date" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_GIB_Packing">
+      <soap:operation soapAction="http://tempuri.org/Get_GIB_Packing" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WS_WIPSoap12" type="tns:WS_WIPSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMOList">
+      <soap12:operation soapAction="http://tempuri.org/GetMOList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssetEmpForERP">
+      <soap12:operation soapAction="http://tempuri.org/GetAssetEmpForERP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNAssetEmp">
+      <soap12:operation soapAction="http://tempuri.org/GetNAssetEmp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEmpFromERP">
+      <soap12:operation soapAction="http://tempuri.org/GetEmpFromERP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMO">
+      <soap12:operation soapAction="http://tempuri.org/GetMO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_Mo_Release_Date">
+      <soap12:operation soapAction="http://tempuri.org/Get_Mo_Release_Date" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_GIB_Packing">
+      <soap12:operation soapAction="http://tempuri.org/Get_GIB_Packing" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WS_WIP">
+    <wsdl:port name="WS_WIPSoap" binding="tns:WS_WIPSoap">
+      <soap:address location="http://w1sprod02.wneweb.com.cn:8005/WS_ERP/WS_WIP.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WS_WIPSoap12" binding="tns:WS_WIPSoap12">
+      <soap12:address location="http://w1sprod02.wneweb.com.cn:8005/WS_ERP/WS_WIP.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

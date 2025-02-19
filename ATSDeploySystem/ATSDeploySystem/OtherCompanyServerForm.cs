@@ -1,0 +1,551 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Threading;
+using MySql.Data.MySqlClient;
+using System.IO;
+using System.Collections;
+
+using System.Net;
+using System.Net.Sockets;
+using System.Diagnostics;
+
+namespace ATSDeploySystem
+{
+    public partial class OtherCompanyServerForm : Form
+    {
+        public static string ServerIPCheckFileFolder = $"/OthersCompanyServerCheck/ServerIPCheckOutSource.txt";
+        public static string SettingFileLocation = "D:\\SFCSSortingSystemIni\\Setting.ini";
+
+        public static string OtherCompanyCode = "";
+        public OtherCompanyServerForm()
+        {
+            InitializeComponent();
+        }
+
+        private void OtherCompanyServerForm_Load(object sender, EventArgs e)
+        {
+            if (!Directory.Exists("D:\\SFCSSortingSystemIni"))
+            {
+                Directory.CreateDirectory("D:\\SFCSSortingSystemIni");
+            }
+            else if (File.Exists(SettingFileLocation))//存在配置档案，说明当前PC之前有设置过服务器相关信息
+            {
+                SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
+                SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
+                SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
+            }
+            else
+            {
+            }
+
+            try
+            {
+                MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
+                SQLCommunicationFunction.OpenSqlConn(PublicConn);
+                SQLCommunicationFunction.CloseSqlConn(PublicConn);
+            }
+            catch
+            {
+                ServerIPSetting ServerSettingForm = new ServerIPSetting();
+                ServerSettingForm.ShowDialog();
+                ServerSettingForm.Dispose();
+                //检查外包商本地服务器是否连接成功
+                try
+                {
+                    MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
+                    SQLCommunicationFunction.OpenSqlConn(PublicConn);
+                    SQLCommunicationFunction.CloseSqlConn(PublicConn);
+                }
+                catch
+                {
+                    MessageBox.Show("服务器设定异常，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+
+            //检查是否可以连接SFTP
+            sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+            if (sftp.Connect())
+            {
+                sftp.Disconnect();
+            }
+            else
+            {
+                MessageBox.Show("NYC SFTP连接异常，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            OpenServerFunction();
+
+        }
+        private void ShowFormToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Show();
+            HideFormToolStripMenuItem.Enabled = true;
+            ShowFormToolStripMenuItem.Enabled = false;
+        }
+
+        private void HideFormToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            HideFormToolStripMenuItem.Enabled = false;
+            ShowFormToolStripMenuItem.Enabled = true;
+        }
+
+        private void ExitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Environment.Exit(0);
+        }
+
+        private void tsBtn_Min_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            HideFormToolStripMenuItem.Enabled = false;
+            ShowFormToolStripMenuItem.Enabled = true;
+        }
+
+
+
+        private void OpenServerFunction()
+        {
+            //獲取當前外包商名稱  IP識別
+            #region #. 获取当前测试PC IP地址
+            string LocalSFCSIPAddress = "";
+            IPHostEntry Host;
+            Host = Dns.GetHostEntry(Dns.GetHostName());
+            foreach (IPAddress ip in Host.AddressList)
+            {
+                if (ip.AddressFamily.ToString() == "InterNetwork")
+                {
+                    string TempLocalSFCSIPAddress = ip.ToString();
+                    LocalSFCSIPAddress = TempLocalSFCSIPAddress;
+                    break;
+                }
+            }
+            FunctionPublicUse.WriteDailyLog("ServerWarninng", "LocalIP:"+ LocalSFCSIPAddress);
+            sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+            if (sftp.Connect())
+            {
+                if (!sftp.CheckFileExit(ServerIPCheckFileFolder))
+                {
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", "未查詢到外包商服務器識別IP文件");
+                    sftp.Disconnect();
+                    return;
+                }
+                else
+                {
+                    string SaveTempIPFileFolder = Directory.GetCurrentDirectory() + "\\ServerIPCheckOutSource.txt";
+                    #region #.下载ATS  Approve 的版本
+                    if (File.Exists(SaveTempIPFileFolder))
+                        File.Delete(SaveTempIPFileFolder);
+                    if (!sftp.Get(ServerIPCheckFileFolder, SaveTempIPFileFolder))
+                    {
+                        FunctionPublicUse.WriteDailyLog("ServerWarninng", "外包商服務器識別IP文件下載失敗");
+                        sftp.Disconnect();
+                        return;
+                    }
+                    else
+                    {
+                        string[] ReadVerFileAlllines = File.ReadAllLines(SaveTempIPFileFolder);
+                        for (int i = 0; i < ReadVerFileAlllines.Length; i++)
+                        {
+                            FunctionPublicUse.WriteDailyLog("ServerWarninng", "ReadFileShow:" + ReadVerFileAlllines[i]);
+                            if (ReadVerFileAlllines[i].Split(':')[1] == LocalSFCSIPAddress)
+                            {
+                                OtherCompanyCode = ReadVerFileAlllines[i].Split(':')[0];
+                                FunctionPublicUse.WriteDailyLog("ServerWarninng", "OtherCompanyCode:"+ OtherCompanyCode);
+                                break;
+                            }
+                            else
+                            { }
+                        }
+                    }
+                    #endregion
+                }
+            }
+            #endregion
+
+
+            //连接成功，相关进程开启
+            //數據統計
+            System.Windows.Forms.Timer getValueTimer = null;
+            getValueTimer = new System.Windows.Forms.Timer();
+            getValueTimer.Interval = 1000;
+            getValueTimer.Tick += new EventHandler(getValueTimer1_Tick);
+            getValueTimer.Enabled = true;
+
+            //SFTP同生共灭机制，NYC Server自检外包商服务器是否已经开启
+            System.Windows.Forms.Timer getValueTimer2 = null;
+            getValueTimer2 = new System.Windows.Forms.Timer();
+            getValueTimer2.Interval = 1000;
+            getValueTimer2.Tick += new EventHandler(getValueTimer2_Tick);
+            getValueTimer2.Enabled = true;
+
+
+            //Server动态显示
+            System.Windows.Forms.Timer getValueTimer3 = null;
+            getValueTimer3 = new System.Windows.Forms.Timer();
+            getValueTimer3.Interval = 1000;
+            getValueTimer3.Tick += new EventHandler(getValueTimer3_Tick);
+            getValueTimer3.Enabled = true;
+        }
+
+        private object getValueTimer1_Lock = new object();
+        private int getValueTimer1_CountTime_Sorting = 0;
+        private int getValueTimer1_SetCountTime_Sorting = 60 * 60;//一个小时统计一次
+        private void getValueTimer1_Tick(object sender, EventArgs e)
+        {
+            lock (getValueTimer1_Lock)
+            {
+                try
+                {
+                    getValueTimer1_CountTime_Sorting++;
+                    if (getValueTimer1_CountTime_Sorting == getValueTimer1_SetCountTime_Sorting)
+                    {
+                        getValueTimer1_CountTime_Sorting = 0;
+                        SortingFunction();
+                    }
+                }
+                catch (Exception Ex)
+                {
+                    string SendDebugMessage = "服務器更新報表數據異常,異常信息:" + Ex.ToString();
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", SendDebugMessage);
+                    return;
+                }
+            }
+        }
+
+        private void SortingFunction()
+        {
+            if (DateTime.Now.Hour < 5 || DateTime.Now.Hour > 22)//夜班时间段，NYC是不工作的，此时间段预留给NYC服务器清理SFTP预留文件
+            {
+                return;
+            }
+            //检查是否有建立Routing
+            try
+            {
+                sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+                if (sftp.Connect())
+                {
+                    #region #. Routing 统计
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", "Routing 统计:");
+                    string SFTPRoutingLocation = $"/IERoutingUpdate/";
+                    ArrayList GetAllRoutingFileArray = sftp.GetFileList(SFTPRoutingLocation, ".txt");
+                    if (GetAllRoutingFileArray.Count > 0)//有上传的Routing料号信息
+                    {
+                        for (int GetFileItem = 0; GetFileItem < GetAllRoutingFileArray.Count; GetFileItem++)
+                        {
+                            string SFTPFileLocation = SFTPRoutingLocation + GetAllRoutingFileArray[GetFileItem];
+                            string SaveLocalFileLocation = Directory.GetCurrentDirectory() + "/" + GetAllRoutingFileArray[GetFileItem];
+                            if (!sftp.Get(SFTPFileLocation, SaveLocalFileLocation))
+                            {
+                                string ShowErrorMessage = "服务器下载Routing失败，当前下载文件:" + SFTPFileLocation;
+                                FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                                sftp.Disconnect();
+                                return;
+                            }
+                            else//文件下载成功，上传服务器
+                            {
+                                string[] ReadStationFileAlllines = File.ReadAllLines(SaveLocalFileLocation);
+                                if (ReadStationFileAlllines.Length >= 1)
+                                {
+                                    if (!ReadStationFileAlllines[0].Contains(","))
+                                    {
+                                        string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "   ReadFirstLine:" + ReadStationFileAlllines[0];
+                                        FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                                    }
+                                    else
+                                    {
+                                        string UpdateModel = ReadStationFileAlllines[0].Split(',')[1];
+                                        string UpdatePN = ReadStationFileAlllines[0].Split(',')[2];
+                                        string UpdateVer = ReadStationFileAlllines[0].Split(',')[3];
+                                        
+                                        //检查当前版本是否已经上传服务器，若上传则不再更新
+                                        // MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
+                                        string CheckDataExitString = string.Format("select count(1) as count from {0} where Model='{1}' and PN='{2}' and TerminalNo='{3}' and TerminalStatus='{4}'", SQLTableList.TableOthersCompanyPNRouting, UpdateModel, UpdatePN, UpdateVer, "Approved");
+                                        if (SQLCommunicationFunction.CheckTableExit(CheckDataExitString))
+                                        {
+                                            continue;
+                                        }
+                                        else
+                                        {
+                                            MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
+                                            string UpdateString = string.Format("update {0} set TerminalStatus='Frozen' where model='{1}' and PN='{2}' and TerminalStatus='Approved'", SQLTableList.TableOthersCompanyPNRouting, UpdateModel, UpdatePN);
+                                            SQLCommunicationFunction.OpenSqlConn(TempConn);
+                                            MySqlCommand TempCmd = new MySqlCommand(UpdateString, TempConn);
+                                            TempCmd.ExecuteNonQuery();
+                                            TempCmd.Dispose();
+                                            SQLCommunicationFunction.CloseSqlConn(TempConn);
+
+                                            for (int ReadLineItem = 0; ReadLineItem < ReadStationFileAlllines.Length; ReadLineItem++)
+                                            {
+                                                string StationNo = ReadStationFileAlllines[ReadLineItem].Split(',')[4];
+                                                string StationStyle = ReadStationFileAlllines[ReadLineItem].Split(',')[5];
+                                                string StationName = ReadStationFileAlllines[ReadLineItem].Split(',')[6];
+                                                string Instring = string.Format("insert into {0} (TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}')", SQLTableList.TableOthersCompanyPNRouting, UpdateVer, "Approved", UpdateModel, UpdatePN, StationNo, StationName, StationStyle);
+                                                SQLCommunicationFunction.OpenSqlConn(TempConn);
+                                                TempCmd = new MySqlCommand(Instring, TempConn);
+                                                TempCmd.ExecuteNonQuery();
+                                                TempCmd.Dispose();
+                                                SQLCommunicationFunction.CloseSqlConn(TempConn);
+                                            }
+                                        }
+                                    }
+                                }
+                                else//空文档，继续下一个Routing
+                                {
+                                    string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "。文档为空文档";
+                                    FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                                }
+                                if (File.Exists(SaveLocalFileLocation))
+                                    File.Delete(SaveLocalFileLocation);
+                            }
+                            string ShowDailyReportMessage = "Routing更新成功:" + SFTPFileLocation;
+                            FunctionPublicUse.WriteDailyLog("DailyReport", ShowDailyReportMessage);
+                        }
+                    }
+                    else//没有上传的Routing文档
+                    {
+                    }
+                    #endregion
+
+                    #region #. LR PPID 上传
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", "Routing 统计:");
+                    string SFTPPIDSortingLocation = $"/LRMOUpdate/" + OtherCompanyCode + "/";
+                    ArrayList GetAllPPIDSortingFileArray = sftp.GetFileList(SFTPPIDSortingLocation, ".txt");
+                    if (GetAllPPIDSortingFileArray.Count > 0)//有上传的Routing料号信息
+                    {
+                        for (int GetFileItem = 0; GetFileItem < GetAllPPIDSortingFileArray.Count; GetFileItem++)
+                        {
+                            string SFTPFileLocation = SFTPPIDSortingLocation + GetAllPPIDSortingFileArray[GetFileItem];
+                            string SaveLocalFileLocation = Directory.GetCurrentDirectory() + "/" + GetAllPPIDSortingFileArray[GetFileItem];
+                            if (!sftp.Get(SFTPFileLocation, SaveLocalFileLocation))
+                            {
+                                string ShowErrorMessage = "服务器下载工单信息失败，当前下载文件:" + SFTPFileLocation;
+                                FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                                sftp.Disconnect();
+                                return;
+                            }
+                            else//文件下载成功，上传服务器
+                            {
+                                string[] ReadStationFileAlllines = File.ReadAllLines(SaveLocalFileLocation);
+                                if (ReadStationFileAlllines.Length >= 1)
+                                {
+                                    if (!ReadStationFileAlllines[0].Contains(","))
+                                    {
+                                        string ShowErrorMessage = "服务器下载工单信息文档格式异常，当前下载文件:" + SFTPFileLocation + "   ReadFirstLine:" + ReadStationFileAlllines[0];
+                                        FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                                    }
+                                    else
+                                    {
+                                        string UpdateMO = ReadStationFileAlllines[0].Split(',')[0];
+                                        string UpdateModel = ReadStationFileAlllines[0].Split(',')[1];
+                                        string UpdatePN = ReadStationFileAlllines[0].Split(',')[2];
+                                        string UpdateMOqty = ReadStationFileAlllines[0].Split(',')[3];
+                                        string UpdateTime = ReadStationFileAlllines[0].Split(',')[4];
+                                        //检查当前数据库书否已经上传此工单
+                                        string CheckDataExitString = string.Format("select count(1) as count from {0} where MO='{1}'", SQLTableList.TableOthersCompanySFCSSorting, UpdateMO);
+                                        MySqlConnection SQLCheckTableExit = SQLCommunicationFunction.BuildQueryConnection();
+                                        SQLCommunicationFunction.OpenSqlConn(SQLCheckTableExit);
+                                        MySqlCommand SQLCheckTableExitCMD = new MySqlCommand(CheckDataExitString, SQLCheckTableExit);
+                                        MySqlDataReader SQLCheckTableExitDataReader = SQLCheckTableExitCMD.ExecuteReader();
+                                        SQLCheckTableExitDataReader.Read();
+                                        double CheckResultCount = SQLCheckTableExitDataReader.GetDouble("count");
+                                        SQLCheckTableExitCMD.Dispose();
+                                        SQLCheckTableExitCMD.Cancel();
+                                        SQLCheckTableExitDataReader.Close();
+                                        SQLCommunicationFunction.CloseSqlConn(SQLCheckTableExit);
+                                        if (CheckResultCount == double.Parse(UpdateMOqty))//已经上传了，无需再次上传
+                                        {
+                                            continue;
+                                        }
+                                        else
+                                        {
+                                            for (int ReadLineItem = 1; ReadLineItem < ReadStationFileAlllines.Length; ReadLineItem++)
+                                            {
+                                                string UpdatePPID = ReadStationFileAlllines[ReadLineItem];
+                                                CheckDataExitString = string.Format("select count(1) as count from {0} where PPID='{1}'", SQLTableList.TableOthersCompanySFCSSorting, UpdatePPID);
+                                                if (SQLCommunicationFunction.CheckTableExit(CheckDataExitString))
+                                                {
+                                                }
+                                                else
+                                                {
+                                                    string Instring = string.Format("insert into {0} (OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}')", SQLTableList.TableOthersCompanySFCSSorting, OtherCompanyCode, UpdateMO, UpdateModel, UpdatePN, UpdateMOqty, UpdateTime, UpdatePPID);
+                                                    SQLCommunicationFunction.OpenSqlConn(SQLCheckTableExit);
+                                                    SQLCheckTableExitCMD = new MySqlCommand(Instring, SQLCheckTableExit);
+                                                    SQLCheckTableExitCMD.ExecuteNonQuery();
+                                                    SQLCheckTableExitCMD.Dispose();
+                                                    SQLCommunicationFunction.CloseSqlConn(SQLCheckTableExit);
+                                                }
+                                            }
+                                            string ShowDailyReportMessage = "PPID更新成功:" + SFTPFileLocation;
+                                            FunctionPublicUse.WriteDailyLog("DailyReport", ShowDailyReportMessage);
+                                        }
+                                    }
+                                }
+                                else//空文档，继续下一个Routing
+                                {
+                                    string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "。文档为空文档";
+                                    FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                                }
+                                if (File.Exists(SaveLocalFileLocation))
+                                    File.Delete(SaveLocalFileLocation);
+                            }
+                        }
+                    }
+                    else//没有上传的Routing文档
+                    {
+                    }
+                    #endregion
+
+                    sftp.Disconnect();
+                }
+                else
+                {
+                    string ShowErrorMessage = "服务器连接SFTP异常，请确认网络是否异常";
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                    sftp.Disconnect();
+                    return;
+                }
+            }
+            catch (Exception Ex)
+            {
+                string ShowErrorMessage = "服务器Sorting异常，异常信息:" + Ex.ToString();
+                FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+            }
+        }
+
+
+        private object getValueTimer2_Lock = new object();
+        private int getValueTimer2_CountTime_Sorting = 0;
+        private int getValueTimer2_SetCountTime_Sorting =60*10;
+        private void getValueTimer2_Tick(object sender, EventArgs e)
+        {
+            lock (getValueTimer2_Lock)
+            {
+                try
+                {
+                    getValueTimer2_CountTime_Sorting++;
+                    if (getValueTimer2_CountTime_Sorting == getValueTimer2_SetCountTime_Sorting)
+                    {
+                        getValueTimer2_CountTime_Sorting = 0;
+                        NYCServerCheckFunction();
+                    }
+                }
+                catch (Exception Ex)
+                {
+                    string SendDebugMessage = "服務器更新報表數據異常,異常信息:" + Ex.ToString();
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", SendDebugMessage);
+                    return;
+                }
+            }
+        }
+
+        private void NYCServerCheckFunction()//每10min向服務器更新一次服務器時間數據
+        {
+            sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+            if (sftp.Connect())
+            {
+                string NYCServerCheckFile = Directory.GetCurrentDirectory() + $"\\{OtherCompanyCode}_CheckFile.txt";
+                if (File.Exists(NYCServerCheckFile))
+                {
+                    File.Delete(NYCServerCheckFile);
+                }
+                if (!File.Exists(NYCServerCheckFile))
+                {
+                    StreamWriter myFile;
+                    myFile = File.AppendText(NYCServerCheckFile);
+                    myFile.WriteLine(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                    myFile.Close();
+                }
+
+                //上传文档清单文件
+                sftp.Put(NYCServerCheckFile, $"OthersCompanyServerCheck/{OtherCompanyCode}_CheckFile.txt");
+                if (!sftp.CheckFileExit($"OthersCompanyServerCheck/{OtherCompanyCode}_CheckFile.txt"))
+                {
+                    MessageBox.Show("自动部署上传程序失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    sftp.Disconnect();
+                    return;
+                }
+                sftp.Disconnect();
+
+                if (File.Exists(NYCServerCheckFile))
+                    File.Delete(NYCServerCheckFile);
+            }
+        }
+
+        private object getValueTimer3_Lock = new object();
+        private int getValueTimer3_CountTime_Sorting = 0;
+        private int getValueTimer3_SetCountTime_Sorting = 60 * 10;//一个小时统计一次
+        private bool CheckColor = false;
+        private void getValueTimer3_Tick(object sender, EventArgs e)
+        {
+            lock (getValueTimer3_Lock)
+            {
+                try
+                {
+                    if (CheckColor)
+                    {
+                        CheckColor = !CheckColor;
+                        label1.BackColor = Color.Red;
+                    }
+                    else
+                    {
+                        CheckColor = !CheckColor;
+                        label1.BackColor = Color.Yellow;
+                    }
+                    getValueTimer3_CountTime_Sorting++;
+                    if (getValueTimer3_CountTime_Sorting == getValueTimer3_SetCountTime_Sorting)
+                    {
+                        getValueTimer3_CountTime_Sorting = 0;
+                        LocalFtpToServerFtp();
+                    }
+                }
+                catch (Exception Ex)
+                {
+                    string SendDebugMessage = "服務器更新報表數據異常,異常信息:" + Ex.ToString();
+                    FunctionPublicUse.WriteDailyLog("ServerWarninng", SendDebugMessage);
+                    return;
+                }
+            }
+        }
+        private void LocalFtpToServerFtp()
+        {
+            sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+            if (sftp.Connect())
+            {
+                string FilePath = FunctionPublicUse.ReadIniString(SettingFileLocation, "FtpFile", "FilePath", "");
+                DirectoryInfo root =new DirectoryInfo(FilePath);
+                FileInfo[] files =root.GetFiles();
+                foreach (var item in files)
+                {
+                    sftp.Put(item.FullName, "/SFCS_Back/" + item.Name);
+                    if (!Directory.Exists(@"C:\SFCS_Back\bak"))
+                    { Directory.CreateDirectory(@"C:\SFCS_Back\bak"); }
+                    File.Move(item.FullName, @"C:\SFCS_Back\bak\" + item.Name);
+                    if (File.Exists(item.FullName))
+                    {
+                        File.Delete(item.FullName);
+                    }
+                }
+            }
+        }
+
+ 
+
+        private void testToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SortingFunction();
+            NYCServerCheckFunction();
+            LocalFtpToServerFtp();
+            MessageBox.Show("success");
+        }
+    }
+}
