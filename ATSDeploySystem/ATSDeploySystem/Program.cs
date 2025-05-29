@@ -17,17 +17,20 @@ namespace ATSDeploySystem
         public static bool BlakeDebug = false;
 		public static Dictionary<string, int> OrgDic = new Dictionary<string, int> { { "BN1", 118 }, { "BN2", 119 } };
 
-		public static string Version = "V3.00.00.01";
-        /// <summary>
-        /// 應用程式的主要進入點。
-        /// </summary>
-        [STAThread]
+		public static string Version = "V3.00.00.05";
+		public static string LoginUser = "";
+        public static bool IsWaiBao = false;
+		public static string CompanyCode = string.Empty;
+		/// <summary>
+		/// 應用程式的主要進入點。
+		/// </summary>
+		[STAThread]
         static void Main()
         {
-
+            bool IsSever = false;
             
-                //定义服务器信息
-                SQLCommunicationFunction.ServerName = "172.26.100.103";
+            //定义服务器信息
+            SQLCommunicationFunction.ServerName = "172.26.100.103";
             if (BlakeDebug)
                 SQLCommunicationFunction.DatabaseName = "otherscompanyatsdeploy_debug";
             else
@@ -48,8 +51,32 @@ namespace ATSDeploySystem
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new OtherCompanyServerForm());
-            Application.Run(new MainForm());
+            if (IsSever)
+            {
+                Application.Run(new OtherCompanyServerForm());
+            }
+            else
+            {
+                if (SafeMonitorBaseBLL.TestConnection(SQLCommunicationFunction.ServerName, 3306, 1000)) //判斷是否為外包商
+                {
+                    Application.Run(new MainForm());
+                }
+                else
+                {
+                    IsWaiBao = true;
+                    SafeMonitorBaseBLL.InitConfig();  //從配置文件中初始化參數
+                    ExternalLogin externalLogin = new ExternalLogin();
+                    externalLogin.ShowDialog();
+                    if (externalLogin.DialogResult == DialogResult.OK)
+                    {
+                        Application.Run(new MainForm());
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+            }
         }
     }
 }

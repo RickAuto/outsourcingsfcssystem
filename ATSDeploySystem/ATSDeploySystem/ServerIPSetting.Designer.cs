@@ -36,6 +36,8 @@
             this.txt_UserAccount = new System.Windows.Forms.TextBox();
             this.txt_PassWd = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             // 
             // label1
@@ -102,7 +104,7 @@
             // button1
             // 
             this.button1.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.button1.Location = new System.Drawing.Point(84, 160);
+            this.button1.Location = new System.Drawing.Point(84, 216);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(212, 37);
             this.button1.TabIndex = 6;
@@ -110,11 +112,40 @@
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("新細明體", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label4.Location = new System.Drawing.Point(-7, 179);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(85, 19);
+            this.label4.TabIndex = 7;
+            this.label4.Text = "企業簡稱";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // comboBox1
+            // 
+            this.comboBox1.Font = new System.Drawing.Font("新細明體", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Items.AddRange(new object[] {
+            "HXH",
+            "HHT",
+            "SF",
+            "ZT",
+            "JH",
+            "HXH2"});
+            this.comboBox1.Location = new System.Drawing.Point(84, 169);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(212, 29);
+            this.comboBox1.TabIndex = 23;
+            // 
             // ServerIPSetting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(321, 209);
+            this.ClientSize = new System.Drawing.Size(342, 297);
+            this.Controls.Add(this.comboBox1);
+            this.Controls.Add(this.label4);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.txt_PassWd);
             this.Controls.Add(this.txt_UserAccount);
@@ -140,5 +171,7 @@
         private System.Windows.Forms.TextBox txt_UserAccount;
         private System.Windows.Forms.TextBox txt_PassWd;
         private System.Windows.Forms.Button button1;
-    }
+		private System.Windows.Forms.Label label4;
+		private System.Windows.Forms.ComboBox comboBox1;
+	}
 }

@@ -40,6 +40,7 @@
             this.cmb_SearchStationName = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
             this.btn_SearchRouting = new System.Windows.Forms.Button();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             // 
             // label1
@@ -88,7 +89,7 @@
             // 
             this.btn_Download.Enabled = false;
             this.btn_Download.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btn_Download.Location = new System.Drawing.Point(345, 104);
+            this.btn_Download.Location = new System.Drawing.Point(345, 124);
             this.btn_Download.Name = "btn_Download";
             this.btn_Download.Size = new System.Drawing.Size(122, 55);
             this.btn_Download.TabIndex = 15;
@@ -154,7 +155,7 @@
             // 
             this.btn_SearchRouting.Enabled = false;
             this.btn_SearchRouting.Font = new System.Drawing.Font("新細明體", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btn_SearchRouting.Location = new System.Drawing.Point(345, 27);
+            this.btn_SearchRouting.Location = new System.Drawing.Point(345, 58);
             this.btn_SearchRouting.Name = "btn_SearchRouting";
             this.btn_SearchRouting.Size = new System.Drawing.Size(122, 55);
             this.btn_SearchRouting.TabIndex = 21;
@@ -162,12 +163,29 @@
             this.btn_SearchRouting.UseVisualStyleBackColor = true;
             this.btn_SearchRouting.Click += new System.EventHandler(this.btn_SearchRouting_Click);
             // 
+            // comboBox1
+            // 
+            this.comboBox1.Font = new System.Drawing.Font("新細明體", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Items.AddRange(new object[] {
+            "HXH",
+            "HHT",
+            "SF",
+            "ZT",
+            "JH",
+            "HXH2"});
+            this.comboBox1.Location = new System.Drawing.Point(345, 12);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(122, 29);
+            this.comboBox1.TabIndex = 22;
+            // 
             // OtherCompanyATSDownload
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.ClientSize = new System.Drawing.Size(489, 367);
+            this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.btn_SearchRouting);
             this.Controls.Add(this.cmb_SearchStationName);
             this.Controls.Add(this.label7);
@@ -202,5 +220,6 @@
         private System.Windows.Forms.ComboBox cmb_SearchStationName;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Button btn_SearchRouting;
-    }
+		private System.Windows.Forms.ComboBox comboBox1;
+	}
 }

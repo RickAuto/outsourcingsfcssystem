@@ -226,5 +226,13 @@ namespace ATSDeploySystem
             }
             return list;
         }
+
+        /// <summary>
+        /// 摧毀連接
+        /// </summary>
+        public void Dispose()
+        {
+            sftp.Dispose();
+        }
     }
 }

@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ATSDeploySystem.V4;
 using MySql.Data.MySqlClient;
 
 namespace ATSDeploySystem
@@ -21,7 +22,21 @@ namespace ATSDeploySystem
         private void MainForm_Load(object sender, EventArgs e)
         {
             this.Text = "SFCS生产管控系统_" + Program.Version;
-            try
+
+            this.Text = this.Text + "|登陸者:" + Program.LoginUser;
+            if (Program.IsWaiBao)
+            {
+
+                button4.Enabled = false;
+                button2.Enabled = false;
+                button1.Enabled = false;
+
+                button3.Enabled = true;
+                button6.Enabled = true;
+                button5.Enabled = true;
+                button7.Enabled = true;
+            }
+            else
             {
                 MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
                 SQLCommunicationFunction.OpenSqlConn(PublicConn);
@@ -55,21 +70,8 @@ namespace ATSDeploySystem
                 }
 
             }
-            catch
-            {
-                button4.Enabled = false;
-                button2.Enabled = false;
-                button1.Enabled = false;
-                //button4.Enabled = true;
-                //button2.Enabled = true;
-                //button1.Enabled = true;
-
-                button3.Enabled = true;
-                button6.Enabled = true;
-                button5.Enabled = true;
-                button7.Enabled = true;
-            }
-
+            //ExternalLogin externalLogin = new ExternalLogin();
+            //externalLogin.Show();
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -113,8 +115,33 @@ namespace ATSDeploySystem
 
         private void button7_Click(object sender, EventArgs e)
         {
-            OthersCompanyReworkForm AAATepm = new OthersCompanyReworkForm();
-            AAATepm.Show();
+            MessageBox.Show("已停用");
+            ////OthersCompanyReworkForm AAATepm = new OthersCompanyReworkForm();
+            ////AAATepm.Show();
         }
-    }
+
+		private void button8_Click(object sender, EventArgs e)
+		{
+            UserManager userManager = new UserManager();
+            userManager.Show();
+		}
+
+		private void button9_Click(object sender, EventArgs e)
+		{
+            MasterData masterData = new MasterData();
+            masterData.Show();
+		}
+
+		private void button10_Click(object sender, EventArgs e)
+		{
+            frmRepair repair = new frmRepair();
+            repair.Show();
+		}
+
+		private void button11_Click(object sender, EventArgs e)
+		{
+            frmHold hold = new frmHold();
+            hold.Show();
+		}
+	}
 }

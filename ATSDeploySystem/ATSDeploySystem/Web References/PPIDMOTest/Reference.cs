@@ -14,17 +14,17 @@
 #pragma warning disable 1591
 
 namespace ATSDeploySystem.PPIDMOTest {
-    using System;
-    using System.Web.Services;
     using System.Diagnostics;
-    using System.Web.Services.Protocols;
+    using System;
     using System.Xml.Serialization;
     using System.ComponentModel;
+    using System.Web.Services.Protocols;
+    using System.Web.Services;
     using System.Data;
     
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Web.Services.WebServiceBindingAttribute(Name="ATSSoap", Namespace="http://tempuri.org/")]
@@ -116,6 +116,8 @@ namespace ATSDeploySystem.PPIDMOTest {
         
         private System.Threading.SendOrPostCallback getsubbufixturenameByapplyidOperationCompleted;
         
+        private System.Threading.SendOrPostCallback getsubbufixturenameByapplystatusOperationCompleted;
+        
         private System.Threading.SendOrPostCallback UPDATE_EQUIPMENT_MAINTAINOperationCompleted;
         
         private System.Threading.SendOrPostCallback UPDATE_FIXTURE_COMPONENTOperationCompleted;
@@ -197,6 +199,38 @@ namespace ATSDeploySystem.PPIDMOTest {
         private System.Threading.SendOrPostCallback getVendorRepairDataOperationCompleted;
         
         private System.Threading.SendOrPostCallback get_sfcs_set_valueOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetkbmheadOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getoutputOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback Save_atp_first_conrirmOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback get_MO_STATUSOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback get_GoldenSampleOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback get_Carton_ByMOOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getSPECIAL_CSN_DETAIL_ForATSOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback set_Equipment_QUERYOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback CHKBOXIDOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getmbprodssnOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ComparePOOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback getSMT_MAP_MBSNBYSNOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback Get_V_PICKING_MB_REELSOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GETWIPCARTON_IDOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ATSSnHoldOneOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GET_FIRST_PNOperationCompleted;
         
         private System.Threading.SendOrPostCallback Delete_Golden_SampleOperationCompleted;
         
@@ -607,6 +641,9 @@ namespace ATSDeploySystem.PPIDMOTest {
         public event getsubbufixturenameByapplyidCompletedEventHandler getsubbufixturenameByapplyidCompleted;
         
         /// <remarks/>
+        public event getsubbufixturenameByapplystatusCompletedEventHandler getsubbufixturenameByapplystatusCompleted;
+        
+        /// <remarks/>
         public event UPDATE_EQUIPMENT_MAINTAINCompletedEventHandler UPDATE_EQUIPMENT_MAINTAINCompleted;
         
         /// <remarks/>
@@ -728,6 +765,54 @@ namespace ATSDeploySystem.PPIDMOTest {
         
         /// <remarks/>
         public event get_sfcs_set_valueCompletedEventHandler get_sfcs_set_valueCompleted;
+        
+        /// <remarks/>
+        public event GetkbmheadCompletedEventHandler GetkbmheadCompleted;
+        
+        /// <remarks/>
+        public event getoutputCompletedEventHandler getoutputCompleted;
+        
+        /// <remarks/>
+        public event Save_atp_first_conrirmCompletedEventHandler Save_atp_first_conrirmCompleted;
+        
+        /// <remarks/>
+        public event get_MO_STATUSCompletedEventHandler get_MO_STATUSCompleted;
+        
+        /// <remarks/>
+        public event get_GoldenSampleCompletedEventHandler get_GoldenSampleCompleted;
+        
+        /// <remarks/>
+        public event get_Carton_ByMOCompletedEventHandler get_Carton_ByMOCompleted;
+        
+        /// <remarks/>
+        public event getSPECIAL_CSN_DETAIL_ForATSCompletedEventHandler getSPECIAL_CSN_DETAIL_ForATSCompleted;
+        
+        /// <remarks/>
+        public event set_Equipment_QUERYCompletedEventHandler set_Equipment_QUERYCompleted;
+        
+        /// <remarks/>
+        public event CHKBOXIDCompletedEventHandler CHKBOXIDCompleted;
+        
+        /// <remarks/>
+        public event getmbprodssnCompletedEventHandler getmbprodssnCompleted;
+        
+        /// <remarks/>
+        public event ComparePOCompletedEventHandler ComparePOCompleted;
+        
+        /// <remarks/>
+        public event getSMT_MAP_MBSNBYSNCompletedEventHandler getSMT_MAP_MBSNBYSNCompleted;
+        
+        /// <remarks/>
+        public event Get_V_PICKING_MB_REELSCompletedEventHandler Get_V_PICKING_MB_REELSCompleted;
+        
+        /// <remarks/>
+        public event GETWIPCARTON_IDCompletedEventHandler GETWIPCARTON_IDCompleted;
+        
+        /// <remarks/>
+        public event ATSSnHoldOneCompletedEventHandler ATSSnHoldOneCompleted;
+        
+        /// <remarks/>
+        public event GET_FIRST_PNCompletedEventHandler GET_FIRST_PNCompleted;
         
         /// <remarks/>
         public event Delete_Golden_SampleCompletedEventHandler Delete_Golden_SampleCompleted;
@@ -1339,9 +1424,9 @@ namespace ATSDeploySystem.PPIDMOTest {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/getStagNGPASSCountBycsn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public System.Data.DataSet getStagNGPASSCountBycsn(string CSN, string Stage, string StartTime, ref string errMsg) {
+        public System.Data.DataSet getStagNGPASSCountBycsn(string SnWoInfo, string Stage, string StartTime, ref string errMsg) {
             object[] results = this.Invoke("getStagNGPASSCountBycsn", new object[] {
-                        CSN,
+                        SnWoInfo,
                         Stage,
                         StartTime,
                         errMsg});
@@ -1350,17 +1435,17 @@ namespace ATSDeploySystem.PPIDMOTest {
         }
         
         /// <remarks/>
-        public void getStagNGPASSCountBycsnAsync(string CSN, string Stage, string StartTime, string errMsg) {
-            this.getStagNGPASSCountBycsnAsync(CSN, Stage, StartTime, errMsg, null);
+        public void getStagNGPASSCountBycsnAsync(string SnWoInfo, string Stage, string StartTime, string errMsg) {
+            this.getStagNGPASSCountBycsnAsync(SnWoInfo, Stage, StartTime, errMsg, null);
         }
         
         /// <remarks/>
-        public void getStagNGPASSCountBycsnAsync(string CSN, string Stage, string StartTime, string errMsg, object userState) {
+        public void getStagNGPASSCountBycsnAsync(string SnWoInfo, string Stage, string StartTime, string errMsg, object userState) {
             if ((this.getStagNGPASSCountBycsnOperationCompleted == null)) {
                 this.getStagNGPASSCountBycsnOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetStagNGPASSCountBycsnOperationCompleted);
             }
             this.InvokeAsync("getStagNGPASSCountBycsn", new object[] {
-                        CSN,
+                        SnWoInfo,
                         Stage,
                         StartTime,
                         errMsg}, this.getStagNGPASSCountBycsnOperationCompleted, userState);
@@ -2671,6 +2756,38 @@ namespace ATSDeploySystem.PPIDMOTest {
             if ((this.getsubbufixturenameByapplyidCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.getsubbufixturenameByapplyidCompleted(this, new getsubbufixturenameByapplyidCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/getsubbufixturenameByapplystatus", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet getsubbufixturenameByapplystatus(string apply_id, ref string errMsg) {
+            object[] results = this.Invoke("getsubbufixturenameByapplystatus", new object[] {
+                        apply_id,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void getsubbufixturenameByapplystatusAsync(string apply_id, string errMsg) {
+            this.getsubbufixturenameByapplystatusAsync(apply_id, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void getsubbufixturenameByapplystatusAsync(string apply_id, string errMsg, object userState) {
+            if ((this.getsubbufixturenameByapplystatusOperationCompleted == null)) {
+                this.getsubbufixturenameByapplystatusOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetsubbufixturenameByapplystatusOperationCompleted);
+            }
+            this.InvokeAsync("getsubbufixturenameByapplystatus", new object[] {
+                        apply_id,
+                        errMsg}, this.getsubbufixturenameByapplystatusOperationCompleted, userState);
+        }
+        
+        private void OngetsubbufixturenameByapplystatusOperationCompleted(object arg) {
+            if ((this.getsubbufixturenameByapplystatusCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getsubbufixturenameByapplystatusCompleted(this, new getsubbufixturenameByapplystatusCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -4067,6 +4184,582 @@ namespace ATSDeploySystem.PPIDMOTest {
             if ((this.get_sfcs_set_valueCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.get_sfcs_set_valueCompleted(this, new get_sfcs_set_valueCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/Getkbmhead", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet Getkbmhead(string LINE, ref string errMsg) {
+            object[] results = this.Invoke("Getkbmhead", new object[] {
+                        LINE,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetkbmheadAsync(string LINE, string errMsg) {
+            this.GetkbmheadAsync(LINE, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void GetkbmheadAsync(string LINE, string errMsg, object userState) {
+            if ((this.GetkbmheadOperationCompleted == null)) {
+                this.GetkbmheadOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetkbmheadOperationCompleted);
+            }
+            this.InvokeAsync("Getkbmhead", new object[] {
+                        LINE,
+                        errMsg}, this.GetkbmheadOperationCompleted, userState);
+        }
+        
+        private void OnGetkbmheadOperationCompleted(object arg) {
+            if ((this.GetkbmheadCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetkbmheadCompleted(this, new GetkbmheadCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/getoutput", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet getoutput(string bu, string ORGID, string PN, string MODELNAME, string To_From, string To_END, ref string errMsg) {
+            object[] results = this.Invoke("getoutput", new object[] {
+                        bu,
+                        ORGID,
+                        PN,
+                        MODELNAME,
+                        To_From,
+                        To_END,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void getoutputAsync(string bu, string ORGID, string PN, string MODELNAME, string To_From, string To_END, string errMsg) {
+            this.getoutputAsync(bu, ORGID, PN, MODELNAME, To_From, To_END, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void getoutputAsync(string bu, string ORGID, string PN, string MODELNAME, string To_From, string To_END, string errMsg, object userState) {
+            if ((this.getoutputOperationCompleted == null)) {
+                this.getoutputOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetoutputOperationCompleted);
+            }
+            this.InvokeAsync("getoutput", new object[] {
+                        bu,
+                        ORGID,
+                        PN,
+                        MODELNAME,
+                        To_From,
+                        To_END,
+                        errMsg}, this.getoutputOperationCompleted, userState);
+        }
+        
+        private void OngetoutputOperationCompleted(object arg) {
+            if ((this.getoutputCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getoutputCompleted(this, new getoutputCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/Save_atp_first_conrirm", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool Save_atp_first_conrirm(string PN, string MO, ref string LINE, ref string testime, ref string shift, ref string csn, ref string reult, ref string value, ref string errMsg) {
+            object[] results = this.Invoke("Save_atp_first_conrirm", new object[] {
+                        PN,
+                        MO,
+                        LINE,
+                        testime,
+                        shift,
+                        csn,
+                        reult,
+                        value,
+                        errMsg});
+            LINE = ((string)(results[1]));
+            testime = ((string)(results[2]));
+            shift = ((string)(results[3]));
+            csn = ((string)(results[4]));
+            reult = ((string)(results[5]));
+            value = ((string)(results[6]));
+            errMsg = ((string)(results[7]));
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void Save_atp_first_conrirmAsync(string PN, string MO, string LINE, string testime, string shift, string csn, string reult, string value, string errMsg) {
+            this.Save_atp_first_conrirmAsync(PN, MO, LINE, testime, shift, csn, reult, value, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void Save_atp_first_conrirmAsync(string PN, string MO, string LINE, string testime, string shift, string csn, string reult, string value, string errMsg, object userState) {
+            if ((this.Save_atp_first_conrirmOperationCompleted == null)) {
+                this.Save_atp_first_conrirmOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSave_atp_first_conrirmOperationCompleted);
+            }
+            this.InvokeAsync("Save_atp_first_conrirm", new object[] {
+                        PN,
+                        MO,
+                        LINE,
+                        testime,
+                        shift,
+                        csn,
+                        reult,
+                        value,
+                        errMsg}, this.Save_atp_first_conrirmOperationCompleted, userState);
+        }
+        
+        private void OnSave_atp_first_conrirmOperationCompleted(object arg) {
+            if ((this.Save_atp_first_conrirmCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.Save_atp_first_conrirmCompleted(this, new Save_atp_first_conrirmCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/get_MO_STATUS", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet get_MO_STATUS(string BU, string Date_From, string Date_To, ref string ErrMsg) {
+            object[] results = this.Invoke("get_MO_STATUS", new object[] {
+                        BU,
+                        Date_From,
+                        Date_To,
+                        ErrMsg});
+            ErrMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void get_MO_STATUSAsync(string BU, string Date_From, string Date_To, string ErrMsg) {
+            this.get_MO_STATUSAsync(BU, Date_From, Date_To, ErrMsg, null);
+        }
+        
+        /// <remarks/>
+        public void get_MO_STATUSAsync(string BU, string Date_From, string Date_To, string ErrMsg, object userState) {
+            if ((this.get_MO_STATUSOperationCompleted == null)) {
+                this.get_MO_STATUSOperationCompleted = new System.Threading.SendOrPostCallback(this.Onget_MO_STATUSOperationCompleted);
+            }
+            this.InvokeAsync("get_MO_STATUS", new object[] {
+                        BU,
+                        Date_From,
+                        Date_To,
+                        ErrMsg}, this.get_MO_STATUSOperationCompleted, userState);
+        }
+        
+        private void Onget_MO_STATUSOperationCompleted(object arg) {
+            if ((this.get_MO_STATUSCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.get_MO_STATUSCompleted(this, new get_MO_STATUSCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/get_GoldenSample", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet get_GoldenSample(string CSN, ref string ErrMsg) {
+            object[] results = this.Invoke("get_GoldenSample", new object[] {
+                        CSN,
+                        ErrMsg});
+            ErrMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void get_GoldenSampleAsync(string CSN, string ErrMsg) {
+            this.get_GoldenSampleAsync(CSN, ErrMsg, null);
+        }
+        
+        /// <remarks/>
+        public void get_GoldenSampleAsync(string CSN, string ErrMsg, object userState) {
+            if ((this.get_GoldenSampleOperationCompleted == null)) {
+                this.get_GoldenSampleOperationCompleted = new System.Threading.SendOrPostCallback(this.Onget_GoldenSampleOperationCompleted);
+            }
+            this.InvokeAsync("get_GoldenSample", new object[] {
+                        CSN,
+                        ErrMsg}, this.get_GoldenSampleOperationCompleted, userState);
+        }
+        
+        private void Onget_GoldenSampleOperationCompleted(object arg) {
+            if ((this.get_GoldenSampleCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.get_GoldenSampleCompleted(this, new get_GoldenSampleCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/get_Carton_ByMO", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet get_Carton_ByMO(string MO, ref string ErrMsg) {
+            object[] results = this.Invoke("get_Carton_ByMO", new object[] {
+                        MO,
+                        ErrMsg});
+            ErrMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void get_Carton_ByMOAsync(string MO, string ErrMsg) {
+            this.get_Carton_ByMOAsync(MO, ErrMsg, null);
+        }
+        
+        /// <remarks/>
+        public void get_Carton_ByMOAsync(string MO, string ErrMsg, object userState) {
+            if ((this.get_Carton_ByMOOperationCompleted == null)) {
+                this.get_Carton_ByMOOperationCompleted = new System.Threading.SendOrPostCallback(this.Onget_Carton_ByMOOperationCompleted);
+            }
+            this.InvokeAsync("get_Carton_ByMO", new object[] {
+                        MO,
+                        ErrMsg}, this.get_Carton_ByMOOperationCompleted, userState);
+        }
+        
+        private void Onget_Carton_ByMOOperationCompleted(object arg) {
+            if ((this.get_Carton_ByMOCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.get_Carton_ByMOCompleted(this, new get_Carton_ByMOCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/getSPECIAL_CSN_DETAIL_ForATS", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public string getSPECIAL_CSN_DETAIL_ForATS(string CSN, string type, string Key, string cpn, string Value, ref string errMsg) {
+            object[] results = this.Invoke("getSPECIAL_CSN_DETAIL_ForATS", new object[] {
+                        CSN,
+                        type,
+                        Key,
+                        cpn,
+                        Value,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void getSPECIAL_CSN_DETAIL_ForATSAsync(string CSN, string type, string Key, string cpn, string Value, string errMsg) {
+            this.getSPECIAL_CSN_DETAIL_ForATSAsync(CSN, type, Key, cpn, Value, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void getSPECIAL_CSN_DETAIL_ForATSAsync(string CSN, string type, string Key, string cpn, string Value, string errMsg, object userState) {
+            if ((this.getSPECIAL_CSN_DETAIL_ForATSOperationCompleted == null)) {
+                this.getSPECIAL_CSN_DETAIL_ForATSOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetSPECIAL_CSN_DETAIL_ForATSOperationCompleted);
+            }
+            this.InvokeAsync("getSPECIAL_CSN_DETAIL_ForATS", new object[] {
+                        CSN,
+                        type,
+                        Key,
+                        cpn,
+                        Value,
+                        errMsg}, this.getSPECIAL_CSN_DETAIL_ForATSOperationCompleted, userState);
+        }
+        
+        private void OngetSPECIAL_CSN_DETAIL_ForATSOperationCompleted(object arg) {
+            if ((this.getSPECIAL_CSN_DETAIL_ForATSCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getSPECIAL_CSN_DETAIL_ForATSCompleted(this, new getSPECIAL_CSN_DETAIL_ForATSCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/set_Equipment_QUERY", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool set_Equipment_QUERY(string MODEL_NAME, string PN, string MODEL_TYPE, string STAGE, string STATION, string SN, string IP, string CREATE_BY, string LINE, ref string errMsg) {
+            object[] results = this.Invoke("set_Equipment_QUERY", new object[] {
+                        MODEL_NAME,
+                        PN,
+                        MODEL_TYPE,
+                        STAGE,
+                        STATION,
+                        SN,
+                        IP,
+                        CREATE_BY,
+                        LINE,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void set_Equipment_QUERYAsync(string MODEL_NAME, string PN, string MODEL_TYPE, string STAGE, string STATION, string SN, string IP, string CREATE_BY, string LINE, string errMsg) {
+            this.set_Equipment_QUERYAsync(MODEL_NAME, PN, MODEL_TYPE, STAGE, STATION, SN, IP, CREATE_BY, LINE, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void set_Equipment_QUERYAsync(string MODEL_NAME, string PN, string MODEL_TYPE, string STAGE, string STATION, string SN, string IP, string CREATE_BY, string LINE, string errMsg, object userState) {
+            if ((this.set_Equipment_QUERYOperationCompleted == null)) {
+                this.set_Equipment_QUERYOperationCompleted = new System.Threading.SendOrPostCallback(this.Onset_Equipment_QUERYOperationCompleted);
+            }
+            this.InvokeAsync("set_Equipment_QUERY", new object[] {
+                        MODEL_NAME,
+                        PN,
+                        MODEL_TYPE,
+                        STAGE,
+                        STATION,
+                        SN,
+                        IP,
+                        CREATE_BY,
+                        LINE,
+                        errMsg}, this.set_Equipment_QUERYOperationCompleted, userState);
+        }
+        
+        private void Onset_Equipment_QUERYOperationCompleted(object arg) {
+            if ((this.set_Equipment_QUERYCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.set_Equipment_QUERYCompleted(this, new set_Equipment_QUERYCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CHKBOXID", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet CHKBOXID(string CSN, ref string errMsg) {
+            object[] results = this.Invoke("CHKBOXID", new object[] {
+                        CSN,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CHKBOXIDAsync(string CSN, string errMsg) {
+            this.CHKBOXIDAsync(CSN, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void CHKBOXIDAsync(string CSN, string errMsg, object userState) {
+            if ((this.CHKBOXIDOperationCompleted == null)) {
+                this.CHKBOXIDOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCHKBOXIDOperationCompleted);
+            }
+            this.InvokeAsync("CHKBOXID", new object[] {
+                        CSN,
+                        errMsg}, this.CHKBOXIDOperationCompleted, userState);
+        }
+        
+        private void OnCHKBOXIDOperationCompleted(object arg) {
+            if ((this.CHKBOXIDCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CHKBOXIDCompleted(this, new CHKBOXIDCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/getmbprodssn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public string getmbprodssn(string mb_ssn, ref string errMsg) {
+            object[] results = this.Invoke("getmbprodssn", new object[] {
+                        mb_ssn,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void getmbprodssnAsync(string mb_ssn, string errMsg) {
+            this.getmbprodssnAsync(mb_ssn, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void getmbprodssnAsync(string mb_ssn, string errMsg, object userState) {
+            if ((this.getmbprodssnOperationCompleted == null)) {
+                this.getmbprodssnOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetmbprodssnOperationCompleted);
+            }
+            this.InvokeAsync("getmbprodssn", new object[] {
+                        mb_ssn,
+                        errMsg}, this.getmbprodssnOperationCompleted, userState);
+        }
+        
+        private void OngetmbprodssnOperationCompleted(object arg) {
+            if ((this.getmbprodssnCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getmbprodssnCompleted(this, new getmbprodssnCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ComparePO", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool ComparePO(string ssn, ref string errMsg) {
+            object[] results = this.Invoke("ComparePO", new object[] {
+                        ssn,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ComparePOAsync(string ssn, string errMsg) {
+            this.ComparePOAsync(ssn, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void ComparePOAsync(string ssn, string errMsg, object userState) {
+            if ((this.ComparePOOperationCompleted == null)) {
+                this.ComparePOOperationCompleted = new System.Threading.SendOrPostCallback(this.OnComparePOOperationCompleted);
+            }
+            this.InvokeAsync("ComparePO", new object[] {
+                        ssn,
+                        errMsg}, this.ComparePOOperationCompleted, userState);
+        }
+        
+        private void OnComparePOOperationCompleted(object arg) {
+            if ((this.ComparePOCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ComparePOCompleted(this, new ComparePOCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/getSMT_MAP_MBSNBYSN", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet getSMT_MAP_MBSNBYSN(string mb_ssn, ref string errMsg) {
+            object[] results = this.Invoke("getSMT_MAP_MBSNBYSN", new object[] {
+                        mb_ssn,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void getSMT_MAP_MBSNBYSNAsync(string mb_ssn, string errMsg) {
+            this.getSMT_MAP_MBSNBYSNAsync(mb_ssn, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void getSMT_MAP_MBSNBYSNAsync(string mb_ssn, string errMsg, object userState) {
+            if ((this.getSMT_MAP_MBSNBYSNOperationCompleted == null)) {
+                this.getSMT_MAP_MBSNBYSNOperationCompleted = new System.Threading.SendOrPostCallback(this.OngetSMT_MAP_MBSNBYSNOperationCompleted);
+            }
+            this.InvokeAsync("getSMT_MAP_MBSNBYSN", new object[] {
+                        mb_ssn,
+                        errMsg}, this.getSMT_MAP_MBSNBYSNOperationCompleted, userState);
+        }
+        
+        private void OngetSMT_MAP_MBSNBYSNOperationCompleted(object arg) {
+            if ((this.getSMT_MAP_MBSNBYSNCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.getSMT_MAP_MBSNBYSNCompleted(this, new getSMT_MAP_MBSNBYSNCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/Get_V_PICKING_MB_REELS", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet Get_V_PICKING_MB_REELS(string sn, string item, ref string errMsg) {
+            object[] results = this.Invoke("Get_V_PICKING_MB_REELS", new object[] {
+                        sn,
+                        item,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void Get_V_PICKING_MB_REELSAsync(string sn, string item, string errMsg) {
+            this.Get_V_PICKING_MB_REELSAsync(sn, item, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void Get_V_PICKING_MB_REELSAsync(string sn, string item, string errMsg, object userState) {
+            if ((this.Get_V_PICKING_MB_REELSOperationCompleted == null)) {
+                this.Get_V_PICKING_MB_REELSOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGet_V_PICKING_MB_REELSOperationCompleted);
+            }
+            this.InvokeAsync("Get_V_PICKING_MB_REELS", new object[] {
+                        sn,
+                        item,
+                        errMsg}, this.Get_V_PICKING_MB_REELSOperationCompleted, userState);
+        }
+        
+        private void OnGet_V_PICKING_MB_REELSOperationCompleted(object arg) {
+            if ((this.Get_V_PICKING_MB_REELSCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.Get_V_PICKING_MB_REELSCompleted(this, new Get_V_PICKING_MB_REELSCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GETWIPCARTON_ID", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public string GETWIPCARTON_ID(string CSN, ref string errMsg) {
+            object[] results = this.Invoke("GETWIPCARTON_ID", new object[] {
+                        CSN,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GETWIPCARTON_IDAsync(string CSN, string errMsg) {
+            this.GETWIPCARTON_IDAsync(CSN, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void GETWIPCARTON_IDAsync(string CSN, string errMsg, object userState) {
+            if ((this.GETWIPCARTON_IDOperationCompleted == null)) {
+                this.GETWIPCARTON_IDOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGETWIPCARTON_IDOperationCompleted);
+            }
+            this.InvokeAsync("GETWIPCARTON_ID", new object[] {
+                        CSN,
+                        errMsg}, this.GETWIPCARTON_IDOperationCompleted, userState);
+        }
+        
+        private void OnGETWIPCARTON_IDOperationCompleted(object arg) {
+            if ((this.GETWIPCARTON_IDCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GETWIPCARTON_IDCompleted(this, new GETWIPCARTON_IDCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ATSSnHoldOne", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool ATSSnHoldOne(string SSN, string hold_reason, string HOLD_CRITERIA, ref string errMsg) {
+            object[] results = this.Invoke("ATSSnHoldOne", new object[] {
+                        SSN,
+                        hold_reason,
+                        HOLD_CRITERIA,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ATSSnHoldOneAsync(string SSN, string hold_reason, string HOLD_CRITERIA, string errMsg) {
+            this.ATSSnHoldOneAsync(SSN, hold_reason, HOLD_CRITERIA, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void ATSSnHoldOneAsync(string SSN, string hold_reason, string HOLD_CRITERIA, string errMsg, object userState) {
+            if ((this.ATSSnHoldOneOperationCompleted == null)) {
+                this.ATSSnHoldOneOperationCompleted = new System.Threading.SendOrPostCallback(this.OnATSSnHoldOneOperationCompleted);
+            }
+            this.InvokeAsync("ATSSnHoldOne", new object[] {
+                        SSN,
+                        hold_reason,
+                        HOLD_CRITERIA,
+                        errMsg}, this.ATSSnHoldOneOperationCompleted, userState);
+        }
+        
+        private void OnATSSnHoldOneOperationCompleted(object arg) {
+            if ((this.ATSSnHoldOneCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ATSSnHoldOneCompleted(this, new ATSSnHoldOneCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GET_FIRST_PN", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public System.Data.DataSet GET_FIRST_PN(string Start_date, ref string errMsg) {
+            object[] results = this.Invoke("GET_FIRST_PN", new object[] {
+                        Start_date,
+                        errMsg});
+            errMsg = ((string)(results[1]));
+            return ((System.Data.DataSet)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GET_FIRST_PNAsync(string Start_date, string errMsg) {
+            this.GET_FIRST_PNAsync(Start_date, errMsg, null);
+        }
+        
+        /// <remarks/>
+        public void GET_FIRST_PNAsync(string Start_date, string errMsg, object userState) {
+            if ((this.GET_FIRST_PNOperationCompleted == null)) {
+                this.GET_FIRST_PNOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGET_FIRST_PNOperationCompleted);
+            }
+            this.InvokeAsync("GET_FIRST_PN", new object[] {
+                        Start_date,
+                        errMsg}, this.GET_FIRST_PNOperationCompleted, userState);
+        }
+        
+        private void OnGET_FIRST_PNOperationCompleted(object arg) {
+            if ((this.GET_FIRST_PNCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GET_FIRST_PNCompleted(this, new GET_FIRST_PNCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -8172,7 +8865,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     
     /// <remarks/>
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(IsStandardSampleOutput))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -8193,7 +8886,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -8274,7 +8967,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -8392,7 +9085,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://WNC.SFCS.ServiceCore.Services")]
     public enum LangType {
@@ -8412,7 +9105,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     
     /// <remarks/>
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(IsStandardSampleInput))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -8445,7 +9138,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -8502,7 +9195,7 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9037.0")]
     [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum SamplingType {
@@ -8515,11 +9208,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetEquipListCompletedEventHandler(object sender, GetEquipListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetEquipListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8549,11 +9242,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetSpcNoPassListCompletedEventHandler(object sender, GetSpcNoPassListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetSpcNoPassListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8583,11 +9276,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void chkRetestNGCompletedEventHandler(object sender, chkRetestNGCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class chkRetestNGCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8617,11 +9310,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSSNByBOXIDCompletedEventHandler(object sender, getSSNByBOXIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSSNByBOXIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8651,11 +9344,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GETBU_WIPMOCompletedEventHandler(object sender, GETBU_WIPMOCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GETBU_WIPMOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8685,11 +9378,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void checkIsOFREPCompletedEventHandler(object sender, checkIsOFREPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class checkIsOFREPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8719,11 +9412,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getFLEXFIELD_BySSNCompletedEventHandler(object sender, getFLEXFIELD_BySSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getFLEXFIELD_BySSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8753,11 +9446,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getStagNGPASSCountBycsnCompletedEventHandler(object sender, getStagNGPASSCountBycsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getStagNGPASSCountBycsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8787,11 +9480,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getWOSNCompletedEventHandler(object sender, getWOSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getWOSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8821,11 +9514,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getUpperStageProcessTimeBycsnCompletedEventHandler(object sender, getUpperStageProcessTimeBycsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getUpperStageProcessTimeBycsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8855,11 +9548,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ChkOPIDAndPasswordCompletedEventHandler(object sender, ChkOPIDAndPasswordCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ChkOPIDAndPasswordCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8889,11 +9582,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void chkPWDCompletedEventHandler(object sender, chkPWDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class chkPWDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8923,11 +9616,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void addSnHoldForATSCompletedEventHandler(object sender, addSnHoldForATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class addSnHoldForATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8957,11 +9650,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getMODownLoadTimeByCSNCompletedEventHandler(object sender, getMODownLoadTimeByCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getMODownLoadTimeByCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -8991,11 +9684,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Save_LOCK_MSG_ForATSCompletedEventHandler(object sender, Save_LOCK_MSG_ForATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Save_LOCK_MSG_ForATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9025,11 +9718,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void checkSNOFFRepairedCompletedEventHandler(object sender, checkSNOFFRepairedCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class checkSNOFFRepairedCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9059,11 +9752,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_RepairdataCompletedEventHandler(object sender, get_RepairdataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_RepairdataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9093,11 +9786,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void setPCB_STATUS_startForSPINGCompletedEventHandler(object sender, setPCB_STATUS_startForSPINGCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class setPCB_STATUS_startForSPINGCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9127,11 +9820,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void PickingCloseCompletedEventHandler(object sender, PickingCloseCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class PickingCloseCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9161,11 +9854,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetH3CURL_BYCSNCompletedEventHandler(object sender, GetH3CURL_BYCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetH3CURL_BYCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9195,11 +9888,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void RFID_Update_StatusCompletedEventHandler(object sender, RFID_Update_StatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class RFID_Update_StatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9229,11 +9922,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_MATERIAL_NAMECompletedEventHandler(object sender, Get_MATERIAL_NAMECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_MATERIAL_NAMECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9263,11 +9956,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_METAL_NAMECompletedEventHandler(object sender, Get_METAL_NAMECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_METAL_NAMECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9297,11 +9990,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_METAL_NUMBERCompletedEventHandler(object sender, Get_METAL_NUMBERCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_METAL_NUMBERCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9331,11 +10024,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_FIXTURESIZECompletedEventHandler(object sender, INSERT_FIXTURESIZECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_FIXTURESIZECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9365,11 +10058,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_QUOTE_MATERIALCompletedEventHandler(object sender, INSERT_QUOTE_MATERIALCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_QUOTE_MATERIALCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9399,11 +10092,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_METAL_STANDARDCompletedEventHandler(object sender, INSERT_METAL_STANDARDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_METAL_STANDARDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9433,11 +10126,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_MANUFACTURECompletedEventHandler(object sender, INSERT_MANUFACTURECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_MANUFACTURECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9467,11 +10160,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_RESOURCECompletedEventHandler(object sender, INSERT_RESOURCECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_RESOURCECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9501,11 +10194,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_QUOTATION_OUTPACKCompletedEventHandler(object sender, INSERT_QUOTATION_OUTPACKCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_QUOTATION_OUTPACKCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9535,11 +10228,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_PRCompletedEventHandler(object sender, UPDATE_PRCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_PRCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9569,11 +10262,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_GNUMCompletedEventHandler(object sender, UPDATE_GNUMCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_GNUMCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9603,11 +10296,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_ESTIMATE_DATECompletedEventHandler(object sender, UPDATE_ESTIMATE_DATECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_ESTIMATE_DATECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9637,11 +10330,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_ESTIMATE_DATE_RCompletedEventHandler(object sender, UPDATE_ESTIMATE_DATE_RCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_ESTIMATE_DATE_RCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9671,11 +10364,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_FIXTURE_MATERIAL_MANUFACTURECompletedEventHandler(object sender, GET_FIXTURE_MATERIAL_MANUFACTURECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_FIXTURE_MATERIAL_MANUFACTURECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9705,11 +10398,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_FIXTURE_MATERIALCompletedEventHandler(object sender, GET_FIXTURE_MATERIALCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_FIXTURE_MATERIALCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9739,11 +10432,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_FIXTURE_MATERIAL_TABLE_CCompletedEventHandler(object sender, INSERT_FIXTURE_MATERIAL_TABLE_CCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_FIXTURE_MATERIAL_TABLE_CCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9773,11 +10466,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_FIXTURE_MATERIAL_TABLE_MCompletedEventHandler(object sender, INSERT_FIXTURE_MATERIAL_TABLE_MCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_FIXTURE_MATERIAL_TABLE_MCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9807,11 +10500,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_QUOTE_IDCompletedEventHandler(object sender, GET_QUOTE_IDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_QUOTE_IDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9841,11 +10534,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_OTHERCompletedEventHandler(object sender, INSERT_OTHERCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_OTHERCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9875,11 +10568,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getmaterialnameIDBymaterialdescCompletedEventHandler(object sender, getmaterialnameIDBymaterialdescCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getmaterialnameIDBymaterialdescCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9909,11 +10602,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getsubbufixturenameByapplyidCompletedEventHandler(object sender, getsubbufixturenameByapplyidCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getsubbufixturenameByapplyidCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9943,11 +10636,45 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void getsubbufixturenameByapplystatusCompletedEventHandler(object sender, getsubbufixturenameByapplystatusCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class getsubbufixturenameByapplystatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal getsubbufixturenameByapplystatusCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_EQUIPMENT_MAINTAINCompletedEventHandler(object sender, UPDATE_EQUIPMENT_MAINTAINCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_EQUIPMENT_MAINTAINCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -9977,11 +10704,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_FIXTURE_COMPONENTCompletedEventHandler(object sender, UPDATE_FIXTURE_COMPONENTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_FIXTURE_COMPONENTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10011,11 +10738,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_APPLY_STATUSCompletedEventHandler(object sender, UPDATE_APPLY_STATUSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_APPLY_STATUSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10045,11 +10772,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_QUOTATIONCompletedEventHandler(object sender, UPDATE_QUOTATIONCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_QUOTATIONCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10079,11 +10806,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_EMS_FIXTURE_APPLY_INFOCompletedEventHandler(object sender, GET_EMS_FIXTURE_APPLY_INFOCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_EMS_FIXTURE_APPLY_INFOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10113,11 +10840,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_FIXTURE_MATERIAL_TABLE_DataSetCompletedEventHandler(object sender, INSERT_FIXTURE_MATERIAL_TABLE_DataSetCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_FIXTURE_MATERIAL_TABLE_DataSetCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10147,11 +10874,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void FIXTURE_MATERIAL_STOCKCompletedEventHandler(object sender, FIXTURE_MATERIAL_STOCKCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class FIXTURE_MATERIAL_STOCKCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10181,11 +10908,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void FIXTURE_MATERIAL_OUTCompletedEventHandler(object sender, FIXTURE_MATERIAL_OUTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class FIXTURE_MATERIAL_OUTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10215,11 +10942,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_EMS_FIXTURE_APPLY_BUY_INFOCompletedEventHandler(object sender, GET_EMS_FIXTURE_APPLY_BUY_INFOCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_EMS_FIXTURE_APPLY_BUY_INFOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10249,11 +10976,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_MATER_BUYCompletedEventHandler(object sender, GET_MATER_BUYCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_MATER_BUYCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10283,11 +11010,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void INSERT_MATER_BUYCompletedEventHandler(object sender, INSERT_MATER_BUYCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class INSERT_MATER_BUYCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10317,11 +11044,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_MATER_BUYCompletedEventHandler(object sender, UPDATE_MATER_BUYCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_MATER_BUYCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10367,11 +11094,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_EMS_ApplyCompletedEventHandler(object sender, GET_EMS_ApplyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_EMS_ApplyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10401,11 +11128,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_EMS_MATERIALCompletedEventHandler(object sender, GET_EMS_MATERIALCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_EMS_MATERIALCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10435,11 +11162,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UPDATE_PR_BY_APPLYCompletedEventHandler(object sender, UPDATE_PR_BY_APPLYCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UPDATE_PR_BY_APPLYCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10469,11 +11196,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_FIXTURE_MATERIAL_MANUFACTURE_BY_IDCompletedEventHandler(object sender, GET_FIXTURE_MATERIAL_MANUFACTURE_BY_IDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_FIXTURE_MATERIAL_MANUFACTURE_BY_IDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10503,11 +11230,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_FIXTURE_APPLY_PATHCompletedEventHandler(object sender, GET_FIXTURE_APPLY_PATHCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_FIXTURE_APPLY_PATHCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10537,11 +11264,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CHKSetting_ByPnCompletedEventHandler(object sender, CHKSetting_ByPnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CHKSetting_ByPnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10571,11 +11298,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSN_LENGTHCompletedEventHandler(object sender, getSN_LENGTHCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSN_LENGTHCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10605,11 +11332,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getRLC_Bake_ForAtsCompletedEventHandler(object sender, getRLC_Bake_ForAtsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getRLC_Bake_ForAtsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10639,11 +11366,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void check_SFCS_Stage_newCompletedEventHandler(object sender, check_SFCS_Stage_newCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class check_SFCS_Stage_newCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10673,11 +11400,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CheckDailySamplingCompletedEventHandler(object sender, CheckDailySamplingCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckDailySamplingCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10723,11 +11450,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void IsStandardSampleCompletedEventHandler(object sender, IsStandardSampleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class IsStandardSampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10749,11 +11476,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_Model_BYCSNCompletedEventHandler(object sender, GET_Model_BYCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_Model_BYCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10783,11 +11510,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void SET_checkrecordForATSCompletedEventHandler(object sender, SET_checkrecordForATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SET_checkrecordForATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10817,11 +11544,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getGoldenCSNList_BydateCompletedEventHandler(object sender, getGoldenCSNList_BydateCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getGoldenCSNList_BydateCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10851,11 +11578,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void SetGoldenSample_STATUSCompletedEventHandler(object sender, SetGoldenSample_STATUSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SetGoldenSample_STATUSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10885,11 +11612,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getGoldenSample_STATUSCompletedEventHandler(object sender, getGoldenSample_STATUSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getGoldenSample_STATUSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10919,11 +11646,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getKBMInfo_BylineCompletedEventHandler(object sender, getKBMInfo_BylineCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getKBMInfo_BylineCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10953,11 +11680,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void InsertValueCompletedEventHandler(object sender, InsertValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class InsertValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -10987,11 +11714,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getMo_StatusCompletedEventHandler(object sender, getMo_StatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getMo_StatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11013,11 +11740,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getipstageCompletedEventHandler(object sender, getipstageCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getipstageCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11047,11 +11774,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_modelqtyCompletedEventHandler(object sender, get_modelqtyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_modelqtyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11081,11 +11808,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_StationByIPCompletedEventHandler(object sender, get_StationByIPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_StationByIPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11115,11 +11842,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_SUBBUByIPCompletedEventHandler(object sender, get_SUBBUByIPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_SUBBUByIPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11149,11 +11876,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CheckRLCMeasureCompletedEventHandler(object sender, CheckRLCMeasureCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckRLCMeasureCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11183,11 +11910,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ReleaseRLCMeasureCompletedEventHandler(object sender, ReleaseRLCMeasureCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReleaseRLCMeasureCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11217,11 +11944,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_OpdatByCarIDForATSCompletedEventHandler(object sender, get_OpdatByCarIDForATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_OpdatByCarIDForATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11251,11 +11978,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_local_By_PNCompletedEventHandler(object sender, Get_local_By_PNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_local_By_PNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11285,11 +12012,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getVendorRepairDataCompletedEventHandler(object sender, getVendorRepairDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getVendorRepairDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11319,11 +12046,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_sfcs_set_valueCompletedEventHandler(object sender, get_sfcs_set_valueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_sfcs_set_valueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11353,11 +12080,603 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void GetkbmheadCompletedEventHandler(object sender, GetkbmheadCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetkbmheadCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetkbmheadCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void getoutputCompletedEventHandler(object sender, getoutputCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class getoutputCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal getoutputCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void Save_atp_first_conrirmCompletedEventHandler(object sender, Save_atp_first_conrirmCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class Save_atp_first_conrirmCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal Save_atp_first_conrirmCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string LINE {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+        
+        /// <remarks/>
+        public string testime {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[2]));
+            }
+        }
+        
+        /// <remarks/>
+        public string shift {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[3]));
+            }
+        }
+        
+        /// <remarks/>
+        public string csn {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[4]));
+            }
+        }
+        
+        /// <remarks/>
+        public string reult {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[5]));
+            }
+        }
+        
+        /// <remarks/>
+        public string value {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[6]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[7]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void get_MO_STATUSCompletedEventHandler(object sender, get_MO_STATUSCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class get_MO_STATUSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal get_MO_STATUSCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string ErrMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void get_GoldenSampleCompletedEventHandler(object sender, get_GoldenSampleCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class get_GoldenSampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal get_GoldenSampleCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string ErrMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void get_Carton_ByMOCompletedEventHandler(object sender, get_Carton_ByMOCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class get_Carton_ByMOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal get_Carton_ByMOCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string ErrMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void getSPECIAL_CSN_DETAIL_ForATSCompletedEventHandler(object sender, getSPECIAL_CSN_DETAIL_ForATSCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class getSPECIAL_CSN_DETAIL_ForATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal getSPECIAL_CSN_DETAIL_ForATSCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void set_Equipment_QUERYCompletedEventHandler(object sender, set_Equipment_QUERYCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class set_Equipment_QUERYCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal set_Equipment_QUERYCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void CHKBOXIDCompletedEventHandler(object sender, CHKBOXIDCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CHKBOXIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CHKBOXIDCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void getmbprodssnCompletedEventHandler(object sender, getmbprodssnCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class getmbprodssnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal getmbprodssnCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void ComparePOCompletedEventHandler(object sender, ComparePOCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ComparePOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ComparePOCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void getSMT_MAP_MBSNBYSNCompletedEventHandler(object sender, getSMT_MAP_MBSNBYSNCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class getSMT_MAP_MBSNBYSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal getSMT_MAP_MBSNBYSNCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void Get_V_PICKING_MB_REELSCompletedEventHandler(object sender, Get_V_PICKING_MB_REELSCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class Get_V_PICKING_MB_REELSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal Get_V_PICKING_MB_REELSCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void GETWIPCARTON_IDCompletedEventHandler(object sender, GETWIPCARTON_IDCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GETWIPCARTON_IDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GETWIPCARTON_IDCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void ATSSnHoldOneCompletedEventHandler(object sender, ATSSnHoldOneCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ATSSnHoldOneCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ATSSnHoldOneCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    public delegate void GET_FIRST_PNCompletedEventHandler(object sender, GET_FIRST_PNCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GET_FIRST_PNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GET_FIRST_PNCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public System.Data.DataSet Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((System.Data.DataSet)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string errMsg {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Delete_Golden_SampleCompletedEventHandler(object sender, Delete_Golden_SampleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Delete_Golden_SampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11387,11 +12706,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_Golden_SampleCompletedEventHandler(object sender, Check_Golden_SampleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_Golden_SampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11421,11 +12740,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_Golden_Sample2CompletedEventHandler(object sender, Check_Golden_Sample2CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_Golden_Sample2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11455,11 +12774,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_Golden_SampleCompletedEventHandler(object sender, Get_Golden_SampleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_Golden_SampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11489,11 +12808,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void SaveGolden_SampleCompletedEventHandler(object sender, SaveGolden_SampleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SaveGolden_SampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11523,11 +12842,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UpdateGolden_SampleCompletedEventHandler(object sender, UpdateGolden_SampleCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateGolden_SampleCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11557,11 +12876,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_Golden_Sample_WarningCompletedEventHandler(object sender, Check_Golden_Sample_WarningCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_Golden_Sample_WarningCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11591,11 +12910,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Set_DeviceCompletedEventHandler(object sender, Set_DeviceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Set_DeviceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11625,11 +12944,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void del_DeviceCompletedEventHandler(object sender, del_DeviceCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class del_DeviceCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11659,11 +12978,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getOP_IDCompletedEventHandler(object sender, getOP_IDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getOP_IDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11693,11 +13012,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void check_SFCS_StageCompletedEventHandler(object sender, check_SFCS_StageCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class check_SFCS_StageCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11727,11 +13046,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void check_SFCS_StageFor_BakingCompletedEventHandler(object sender, check_SFCS_StageFor_BakingCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class check_SFCS_StageFor_BakingCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11761,11 +13080,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void check_Curr_StageCompletedEventHandler(object sender, check_Curr_StageCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class check_Curr_StageCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11795,11 +13114,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_SsnLastReasonCompletedEventHandler(object sender, Get_SsnLastReasonCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_SsnLastReasonCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11821,11 +13140,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CompareSnCsnCompletedEventHandler(object sender, CompareSnCsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CompareSnCsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11855,11 +13174,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetPsnCompletedEventHandler(object sender, GetPsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetPsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11881,11 +13200,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CancelPsnCompletedEventHandler(object sender, CancelPsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CancelPsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11907,11 +13226,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetWo_InfoCompletedEventHandler(object sender, GetWo_InfoCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetWo_InfoCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11941,11 +13260,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Save_SN_TEST_BYHANDCompletedEventHandler(object sender, Save_SN_TEST_BYHANDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Save_SN_TEST_BYHANDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -11975,11 +13294,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getGoldenProdssnCompletedEventHandler(object sender, getGoldenProdssnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getGoldenProdssnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12009,11 +13328,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_Check_EquipCompletedEventHandler(object sender, ATS_Check_EquipCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_Check_EquipCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12043,11 +13362,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_Init_EquipCompletedEventHandler(object sender, ATS_Init_EquipCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_Init_EquipCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12077,11 +13396,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ReTestControl_QueryCompletedEventHandler(object sender, ReTestControl_QueryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReTestControl_QueryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12111,11 +13430,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ReTestControl_InsertCompletedEventHandler(object sender, ReTestControl_InsertCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReTestControl_InsertCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12145,11 +13464,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ReTestControl_DeleteCompletedEventHandler(object sender, ReTestControl_DeleteCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ReTestControl_DeleteCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12179,11 +13498,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void mAdo_SqlProCompletedEventHandler(object sender, mAdo_SqlProCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class mAdo_SqlProCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12205,11 +13524,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getGolden_SPN_CTRLCompletedEventHandler(object sender, getGolden_SPN_CTRLCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getGolden_SPN_CTRLCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12239,11 +13558,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getGolden_SPN_CTRL2CompletedEventHandler(object sender, getGolden_SPN_CTRL2CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getGolden_SPN_CTRL2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12273,11 +13592,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void set_Golden_SPN_CTRLCompletedEventHandler(object sender, set_Golden_SPN_CTRLCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class set_Golden_SPN_CTRLCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12307,11 +13626,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void del_Golden_SPN_CTRLCompletedEventHandler(object sender, del_Golden_SPN_CTRLCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class del_Golden_SPN_CTRLCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12341,11 +13660,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ASSP_V001CompletedEventHandler(object sender, ASSP_V001CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ASSP_V001CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12375,11 +13694,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_Register_V001CompletedEventHandler(object sender, ATS_Register_V001CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_Register_V001CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12409,11 +13728,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ASTP_Test_Initial_V001CompletedEventHandler(object sender, ASTP_Test_Initial_V001CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ASTP_Test_Initial_V001CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12443,11 +13762,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_Query_CSNCompletedEventHandler(object sender, ATS_Query_CSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_Query_CSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12477,11 +13796,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetPN_BySNCompletedEventHandler(object sender, GetPN_BySNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetPN_BySNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12511,11 +13830,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetWO_BySNCompletedEventHandler(object sender, GetWO_BySNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetWO_BySNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12545,11 +13864,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetNS_KeyCompletedEventHandler(object sender, GetNS_KeyCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetNS_KeyCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12579,11 +13898,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Save_FloTVProvisionDataCompletedEventHandler(object sender, Save_FloTVProvisionDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Save_FloTVProvisionDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12613,11 +13932,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Query_FloTVProvisionDataCompletedEventHandler(object sender, Query_FloTVProvisionDataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Query_FloTVProvisionDataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12647,11 +13966,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Query_FloTVProvisionDataHistoryCompletedEventHandler(object sender, Query_FloTVProvisionDataHistoryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Query_FloTVProvisionDataHistoryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12681,11 +14000,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_FloTV_ASN_data_TEMPCompletedEventHandler(object sender, get_FloTV_ASN_data_TEMPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_FloTV_ASN_data_TEMPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12715,11 +14034,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_FloTV_ASN_dataCompletedEventHandler(object sender, get_FloTV_ASN_dataCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_FloTV_ASN_dataCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12749,11 +14068,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void del_FloTV_SN_CSNCompletedEventHandler(object sender, del_FloTV_SN_CSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class del_FloTV_SN_CSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12783,11 +14102,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_SFCS_APPCompletedEventHandler(object sender, GET_SFCS_APPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_SFCS_APPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12817,11 +14136,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_SPN_STAGE_ChkTextFileCompletedEventHandler(object sender, GET_SPN_STAGE_ChkTextFileCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_SPN_STAGE_ChkTextFileCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12851,11 +14170,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_SPN_STAGECompletedEventHandler(object sender, GET_SPN_STAGECompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_SPN_STAGECompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12885,11 +14204,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void SET_SPN_STAGE_ChkTextFileCompletedEventHandler(object sender, SET_SPN_STAGE_ChkTextFileCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class SET_SPN_STAGE_ChkTextFileCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12919,11 +14238,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Start_ProductionCompletedEventHandler(object sender, Start_ProductionCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Start_ProductionCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12953,11 +14272,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_HP_StatusCompletedEventHandler(object sender, Check_HP_StatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_HP_StatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -12987,11 +14306,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getGoldenProdssn2CompletedEventHandler(object sender, getGoldenProdssn2CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getGoldenProdssn2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13021,11 +14340,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getQRCodeCompletedEventHandler(object sender, getQRCodeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getQRCodeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13055,11 +14374,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void selectSPIfileCompletedEventHandler(object sender, selectSPIfileCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class selectSPIfileCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13089,11 +14408,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GETCARTON_IDCompletedEventHandler(object sender, GETCARTON_IDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GETCARTON_IDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13123,11 +14442,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getPNbyCartonIDCompletedEventHandler(object sender, getPNbyCartonIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getPNbyCartonIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13157,11 +14476,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CheckTxPowerConfigCompletedEventHandler(object sender, CheckTxPowerConfigCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckTxPowerConfigCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13191,11 +14510,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getEMSStatusCompletedEventHandler(object sender, getEMSStatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getEMSStatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13225,11 +14544,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_PN_BYCSNCompletedEventHandler(object sender, GET_PN_BYCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_PN_BYCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13259,11 +14578,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_ExcepInfo_BYLineCompletedEventHandler(object sender, GET_ExcepInfo_BYLineCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_ExcepInfo_BYLineCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13293,11 +14612,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ASTP_Test_Initial_V003CompletedEventHandler(object sender, ASTP_Test_Initial_V003CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ASTP_Test_Initial_V003CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13327,11 +14646,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ASTP_Test_Initial_V004CompletedEventHandler(object sender, ASTP_Test_Initial_V004CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ASTP_Test_Initial_V004CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13361,11 +14680,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_stage_testCountCompletedEventHandler(object sender, get_stage_testCountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_stage_testCountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13395,11 +14714,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_TimeCompletedEventHandler(object sender, Check_TimeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_TimeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13429,11 +14748,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getServerTimeCompletedEventHandler(object sender, getServerTimeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getServerTimeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13463,11 +14782,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CheckDcTestCompletedEventHandler(object sender, CheckDcTestCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckDcTestCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13497,11 +14816,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkNextStageCompletedEventHandler(object sender, ATS_chkNextStageCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkNextStageCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13531,11 +14850,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkHoldCompletedEventHandler(object sender, ATS_chkHoldCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkHoldCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13565,11 +14884,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSN_TourCnt_By_IPCompletedEventHandler(object sender, getSN_TourCnt_By_IPCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSN_TourCnt_By_IPCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13599,11 +14918,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSPC_FLEXFIELDCompletedEventHandler(object sender, getSPC_FLEXFIELDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSPC_FLEXFIELDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13633,11 +14952,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkRepairReturnCompletedEventHandler(object sender, ATS_chkRepairReturnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkRepairReturnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13667,11 +14986,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSpcStatisticsCompletedEventHandler(object sender, getSpcStatisticsCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSpcStatisticsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13701,11 +15020,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void setSpcMoCpkLogCompletedEventHandler(object sender, setSpcMoCpkLogCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class setSpcMoCpkLogCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13735,11 +15054,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_SPN_QA_LOCK_ATSCompletedEventHandler(object sender, get_SPN_QA_LOCK_ATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_SPN_QA_LOCK_ATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13769,11 +15088,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void setLineCtlLogLongtestCompletedEventHandler(object sender, setLineCtlLogLongtestCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class setLineCtlLogLongtestCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13803,11 +15122,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getFLEXFIELD_ByCSNCompletedEventHandler(object sender, getFLEXFIELD_ByCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getFLEXFIELD_ByCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13837,11 +15156,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSN_ByCSNCompletedEventHandler(object sender, getSN_ByCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSN_ByCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13871,11 +15190,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getBOXIDbyCartonIDCompletedEventHandler(object sender, getBOXIDbyCartonIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getBOXIDbyCartonIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13905,11 +15224,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_cbsnCompletedEventHandler(object sender, get_cbsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_cbsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13939,11 +15258,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkRetestReturnCompletedEventHandler(object sender, ATS_chkRetestReturnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkRetestReturnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -13973,11 +15292,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void chkSpnStation_IpCompletedEventHandler(object sender, chkSpnStation_IpCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class chkSpnStation_IpCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14007,11 +15326,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void chkIPbyPNCompletedEventHandler(object sender, chkIPbyPNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class chkIPbyPNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14041,11 +15360,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void check_SFCSvATSCompletedEventHandler(object sender, check_SFCSvATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class check_SFCSvATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14075,11 +15394,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getCSNbyCartonIDCompletedEventHandler(object sender, getCSNbyCartonIDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getCSNbyCartonIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14109,11 +15428,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void check_BoxLastOnesCompletedEventHandler(object sender, check_BoxLastOnesCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class check_BoxLastOnesCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14143,11 +15462,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getPNGNDSbyCSNCompletedEventHandler(object sender, getPNGNDSbyCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getPNGNDSbyCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14177,11 +15496,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getBinCodeCompletedEventHandler(object sender, getBinCodeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getBinCodeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14211,11 +15530,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getModelNamebyCSNCompletedEventHandler(object sender, getModelNamebyCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getModelNamebyCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14245,11 +15564,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getCSN_by_ProdSSNCompletedEventHandler(object sender, getCSN_by_ProdSSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getCSN_by_ProdSSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14279,11 +15598,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkRetestReturnForMRBOXKBMCompletedEventHandler(object sender, ATS_chkRetestReturnForMRBOXKBMCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkRetestReturnForMRBOXKBMCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14313,11 +15632,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getMACS_by_ProdSSNCompletedEventHandler(object sender, getMACS_by_ProdSSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getMACS_by_ProdSSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14347,11 +15666,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getmo_by_ProdSSNCompletedEventHandler(object sender, getmo_by_ProdSSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getmo_by_ProdSSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14381,11 +15700,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getPPID_by_CSNCompletedEventHandler(object sender, getPPID_by_CSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getPPID_by_CSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14415,11 +15734,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSN_ForATSCompletedEventHandler(object sender, getSN_ForATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSN_ForATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14449,11 +15768,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_PNCompletedEventHandler(object sender, GET_PNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_PNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14483,11 +15802,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_snruleValueCompletedEventHandler(object sender, get_snruleValueCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_snruleValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14517,11 +15836,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void setIC_BODYTESTCompletedEventHandler(object sender, setIC_BODYTESTCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class setIC_BODYTESTCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14551,11 +15870,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_RLC_CheckHistoryCompletedEventHandler(object sender, Get_RLC_CheckHistoryCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_RLC_CheckHistoryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14585,11 +15904,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getModelNamebyCSN_2CompletedEventHandler(object sender, getModelNamebyCSN_2CompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getModelNamebyCSN_2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14619,11 +15938,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getCreatedTime_byCsnCompletedEventHandler(object sender, getCreatedTime_byCsnCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getCreatedTime_byCsnCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14653,11 +15972,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_PN_LOCK_ATSCompletedEventHandler(object sender, get_PN_LOCK_ATSCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_PN_LOCK_ATSCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14687,11 +16006,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkRetestReturnForNTGRCompletedEventHandler(object sender, ATS_chkRetestReturnForNTGRCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkRetestReturnForNTGRCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14721,11 +16040,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void ATS_chkRetestReturnNGEquipCompletedEventHandler(object sender, ATS_chkRetestReturnNGEquipCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class ATS_chkRetestReturnNGEquipCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14755,11 +16074,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_Lastmo_by_ProdSSNCompletedEventHandler(object sender, get_Lastmo_by_ProdSSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_Lastmo_by_ProdSSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14789,11 +16108,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSN_ByCSN_SameClassCompletedEventHandler(object sender, getSN_ByCSN_SameClassCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSN_ByCSN_SameClassCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14823,11 +16142,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getCUSTMO_ByCSNCompletedEventHandler(object sender, getCUSTMO_ByCSNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getCUSTMO_ByCSNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14857,11 +16176,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Insert_EQUIPMENT_USEDCompletedEventHandler(object sender, Insert_EQUIPMENT_USEDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Insert_EQUIPMENT_USEDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14891,11 +16210,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_EQUIPMENT_USEDCompletedEventHandler(object sender, Check_EQUIPMENT_USEDCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_EQUIPMENT_USEDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14925,11 +16244,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetEquipUseStatusCompletedEventHandler(object sender, GetEquipUseStatusCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetEquipUseStatusCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14959,11 +16278,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void UpdateEquipUseCountCompletedEventHandler(object sender, UpdateEquipUseCountCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class UpdateEquipUseCountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -14993,11 +16312,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getPrepareDIPMaterial_LOTNOCompletedEventHandler(object sender, getPrepareDIPMaterial_LOTNOCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getPrepareDIPMaterial_LOTNOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15027,11 +16346,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getErrCodeCompletedEventHandler(object sender, getErrCodeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getErrCodeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15061,11 +16380,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Check_RMA_ECOCompletedEventHandler(object sender, Check_RMA_ECOCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Check_RMA_ECOCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15095,11 +16414,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getLastTimeCompletedEventHandler(object sender, getLastTimeCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getLastTimeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15129,11 +16448,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GET_SNBATCH_INOUT_QTYCompletedEventHandler(object sender, GET_SNBATCH_INOUT_QTYCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GET_SNBATCH_INOUT_QTYCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15163,11 +16482,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_RFSPNCompletedEventHandler(object sender, get_RFSPNCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_RFSPNCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15197,11 +16516,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void get_SMTDCCompletedEventHandler(object sender, get_SMTDCCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class get_SMTDCCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15231,11 +16550,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getLastRecordCompletedEventHandler(object sender, getLastRecordCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getLastRecordCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15265,11 +16584,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void getSpcTestCompletedEventHandler(object sender, getSpcTestCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class getSpcTestCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15299,11 +16618,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void checkFixtureSamplingCompletedEventHandler(object sender, checkFixtureSamplingCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class checkFixtureSamplingCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15333,11 +16652,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void Get_StageCompletedEventHandler(object sender, Get_StageCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class Get_StageCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15367,11 +16686,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void CheckSnListCompletedEventHandler(object sender, CheckSnListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class CheckSnListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15401,11 +16720,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetPnListCompletedEventHandler(object sender, GetPnListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetPnListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
@@ -15435,11 +16754,11 @@ namespace ATSDeploySystem.PPIDMOTest {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     public delegate void GetStageListCompletedEventHandler(object sender, GetStageListCompletedEventArgs e);
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3062.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9037.0")]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     public partial class GetStageListCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {

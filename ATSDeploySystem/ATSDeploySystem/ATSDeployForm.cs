@@ -31,14 +31,16 @@ namespace ATSDeploySystem
     {
         public string CheckAdimn = "";
         public string LoginAccount = "";
+		public string CompanyCode = "";
 
-        List<string> UpdateListTemp;
+		List<string> UpdateListTemp;
         private float X;
         private float Y;
 
         public ATSDeployForm()
         {
             InitializeComponent();
+            sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -68,12 +70,6 @@ namespace ATSDeploySystem
             DRTemp.Close();
             CMDTemp.Dispose();
             SQLCommunicationFunction.CloseSqlConn(PublicConn);
-            //UpdateListTemp = new List<string> { };
-            //this.Resize += new EventHandler(Form_Resize);
-            //X = this.Width;
-            //Y = this.Height;
-            //setTag(this);
-            //Form_Resize(new object(), new EventArgs());
         }
 
         private void setTag(Control cons)
@@ -204,12 +200,12 @@ namespace ATSDeploySystem
                 sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
                 if (sftp.Connect())
                 {
-                    string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + "/";
-                    string ATSDeploySaveLocation_1 = $"ATSDeploySystem/";
-                    string ATSDeploySaveLocation_2 = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/";
-                    string ATSDeploySaveLocation_3 = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/";
-                    string ATSDeploySaveLocation_4 = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/";
-                    string ATSDeploySaveLocation_5 = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + "/";
+                    string ATSDeploySaveLocation = $"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + "/";
+                    string ATSDeploySaveLocation_1 = $"ATSDeploySystem/{CompanyCode}/";
+                    string ATSDeploySaveLocation_2 = $"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/";
+                    string ATSDeploySaveLocation_3 = $"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/";
+                    string ATSDeploySaveLocation_4 = $"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/";
+                    string ATSDeploySaveLocation_5 = $"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + "/";
 
                     if (!sftp.CheckDirectionExit(ATSDeploySaveLocation_1))//不存在
                     {
@@ -291,8 +287,8 @@ namespace ATSDeploySystem
                     }
 
                     //上传文档清单文件
-                    sftp.Put(UpdateLsitFileSaveName, $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + ".txt");
-                    if (!sftp.CheckFileExit($"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + ".txt"))
+                    sftp.Put(UpdateLsitFileSaveName, $"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + ".txt");
+                    if (!sftp.CheckFileExit($"ATSDeploySystem/{CompanyCode}/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver + ".txt"))
                     {
                         MessageBox.Show("自动部署上传程序失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         sftp.Disconnect();
@@ -304,7 +300,7 @@ namespace ATSDeploySystem
 
                     MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
                     SQLCommunicationFunction.OpenSqlConn(TempConn);
-                    string InsertString = string.Format("insert into {0} (model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}') ", SQLTableList.TableATSPNDetails, TempUpdatePNDetails.model, TempUpdatePNDetails.pn, TempUpdatePNDetails.stationno, TempUpdatePNDetails.stationname, TempUpdatePNDetails.ver, releaseremarks, TempUpdatePNDetails.status, TempUpdatePNDetails.createaccount, TempUpdatePNDetails.createtime);
+                    string InsertString = string.Format("insert into {0} (model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}','{10}') ", SQLTableList.TableATSPNDetails, TempUpdatePNDetails.model, TempUpdatePNDetails.pn, TempUpdatePNDetails.stationno, TempUpdatePNDetails.stationname, TempUpdatePNDetails.ver, releaseremarks, TempUpdatePNDetails.status, TempUpdatePNDetails.createaccount, TempUpdatePNDetails.createtime, CompanyCode);
                     MySqlCommand TempCmd = new MySqlCommand(InsertString, TempConn);
                     TempCmd.ExecuteNonQuery();
                     TempCmd.Dispose();
@@ -408,7 +404,7 @@ namespace ATSDeploySystem
 
             dg_ShowATSdeployDetails.Rows.Clear();
             MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-            string SerchString = string.Format("select model,pn,StationNo,StationName,ver,status,createaccount,createtime,approveaccount,approvetime,releaseremarks from {0} where model='{1}' and PN='{2}' and StationNo='{3}' and  StationName='{4}'", SQLTableList.TableATSPNDetails, SearchModel, SearchPN, SerachStationNo, SerachStationName);
+            string SerchString = string.Format("select model,pn,StationNo,StationName,ver,status,createaccount,createtime,approveaccount,approvetime,releaseremarks from {0} where model='{1}' and PN='{2}' and StationNo='{3}' and  StationName='{4}' and outCompany='{5}'", SQLTableList.TableATSPNDetails, SearchModel, SearchPN, SerachStationNo, SerachStationName, CompanyCode);
             SQLCommunicationFunction.OpenSqlConn(TempConn);
             DataTable Searchtable = SQLCommunicationFunction.GetTables(TempConn, SerchString);
             SQLCommunicationFunction.CloseSqlConn(TempConn);
@@ -458,7 +454,7 @@ namespace ATSDeploySystem
 
                 //旧版本Frozen
                 MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                string UpdateString = string.Format("update {0} set status='Frozen' where model='{1}' and pn='{2}' and StationNo='{3}' and StationName='{4}' and status='Approved'", SQLTableList.TableATSPNDetails, SearchModel, SearchPN, SerachStationNo, SerachStationName);
+                string UpdateString = string.Format("update {0} set status='Frozen' where model='{1}' and pn='{2}' and StationNo='{3}' and StationName='{4}' and status='Approved' and outCompany='{5}'", SQLTableList.TableATSPNDetails, SearchModel, SearchPN, SerachStationNo, SerachStationName, CompanyCode);
                 SQLCommunicationFunction.OpenSqlConn(TempConn);
                 MySqlCommand TempCmd = new MySqlCommand(UpdateString, TempConn);
                 TempCmd.ExecuteNonQuery();
@@ -466,7 +462,7 @@ namespace ATSDeploySystem
                 SQLCommunicationFunction.CloseSqlConn(TempConn);
 
                 //新版本Approve
-                UpdateString = string.Format("update {0} set status='Approved',ApproveAccount='{1}',ApproveTime='{2}' where  model='{3}' and pn='{4}' and StationNo='{5}' and StationName='{6}'  and ver='{7}'", SQLTableList.TableATSPNDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SearchModel, SearchPN, SerachStationNo, SerachStationName, SerachVer);
+                UpdateString = string.Format("update {0} set status='Approved',ApproveAccount='{1}',ApproveTime='{2}' where  model='{3}' and pn='{4}' and StationNo='{5}' and StationName='{6}'  and ver='{7}'and outCompany='{8}'", SQLTableList.TableATSPNDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SearchModel, SearchPN, SerachStationNo, SerachStationName, SerachVer,CompanyCode);
                 SQLCommunicationFunction.OpenSqlConn(TempConn);
                 TempCmd = new MySqlCommand(UpdateString, TempConn);
                 TempCmd.ExecuteNonQuery();
@@ -492,7 +488,7 @@ namespace ATSDeploySystem
                 sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
                 if (sftp.Connect())
                 {
-                    string DSFTPFileName = $"ATSDeploySystem/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/ApproveNote.txt";
+                    string DSFTPFileName = $"ATSDeploySystem/{CompanyCode}/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/ApproveNote.txt";
 
                     sftp.Put(FileName, DSFTPFileName);
                     if (!sftp.CheckFileExit(DSFTPFileName))
@@ -529,7 +525,7 @@ namespace ATSDeploySystem
             }
             dg_ShowATSdeployDetails.Rows.Clear();
             MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-            string SerchString = string.Format("select model,pn,StationNo,StationName,ver,status,createaccount,createtime,approveaccount,approvetime,releaseremarks from {0} where model='{1}' and PN='{2}'", SQLTableList.TableATSPNDetails, SearchModel, SearchPN, SearchModel, SearchPN);
+            string SerchString = string.Format("select model,pn,StationNo,StationName,ver,status,createaccount,createtime,approveaccount,approvetime,releaseremarks from {0} where model='{1}' and PN='{2}' and outCompany='{3}'", SQLTableList.TableATSPNDetails, SearchModel, SearchPN, CompanyCode);
             SQLCommunicationFunction.OpenSqlConn(TempConn);
             DataTable Searchtable = SQLCommunicationFunction.GetTables(TempConn, SerchString);
             SQLCommunicationFunction.CloseSqlConn(TempConn);
@@ -580,7 +576,7 @@ namespace ATSDeploySystem
                 {
                 }
                 //新版本Approve
-                string UpdateString = string.Format("update {0} set status='Frozen',ApproveAccount='{1}',ApproveTime='{2}' where  model='{3}' and pn='{4}' and StationNo='{5}' and StationName='{6}'  and ver='{7}'", SQLTableList.TableATSPNDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SearchModel, SearchPN, SerachStationNo, SerachStationName, SerachVer);
+                string UpdateString = string.Format("update {0} set status='Frozen',ApproveAccount='{1}',ApproveTime='{2}' where  model='{3}' and pn='{4}' and StationNo='{5}' and StationName='{6}'  and ver='{7}' and outCompany='{8}'", SQLTableList.TableATSPNDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SearchModel, SearchPN, SerachStationNo, SerachStationName, SerachVer, CompanyCode);
                 MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
                 SQLCommunicationFunction.OpenSqlConn(TempConn);
                 MySqlCommand TempCmd = new MySqlCommand(UpdateString, TempConn);
@@ -645,7 +641,7 @@ namespace ATSDeploySystem
                 sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
                 if (sftp.Connect())
                 {
-                    string DSFTPFileName = $"ATSDeploySystem/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/" + SerachVer + ".txt";
+                    string DSFTPFileName = $"ATSDeploySystem/{CompanyCode}/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/" + SerachVer + ".txt";
                     if (!sftp.CheckFileExit(DSFTPFileName))
                     {
                         MessageBox.Show("自动部署未发现此程序，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -677,7 +673,7 @@ namespace ATSDeploySystem
                                     if (!Directory.Exists(SaveDirectory + "/" + ReceiveAlllines[i].Split('/')[0]))
                                         Directory.CreateDirectory(SaveDirectory + "/" + ReceiveAlllines[i].Split('/')[0]);
                                 }
-                                string DlownLoadSFTPFileName = $"ATSDeploySystem/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/" + SerachVer + "/" + ReceiveAlllines[i];
+                                string DlownLoadSFTPFileName = $"ATSDeploySystem/{CompanyCode}/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/" + SerachVer + "/" + ReceiveAlllines[i];
                                 string SaveLocationFileName = DirectionShow + "/" + SearchPN + "/" + ReceiveAlllines[i];
                                 if (!sftp.Get(DlownLoadSFTPFileName, SaveLocationFileName))
                                 {

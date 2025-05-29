@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s1="http://WNC.SFCS.ServiceCore.Services" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s1="http://WNC.SFCS.ServiceCore.Services" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
       <s:import namespace="http://WNC.SFCS.ServiceCore.Services" />
@@ -162,7 +162,7 @@
       <s:element name="getStagNGPASSCountBycsn">
         <s:complexType>
           <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="CSN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SnWoInfo" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="Stage" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="StartTime" type="s:string" />
             <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
@@ -897,6 +897,29 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="getsubbufixturenameByapplyidResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getsubbufixturenameByapplystatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="apply_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getsubbufixturenameByapplystatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getsubbufixturenameByapplystatusResult">
               <s:complexType>
                 <s:sequence>
                   <s:element ref="s:schema" />
@@ -1843,6 +1866,360 @@
               </s:complexType>
             </s:element>
             <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Getkbmhead">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LINE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetkbmheadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetkbmheadResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getoutput">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="bu" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ORGID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MODELNAME" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="To_From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="To_END" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getoutputResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getoutputResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Save_atp_first_conrirm">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LINE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="testime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shift" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="csn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Save_atp_first_conrirmResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Save_atp_first_conrirmResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="LINE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="testime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="shift" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="csn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="get_MO_STATUS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BU" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Date_From" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Date_To" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="get_MO_STATUSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="get_MO_STATUSResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="get_GoldenSample">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CSN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="get_GoldenSampleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="get_GoldenSampleResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="get_Carton_ByMO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="get_Carton_ByMOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="get_Carton_ByMOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="ErrMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSPECIAL_CSN_DETAIL_ForATS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CSN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Key" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cpn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSPECIAL_CSN_DETAIL_ForATSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getSPECIAL_CSN_DETAIL_ForATSResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="set_Equipment_QUERY">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MODEL_NAME" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MODEL_TYPE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="STAGE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="STATION" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CREATE_BY" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LINE" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="set_Equipment_QUERYResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="set_Equipment_QUERYResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CHKBOXID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CSN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CHKBOXIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CHKBOXIDResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getmbprodssn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mb_ssn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getmbprodssnResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getmbprodssnResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ComparePO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ssn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ComparePOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ComparePOResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSMT_MAP_MBSNBYSN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mb_ssn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSMT_MAP_MBSNBYSNResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getSMT_MAP_MBSNBYSNResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_V_PICKING_MB_REELS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="item" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_V_PICKING_MB_REELSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_V_PICKING_MB_REELSResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GETWIPCARTON_ID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CSN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GETWIPCARTON_IDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GETWIPCARTON_IDResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ATSSnHoldOne">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SSN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="hold_reason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HOLD_CRITERIA" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ATSSnHoldOneResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ATSSnHoldOneResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GET_FIRST_PN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Start_date" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GET_FIRST_PNResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GET_FIRST_PNResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="errMsg" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -4518,6 +4895,12 @@
   <wsdl:message name="getsubbufixturenameByapplyidSoapOut">
     <wsdl:part name="parameters" element="tns:getsubbufixturenameByapplyidResponse" />
   </wsdl:message>
+  <wsdl:message name="getsubbufixturenameByapplystatusSoapIn">
+    <wsdl:part name="parameters" element="tns:getsubbufixturenameByapplystatus" />
+  </wsdl:message>
+  <wsdl:message name="getsubbufixturenameByapplystatusSoapOut">
+    <wsdl:part name="parameters" element="tns:getsubbufixturenameByapplystatusResponse" />
+  </wsdl:message>
   <wsdl:message name="UPDATE_EQUIPMENT_MAINTAINSoapIn">
     <wsdl:part name="parameters" element="tns:UPDATE_EQUIPMENT_MAINTAIN" />
   </wsdl:message>
@@ -4763,6 +5146,102 @@
   </wsdl:message>
   <wsdl:message name="get_sfcs_set_valueSoapOut">
     <wsdl:part name="parameters" element="tns:get_sfcs_set_valueResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetkbmheadSoapIn">
+    <wsdl:part name="parameters" element="tns:Getkbmhead" />
+  </wsdl:message>
+  <wsdl:message name="GetkbmheadSoapOut">
+    <wsdl:part name="parameters" element="tns:GetkbmheadResponse" />
+  </wsdl:message>
+  <wsdl:message name="getoutputSoapIn">
+    <wsdl:part name="parameters" element="tns:getoutput" />
+  </wsdl:message>
+  <wsdl:message name="getoutputSoapOut">
+    <wsdl:part name="parameters" element="tns:getoutputResponse" />
+  </wsdl:message>
+  <wsdl:message name="Save_atp_first_conrirmSoapIn">
+    <wsdl:part name="parameters" element="tns:Save_atp_first_conrirm" />
+  </wsdl:message>
+  <wsdl:message name="Save_atp_first_conrirmSoapOut">
+    <wsdl:part name="parameters" element="tns:Save_atp_first_conrirmResponse" />
+  </wsdl:message>
+  <wsdl:message name="get_MO_STATUSSoapIn">
+    <wsdl:part name="parameters" element="tns:get_MO_STATUS" />
+  </wsdl:message>
+  <wsdl:message name="get_MO_STATUSSoapOut">
+    <wsdl:part name="parameters" element="tns:get_MO_STATUSResponse" />
+  </wsdl:message>
+  <wsdl:message name="get_GoldenSampleSoapIn">
+    <wsdl:part name="parameters" element="tns:get_GoldenSample" />
+  </wsdl:message>
+  <wsdl:message name="get_GoldenSampleSoapOut">
+    <wsdl:part name="parameters" element="tns:get_GoldenSampleResponse" />
+  </wsdl:message>
+  <wsdl:message name="get_Carton_ByMOSoapIn">
+    <wsdl:part name="parameters" element="tns:get_Carton_ByMO" />
+  </wsdl:message>
+  <wsdl:message name="get_Carton_ByMOSoapOut">
+    <wsdl:part name="parameters" element="tns:get_Carton_ByMOResponse" />
+  </wsdl:message>
+  <wsdl:message name="getSPECIAL_CSN_DETAIL_ForATSSoapIn">
+    <wsdl:part name="parameters" element="tns:getSPECIAL_CSN_DETAIL_ForATS" />
+  </wsdl:message>
+  <wsdl:message name="getSPECIAL_CSN_DETAIL_ForATSSoapOut">
+    <wsdl:part name="parameters" element="tns:getSPECIAL_CSN_DETAIL_ForATSResponse" />
+  </wsdl:message>
+  <wsdl:message name="set_Equipment_QUERYSoapIn">
+    <wsdl:part name="parameters" element="tns:set_Equipment_QUERY" />
+  </wsdl:message>
+  <wsdl:message name="set_Equipment_QUERYSoapOut">
+    <wsdl:part name="parameters" element="tns:set_Equipment_QUERYResponse" />
+  </wsdl:message>
+  <wsdl:message name="CHKBOXIDSoapIn">
+    <wsdl:part name="parameters" element="tns:CHKBOXID" />
+  </wsdl:message>
+  <wsdl:message name="CHKBOXIDSoapOut">
+    <wsdl:part name="parameters" element="tns:CHKBOXIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="getmbprodssnSoapIn">
+    <wsdl:part name="parameters" element="tns:getmbprodssn" />
+  </wsdl:message>
+  <wsdl:message name="getmbprodssnSoapOut">
+    <wsdl:part name="parameters" element="tns:getmbprodssnResponse" />
+  </wsdl:message>
+  <wsdl:message name="ComparePOSoapIn">
+    <wsdl:part name="parameters" element="tns:ComparePO" />
+  </wsdl:message>
+  <wsdl:message name="ComparePOSoapOut">
+    <wsdl:part name="parameters" element="tns:ComparePOResponse" />
+  </wsdl:message>
+  <wsdl:message name="getSMT_MAP_MBSNBYSNSoapIn">
+    <wsdl:part name="parameters" element="tns:getSMT_MAP_MBSNBYSN" />
+  </wsdl:message>
+  <wsdl:message name="getSMT_MAP_MBSNBYSNSoapOut">
+    <wsdl:part name="parameters" element="tns:getSMT_MAP_MBSNBYSNResponse" />
+  </wsdl:message>
+  <wsdl:message name="Get_V_PICKING_MB_REELSSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_V_PICKING_MB_REELS" />
+  </wsdl:message>
+  <wsdl:message name="Get_V_PICKING_MB_REELSSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_V_PICKING_MB_REELSResponse" />
+  </wsdl:message>
+  <wsdl:message name="GETWIPCARTON_IDSoapIn">
+    <wsdl:part name="parameters" element="tns:GETWIPCARTON_ID" />
+  </wsdl:message>
+  <wsdl:message name="GETWIPCARTON_IDSoapOut">
+    <wsdl:part name="parameters" element="tns:GETWIPCARTON_IDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ATSSnHoldOneSoapIn">
+    <wsdl:part name="parameters" element="tns:ATSSnHoldOne" />
+  </wsdl:message>
+  <wsdl:message name="ATSSnHoldOneSoapOut">
+    <wsdl:part name="parameters" element="tns:ATSSnHoldOneResponse" />
+  </wsdl:message>
+  <wsdl:message name="GET_FIRST_PNSoapIn">
+    <wsdl:part name="parameters" element="tns:GET_FIRST_PN" />
+  </wsdl:message>
+  <wsdl:message name="GET_FIRST_PNSoapOut">
+    <wsdl:part name="parameters" element="tns:GET_FIRST_PNResponse" />
   </wsdl:message>
   <wsdl:message name="Delete_Golden_SampleSoapIn">
     <wsdl:part name="parameters" element="tns:Delete_Golden_Sample" />
@@ -5735,6 +6214,10 @@
       <wsdl:input message="tns:getsubbufixturenameByapplyidSoapIn" />
       <wsdl:output message="tns:getsubbufixturenameByapplyidSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="getsubbufixturenameByapplystatus">
+      <wsdl:input message="tns:getsubbufixturenameByapplystatusSoapIn" />
+      <wsdl:output message="tns:getsubbufixturenameByapplystatusSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="UPDATE_EQUIPMENT_MAINTAIN">
       <wsdl:input message="tns:UPDATE_EQUIPMENT_MAINTAINSoapIn" />
       <wsdl:output message="tns:UPDATE_EQUIPMENT_MAINTAINSoapOut" />
@@ -5898,6 +6381,70 @@
     <wsdl:operation name="get_sfcs_set_value">
       <wsdl:input message="tns:get_sfcs_set_valueSoapIn" />
       <wsdl:output message="tns:get_sfcs_set_valueSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Getkbmhead">
+      <wsdl:input message="tns:GetkbmheadSoapIn" />
+      <wsdl:output message="tns:GetkbmheadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getoutput">
+      <wsdl:input message="tns:getoutputSoapIn" />
+      <wsdl:output message="tns:getoutputSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Save_atp_first_conrirm">
+      <wsdl:input message="tns:Save_atp_first_conrirmSoapIn" />
+      <wsdl:output message="tns:Save_atp_first_conrirmSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="get_MO_STATUS">
+      <wsdl:input message="tns:get_MO_STATUSSoapIn" />
+      <wsdl:output message="tns:get_MO_STATUSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="get_GoldenSample">
+      <wsdl:input message="tns:get_GoldenSampleSoapIn" />
+      <wsdl:output message="tns:get_GoldenSampleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="get_Carton_ByMO">
+      <wsdl:input message="tns:get_Carton_ByMOSoapIn" />
+      <wsdl:output message="tns:get_Carton_ByMOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getSPECIAL_CSN_DETAIL_ForATS">
+      <wsdl:input message="tns:getSPECIAL_CSN_DETAIL_ForATSSoapIn" />
+      <wsdl:output message="tns:getSPECIAL_CSN_DETAIL_ForATSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="set_Equipment_QUERY">
+      <wsdl:input message="tns:set_Equipment_QUERYSoapIn" />
+      <wsdl:output message="tns:set_Equipment_QUERYSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CHKBOXID">
+      <wsdl:input message="tns:CHKBOXIDSoapIn" />
+      <wsdl:output message="tns:CHKBOXIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getmbprodssn">
+      <wsdl:input message="tns:getmbprodssnSoapIn" />
+      <wsdl:output message="tns:getmbprodssnSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ComparePO">
+      <wsdl:input message="tns:ComparePOSoapIn" />
+      <wsdl:output message="tns:ComparePOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getSMT_MAP_MBSNBYSN">
+      <wsdl:input message="tns:getSMT_MAP_MBSNBYSNSoapIn" />
+      <wsdl:output message="tns:getSMT_MAP_MBSNBYSNSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Get_V_PICKING_MB_REELS">
+      <wsdl:input message="tns:Get_V_PICKING_MB_REELSSoapIn" />
+      <wsdl:output message="tns:Get_V_PICKING_MB_REELSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GETWIPCARTON_ID">
+      <wsdl:input message="tns:GETWIPCARTON_IDSoapIn" />
+      <wsdl:output message="tns:GETWIPCARTON_IDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ATSSnHoldOne">
+      <wsdl:input message="tns:ATSSnHoldOneSoapIn" />
+      <wsdl:output message="tns:ATSSnHoldOneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GET_FIRST_PN">
+      <wsdl:input message="tns:GET_FIRST_PNSoapIn" />
+      <wsdl:output message="tns:GET_FIRST_PNSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="Delete_Golden_Sample">
       <wsdl:input message="tns:Delete_Golden_SampleSoapIn" />
@@ -6812,6 +7359,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="getsubbufixturenameByapplystatus">
+      <soap:operation soapAction="http://tempuri.org/getsubbufixturenameByapplystatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UPDATE_EQUIPMENT_MAINTAIN">
       <soap:operation soapAction="http://tempuri.org/UPDATE_EQUIPMENT_MAINTAIN" style="document" />
       <wsdl:input>
@@ -7174,6 +7730,150 @@
     </wsdl:operation>
     <wsdl:operation name="get_sfcs_set_value">
       <soap:operation soapAction="http://tempuri.org/get_sfcs_set_value" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Getkbmhead">
+      <soap:operation soapAction="http://tempuri.org/Getkbmhead" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getoutput">
+      <soap:operation soapAction="http://tempuri.org/getoutput" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Save_atp_first_conrirm">
+      <soap:operation soapAction="http://tempuri.org/Save_atp_first_conrirm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="get_MO_STATUS">
+      <soap:operation soapAction="http://tempuri.org/get_MO_STATUS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="get_GoldenSample">
+      <soap:operation soapAction="http://tempuri.org/get_GoldenSample" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="get_Carton_ByMO">
+      <soap:operation soapAction="http://tempuri.org/get_Carton_ByMO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSPECIAL_CSN_DETAIL_ForATS">
+      <soap:operation soapAction="http://tempuri.org/getSPECIAL_CSN_DETAIL_ForATS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="set_Equipment_QUERY">
+      <soap:operation soapAction="http://tempuri.org/set_Equipment_QUERY" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CHKBOXID">
+      <soap:operation soapAction="http://tempuri.org/CHKBOXID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getmbprodssn">
+      <soap:operation soapAction="http://tempuri.org/getmbprodssn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ComparePO">
+      <soap:operation soapAction="http://tempuri.org/ComparePO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSMT_MAP_MBSNBYSN">
+      <soap:operation soapAction="http://tempuri.org/getSMT_MAP_MBSNBYSN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_V_PICKING_MB_REELS">
+      <soap:operation soapAction="http://tempuri.org/Get_V_PICKING_MB_REELS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GETWIPCARTON_ID">
+      <soap:operation soapAction="http://tempuri.org/GETWIPCARTON_ID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ATSSnHoldOne">
+      <soap:operation soapAction="http://tempuri.org/ATSSnHoldOne" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GET_FIRST_PN">
+      <soap:operation soapAction="http://tempuri.org/GET_FIRST_PN" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -8660,6 +9360,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="getsubbufixturenameByapplystatus">
+      <soap12:operation soapAction="http://tempuri.org/getsubbufixturenameByapplystatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UPDATE_EQUIPMENT_MAINTAIN">
       <soap12:operation soapAction="http://tempuri.org/UPDATE_EQUIPMENT_MAINTAIN" style="document" />
       <wsdl:input>
@@ -9022,6 +9731,150 @@
     </wsdl:operation>
     <wsdl:operation name="get_sfcs_set_value">
       <soap12:operation soapAction="http://tempuri.org/get_sfcs_set_value" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Getkbmhead">
+      <soap12:operation soapAction="http://tempuri.org/Getkbmhead" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getoutput">
+      <soap12:operation soapAction="http://tempuri.org/getoutput" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Save_atp_first_conrirm">
+      <soap12:operation soapAction="http://tempuri.org/Save_atp_first_conrirm" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="get_MO_STATUS">
+      <soap12:operation soapAction="http://tempuri.org/get_MO_STATUS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="get_GoldenSample">
+      <soap12:operation soapAction="http://tempuri.org/get_GoldenSample" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="get_Carton_ByMO">
+      <soap12:operation soapAction="http://tempuri.org/get_Carton_ByMO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSPECIAL_CSN_DETAIL_ForATS">
+      <soap12:operation soapAction="http://tempuri.org/getSPECIAL_CSN_DETAIL_ForATS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="set_Equipment_QUERY">
+      <soap12:operation soapAction="http://tempuri.org/set_Equipment_QUERY" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CHKBOXID">
+      <soap12:operation soapAction="http://tempuri.org/CHKBOXID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getmbprodssn">
+      <soap12:operation soapAction="http://tempuri.org/getmbprodssn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ComparePO">
+      <soap12:operation soapAction="http://tempuri.org/ComparePO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSMT_MAP_MBSNBYSN">
+      <soap12:operation soapAction="http://tempuri.org/getSMT_MAP_MBSNBYSN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Get_V_PICKING_MB_REELS">
+      <soap12:operation soapAction="http://tempuri.org/Get_V_PICKING_MB_REELS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GETWIPCARTON_ID">
+      <soap12:operation soapAction="http://tempuri.org/GETWIPCARTON_ID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ATSSnHoldOne">
+      <soap12:operation soapAction="http://tempuri.org/ATSSnHoldOne" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GET_FIRST_PN">
+      <soap12:operation soapAction="http://tempuri.org/GET_FIRST_PN" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

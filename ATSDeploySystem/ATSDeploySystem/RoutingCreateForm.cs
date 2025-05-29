@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 using System.IO;
+using Dapper;
 
 namespace ATSDeploySystem
 {
@@ -33,36 +34,33 @@ namespace ATSDeploySystem
             cmb_SearchModel.Items.Clear();
             txt_pn.Items.Clear();
             cmb_SearchPN.Items.Clear();
-            MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-            SQLCommunicationFunction.OpenSqlConn(PublicConn);
-            string searchstring = string.Format("select  DISTINCT  Model,PN from {0}", SQLTableList.TablePNRoutingDetails);
-            MySqlCommand CMDTemp = new MySqlCommand(searchstring, PublicConn);
-            MySqlDataReader DRTemp = CMDTemp.ExecuteReader();
-            while (DRTemp.Read())
+            using (var PublicConn = SQLCommunicationFunction.BuildQueryConnection())
             {
-                if (!txt_model.Items.Contains(DRTemp.GetString("Model")))
+				string searchstring = "select  DISTINCT  Model,PN from pnroutingdetails";
+				var DRTemps2 = PublicConn.QueryFirstOrDefault<pnroutingdetails>(searchstring);
+				var DRTemps = PublicConn.Query<pnroutingdetails>(searchstring);
+                foreach (var DRTemp in DRTemps)
                 {
-                    txt_model.Items.Add(DRTemp.GetString("Model"));
-                }
+                    if (!txt_model.Items.Contains(DRTemp.Model))
+                    {
+                        txt_model.Items.Add(DRTemp.Model);
+                    }
 
-                if (!cmb_SearchModel.Items.Contains(DRTemp.GetString("Model")))
-                {
-                    cmb_SearchModel.Items.Add(DRTemp.GetString("Model"));
-                }
+                    if (!cmb_SearchModel.Items.Contains(DRTemp.Model))
+                    {
+                        cmb_SearchModel.Items.Add(DRTemp.Model);
+                    }
 
-                if (!txt_pn.Items.Contains(DRTemp.GetString("PN")))
-                {
-                    txt_pn.Items.Add(DRTemp.GetString("PN"));
-                }
-                if (!cmb_SearchPN.Items.Contains(DRTemp.GetString("PN")))
-                {
-                    cmb_SearchPN.Items.Add(DRTemp.GetString("PN"));
+                    if (!txt_pn.Items.Contains(DRTemp.PN))
+                    {
+                        txt_pn.Items.Add(DRTemp.PN);
+                    }
+                    if (!cmb_SearchPN.Items.Contains(DRTemp.PN))
+                    {
+                        cmb_SearchPN.Items.Add(DRTemp.PN);
+                    }
                 }
             }
-            DRTemp.Close();
-            CMDTemp.Dispose();
-            SQLCommunicationFunction.CloseSqlConn(PublicConn);
-
         }
 
         private void button1_Click(object sender, EventArgs e)

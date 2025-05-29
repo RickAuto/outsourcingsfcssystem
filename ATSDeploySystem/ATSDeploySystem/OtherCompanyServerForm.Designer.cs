@@ -141,7 +141,7 @@
             this.MainMenuStrip = this.menuStrip1;
             this.MaximizeBox = false;
             this.Name = "OtherCompanyServerForm";
-            this.Text = "NYC-CQ-ServerForm";
+            this.Text = " V3.0.0.2";
             this.Load += new System.EventHandler(this.OtherCompanyServerForm_Load);
             this.contextMenuStrip1.ResumeLayout(false);
             this.menuStrip1.ResumeLayout(false);

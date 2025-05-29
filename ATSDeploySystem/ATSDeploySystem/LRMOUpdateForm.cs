@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using MySql.Data.MySqlClient;
+using Dapper;
 
 namespace ATSDeploySystem
 {
@@ -16,6 +17,8 @@ namespace ATSDeploySystem
     {
         public string CheckAdimn = "";
         public string LoginAccount = "";
+        public string CompanyCode = "";
+        
         public LRMOUpdateForm()
         {
             InitializeComponent();
@@ -32,21 +35,62 @@ namespace ATSDeploySystem
         {
             dg_PPIDDetails.Rows.Clear();
             string SearchMO = txt_SearchMO.Text.ToUpper().Trim();
+            string PreSearchMO = string.Empty;
             if (SearchMO == "")
             {
                 MessageBox.Show("请输入需要查询的工单信息", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txt_SearchMO.Focus();
                 return;
             }
-            else
+            if(!Program.OrgDic.ContainsKey(SearchMO.Substring(0, 3)))
             {
+                MessageBox.Show("请输入正確的工单信息", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txt_SearchMO.Focus();
+                return;
             }
             int orgId = Program.OrgDic[SearchMO.Substring(0, 3)];
+            int UpdateMOQty = 0;
+            if (SearchMO.Substring(4, 1) == "L") //第5碼為L SFCS虛擬工單
+            {
+                WoService.WO woClient = new WoService.WO();
+                string errMsg = string.Empty;
+                var ds = woClient.GetSFCS_virtual_WO_New(SearchMO, ref errMsg);
+                if (ds.Tables[0].Rows.Count == 0)
+                {
+                    MessageBox.Show("虛擬工单信息不存在，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    txt_SearchMO.Focus();
+                    return;
+                }
+                PreSearchMO = ds.Tables[0].Rows[0]["OLD_MO"].ToString();
+                UpdateMOQty = Convert.ToInt32(ds.Tables[0].Rows[0]["QTY"]);
 
+                using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                {
+                    int value = connection.ExecuteScalar<int>("select count(1) from otherscompany_mo where Mo=@Mo and OutCompany=@OutCompany", new { Mo = PreSearchMO, OutCompany = CompanyCode });
+                    if (value == 0)
+                    {
+                        MessageBox.Show("沒有找到虛擬工單對應的正常工單的上傳記錄，請檢查！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        txt_SearchMO.Focus();
+                        return;
+                    }
+                }
+            }
             this.dg_MODetails.DataSource = null;
             WebserverGetWipData.WS_WIP AAATemp = new WebserverGetWipData.WS_WIP();
-            DataSet BBBTemp = AAATemp.GetMO(SearchMO, orgId.ToString());
-
+            DataSet BBBTemp = null;
+            if (string.IsNullOrEmpty(PreSearchMO))
+            {
+                 BBBTemp = AAATemp.GetMO(SearchMO, orgId.ToString());
+            }
+            else
+            {
+                BBBTemp = AAATemp.GetMO(PreSearchMO, orgId.ToString());
+                DataColumn dc = new DataColumn("Old Mo",typeof(string));
+                BBBTemp.Tables[0].Columns.Add(dc);
+                BBBTemp.Tables[0].Rows[0]["MO"] = SearchMO;
+                BBBTemp.Tables[0].Rows[0]["QTY"] = UpdateMOQty;
+                BBBTemp.Tables[0].Rows[0]["Old Mo"] = PreSearchMO;
+            }
             if (BBBTemp == null)
             {
                 MessageBox.Show("工单信息不存在，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -65,7 +109,6 @@ namespace ATSDeploySystem
                 this.dg_MODetails.DataSource = BBBTemp.Tables[0];
                 string UpdateModel = BBBTemp.Tables[0].Rows[0][1].ToString();
                 string UpdatePN = BBBTemp.Tables[0].Rows[0][3].ToString();
-                int UpdateMOQty = Int32.Parse(BBBTemp.Tables[0].Rows[0][4].ToString());
                 string OutdoorCompanyCode = BBBTemp.Tables[0].Rows[0][10].ToString();
                 string UpdateMOSattus = BBBTemp.Tables[0].Rows[0][11].ToString();
                 if (UpdateMOSattus != "Released")
@@ -82,6 +125,10 @@ namespace ATSDeploySystem
                 {
                     PPIDMOTest.ATS AAA = new PPIDMOTest.ATS();
                     string errormessage = "";
+                    if (string.IsNullOrEmpty(PreSearchMO))
+                    {
+                        UpdateMOQty = Int32.Parse(BBBTemp.Tables[0].Rows[0][4].ToString());
+                    }
                     DataSet BBB = AAA.getWOSN(SearchMO, ref errormessage);
                     if (BBB == null)
                     {
@@ -92,6 +139,7 @@ namespace ATSDeploySystem
                     {
                         if (BBB.Tables[0].Rows.Count != UpdateMOQty)//工单没有D/L完全，
                         {
+                            button3.Enabled = true;
                             //MessageBox.Show("当前查询工单未LR未D/L，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             //return;
                         }
@@ -113,124 +161,93 @@ namespace ATSDeploySystem
 
         private void button2_Click(object sender, EventArgs e)
         {
-            string SearchMO = txt_SearchMO.Text.ToUpper().Trim();
-            if (SearchMO == "")
+            if (dg_MODetails.Rows.Count == 0)
             {
-                MessageBox.Show("请输入需要查询的工单信息", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txt_SearchMO.Focus();
+                MessageBox.Show("未查詢到當前工單，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
+            string SearchMO = dg_MODetails.Rows[0].Cells["MO"].Value.ToString();
+            string UpdateModel = dg_MODetails.Rows[0].Cells["MODEL"].Value.ToString();
+            string UpdatePN = dg_MODetails.Rows[0].Cells["PN"].Value.ToString();
+            int UpdateMOQty = Convert.ToInt32(dg_MODetails.Rows[0].Cells["QTY"].Value);
+            string OutdoorCompanyCode = dg_MODetails.Rows[0].Cells["CLASS_CODE"].Value.ToString();
+            string UpdateMOSattus = dg_MODetails.Rows[0].Cells["STATUS_TYPE"].Value.ToString();
+
             int orgId = Program.OrgDic[SearchMO.Substring(0, 3)];
-			WebserverGetWipData.WS_WIP AAATemp = new WebserverGetWipData.WS_WIP();
-            DataSet BBBTemp = AAATemp.GetMO(SearchMO, orgId.ToString());
-            if (BBBTemp == null)
+
+            using (var TempConn = SQLCommunicationFunction.BuildQueryConnection())
             {
-                MessageBox.Show("工单信息不存在，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txt_SearchMO.Focus();
-                return;
-            }
-            else if (BBBTemp.Tables[0].Rows.Count == 0)
-            {
-                MessageBox.Show("工单信息不存在，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txt_SearchMO.Focus();
-                return;
-            }
-            else
-            {
-                string UpdateModel = BBBTemp.Tables[0].Rows[0][3].ToString();
-                string UpdatePN = BBBTemp.Tables[0].Rows[0][2].ToString();
-                int UpdateMOQty = Int32.Parse(BBBTemp.Tables[0].Rows[0][4].ToString());
-                string OutdoorCompanyCode = BBBTemp.Tables[0].Rows[0][10].ToString();
-                string UpdateMOSattus = BBBTemp.Tables[0].Rows[0][11].ToString();
-                if (UpdateMOSattus != "Released")
+                string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
+                var Searchtable =  TempConn.Query<pnroutingdetails>(SerchString).ToList();
+                if (Searchtable.Count() == 0)
                 {
-                    MessageBox.Show("当前查询工单未Release，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("查询无此料号信息，请联系IE确认Routing是否建立", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
-                else if (!OutdoorCompanyCode.Contains("OSP"))
+                if (dg_PPIDDetails.Rows.Count != UpdateMOQty)
                 {
-                    MessageBox.Show("当前查询工单不是外包工单，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("当前查询工单PPID与工单数量不相等，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
-                else//获取PPID
+                else
                 {
-                    MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                    string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
-                    SQLCommunicationFunction.OpenSqlConn(TempConn);
-                    DataTable Searchtable = SQLCommunicationFunction.GetTables(TempConn, SerchString);
-                    SQLCommunicationFunction.CloseSqlConn(TempConn);
-                    if (Searchtable.Rows.Count < 1)
+                    string FileName = Directory.GetCurrentDirectory() + "/" + SearchMO + ".txt";
+                    if (File.Exists(FileName))
                     {
-                        MessageBox.Show("查询无此料号信息，请联系IE确认Routing是否建立", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        return;
+                        File.Delete(FileName);
                     }
-
-                    //PPIDMOTest.ATS AAA = new PPIDMOTest.ATS();
-                    //string errormessage = "";
-                    //DataSet BBB = AAA.getWOSN(SearchMO, ref errormessage);
-                    if (dg_PPIDDetails.Rows.Count != UpdateMOQty)
+                    if (!File.Exists(FileName))
                     {
-                        MessageBox.Show("当前查询工单PPID与工单数量不相等，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        return;
+                        StreamWriter myFile;
+                        myFile = File.AppendText(FileName);
+                        myFile.Close();
                     }
-                    else
+                    string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
                     {
-                        //Approve note update
-                        string FileName = Directory.GetCurrentDirectory() + "/" + SearchMO + ".txt";
-                        if (File.Exists(FileName))
+                        StreamWriter sr = File.AppendText(FileName);//MO,Model,PN,MOQty,UpdateTime
+                        if (i == 0)
                         {
-                            File.Delete(FileName);
+                            sr.WriteLine(SearchMO + "," + UpdateModel + "," + UpdatePN + "," + UpdateMOQty + "," + UpdateTime);
                         }
-                        if (!File.Exists(FileName))
+                        sr.WriteLine(dg_PPIDDetails.Rows[i].Cells[0].Value.ToString());
+                        sr.Close();
+                    }
+                    sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+                    if (sftp.Connect())
+                    {
+                        string DSFTPFileName = $"LRMOUpdate/{CompanyCode}/{SearchMO}.txt";
+                        if (!sftp.CheckDirectionExit($"LRMOUpdate/{CompanyCode}/"))//不存在
                         {
-                            StreamWriter myFile;
-                            myFile = File.AppendText(FileName);
-                            myFile.Close();
-                        }
-                        string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                        for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
-                        {
-                            StreamWriter sr = File.AppendText(FileName);//MO,Model,PN,MOQty,UpdateTime
-                            if (i == 0)
+                            if (!sftp.CreateDirection($"LRMOUpdate/{CompanyCode}"))
                             {
-                                sr.WriteLine(SearchMO + "," + UpdateModel + "," + UpdatePN + "," + UpdateMOQty + "," + UpdateTime);
-                            }
-                            sr.WriteLine(dg_PPIDDetails.Rows[i].Cells[0].Value.ToString());
-                            sr.Close();
-                        }
-                        sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-                        if (sftp.Connect())
-                        {
-                            string DSFTPFileName = $"LRMOUpdate/{OutdoorCompanyCode.Split('-')[0]}/{SearchMO}.txt";
-                            if (!sftp.CheckDirectionExit($"LRMOUpdate/{OutdoorCompanyCode.Split('-')[0]}/"))//不存在
-                            {
-                                if (!sftp.CreateDirection($"LRMOUpdate/{OutdoorCompanyCode.Split('-')[0]}"))
-                                {
-                                    MessageBox.Show("SFTP目录创建失败，请确认网络连接是否异常！！！", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                    sftp.Disconnect();
-                                    return;
-                                }
-                            }
-
-                            sftp.Put(FileName, DSFTPFileName);
-                            if (!sftp.CheckFileExit(DSFTPFileName))
-                            {
-                                MessageBox.Show("Routing上传SFTP失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                MessageBox.Show("SFTP目录创建失败，请确认网络连接是否异常！！！", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                 sftp.Disconnect();
                                 return;
                             }
-                            sftp.Disconnect();
+                        }
 
-                        }
-                        if (File.Exists(FileName))
+                        sftp.Put(FileName, DSFTPFileName);
+                        if (!sftp.CheckFileExit(DSFTPFileName))
                         {
-                            File.Delete(FileName);
+                            MessageBox.Show("Routing上传SFTP失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            sftp.Disconnect();
+                            return;
                         }
-                        MessageBox.Show("工单上传成功", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        sftp.Disconnect();
 
                     }
+                    if (File.Exists(FileName))
+                    {
+                        File.Delete(FileName);
+                    }
+                    TempConn.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = CompanyCode });
+                    TempConn.Execute("insert into otherscompany_mo(Mo,OutCompany,UpdateBy,UpdateDate) value(@Mo,@OutCompany,@UpdateBy,@UpdateDate)", new { Mo = SearchMO, OutCompany = CompanyCode, UpdateBy = LoginAccount, UpdateDate = DateTime.Now });
+                    MessageBox.Show("工单上传成功", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
+
         }
 
 

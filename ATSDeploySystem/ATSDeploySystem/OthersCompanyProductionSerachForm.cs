@@ -87,13 +87,13 @@ namespace ATSDeploySystem
                 MessageBox.Show("请输入箱号", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            string Serachstring = string.Format("select No,Model,PN,SN,SN1,SN2,CartonID from {0} where CartonID='{1}'", SQLTableList.TableOthersCompanyATSTestResults, SearchMO);
-            string[] SearchCartonIDeColumnName = { "序號",  "機種", "料號", "PSN", "SN1", "SN2", "CartonID"};
+            string Serachstring = string.Format("select No,Model,PN,SN,SN1,SN2,CartonID,CreateBy from {0} where CartonID='{1}'", SQLTableList.TableOthersCompanyATSTestResults, SearchMO);
+            string[] SearchCartonIDeColumnName = { "序號",  "機種", "料號", "PSN", "SN1", "SN2", "CartonID", "操作人" };
             SerchDetails(Serachstring, SearchCartonIDeColumnName);
         }
 
-        private string SearchPPIDTableString = "select No,Mo,Model,PN,SN,SN1,SN2,CartonID, StationID,StationName,TestTime, TestResult ";
-        private string[] SearchPPIDTableColumnName = { "序號", "工單", "機種", "料號", "PSN", "SN1", "SN2", "CartonID", "站别序号", "站别名称", "测试时间", "测试结果" };
+        private string SearchPPIDTableString = "select No,Mo,Model,PN,SN,SN1,SN2,CartonID, StationID,StationName,TestTime, TestResult,CreateBy ";
+        private string[] SearchPPIDTableColumnName = { "序號", "工單", "機種", "料號", "PSN", "SN1", "SN2", "CartonID", "站别序号", "站别名称", "测试时间", "测试结果","操作人" };
 
         private void by工單查詢ToolStripMenuItem_Click(object sender, EventArgs e)
         {

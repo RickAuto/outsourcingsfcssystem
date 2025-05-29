@@ -29,7 +29,8 @@ namespace ATSDeploySystem
             string IPAddress = txt_ServerIPAddress.Text.Trim();
             string UserAccount = txt_UserAccount.Text.Trim();
             string PassWd = txt_PassWd.Text.Trim();
-            if (IPAddress == "")
+			string CompanyCode = comboBox1.Text.Trim();
+			if (IPAddress == "")
             {
                 MessageBox.Show("请输入服务器IP地址！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txt_ServerIPAddress.Focus();
@@ -64,10 +65,10 @@ namespace ATSDeploySystem
                     FunctionPublicUse.WriteIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerIPAddress", IPAddress);
                     FunctionPublicUse.WriteIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginAccount", UserAccount);
                     FunctionPublicUse.WriteIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginPasswd", PassWd);
+					FunctionPublicUse.WriteIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerCompanyCode", CompanyCode);
 
-
-                    //读取服务器配置档案
-                    SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
+					//读取服务器配置档案
+					SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
                     SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
                     SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
 

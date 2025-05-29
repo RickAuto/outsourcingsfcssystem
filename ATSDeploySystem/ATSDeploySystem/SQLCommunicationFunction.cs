@@ -9,6 +9,7 @@ using MySql.Data.MySqlClient;
 using System.Linq;
 using System.Diagnostics;
 using System.IO;
+using Dapper;
 
 namespace ATSDeploySystem
 {
@@ -68,17 +69,23 @@ namespace ATSDeploySystem
         {
             return new MySqlConnection(string.Format("server={0};uid={1};pwd={2};database={3};Charset=utf8;Pooling=true;Max Pool Size=1024;Connect Timeout=5;",
                                     sServerName, sUserName, sPasswrod, sDatabaseName));
-        }
+		}
 
-        #endregion
+		public static MySqlConnection BuildQueryConnection2()
+		{
+			return new MySqlConnection(string.Format("server={0};uid={1};pwd={2};database={3};Charset=utf8;",
+									sServerName, sUserName, sPasswrod, sDatabaseName));
+		}
 
-        #region 打开/关闭数据库连接
+		#endregion
 
-        /// <summary>
-        /// 打开数据库连接
-        /// </summary>
-        /// <param name="sqlConn">数据库连接对象</param>
-        public static void OpenSqlConn(MySqlConnection sqlConn)
+		#region 打开/关闭数据库连接
+
+		/// <summary>
+		/// 打开数据库连接
+		/// </summary>
+		/// <param name="sqlConn">数据库连接对象</param>
+		public static void OpenSqlConn(MySqlConnection sqlConn)
         {
             if (sqlConn.State != ConnectionState.Open)
                 sqlConn.Open();
@@ -580,27 +587,20 @@ namespace ATSDeploySystem
         public static bool CheckTableExit(string SerachString)//判断表格数据是否存在，如果存在提示是否覆盖。
         {
             bool CheckResult = false; ;
-            MySqlConnection SQLCheckTableExit = BuildQueryConnection();
-            if (SQLCheckTableExit.State != ConnectionState.Open)
-                SQLCheckTableExit.Open();
-            MySqlCommand SQLCheckTableExitCMD = new MySqlCommand(SerachString, SQLCheckTableExit);
-            MySqlDataReader SQLCheckTableExitDataReader = SQLCheckTableExitCMD.ExecuteReader();
-            SQLCheckTableExitDataReader.Read();
-            double CheckResultCount = SQLCheckTableExitDataReader.GetDouble("count");
-            SQLCheckTableExitCMD.Dispose();
-            SQLCheckTableExitCMD.Cancel();
-            SQLCheckTableExitDataReader.Close();
-            CloseSqlConn(SQLCheckTableExit);
-            if (CheckResultCount >= 1)
-            {
-                CheckResult = true;
-            }
-            else
-            {
-                CheckResult = false;
-            }
+            using (var connection = BuildQueryConnection()) {
+                connection.Open();
+                int CheckResultCount = connection.ExecuteScalar<int>(SerachString);
+                if (CheckResultCount >= 1)
+                {
+                    CheckResult = true;
+                }
+                else
+                {
+                    CheckResult = false;
+                }
 
-            return CheckResult;
+                return CheckResult;
+            }
         }
 
         public static double GetDataListCount(string SerachString)//判断表格数据是否存在，如果存在提示是否覆盖。

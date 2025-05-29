@@ -14,6 +14,7 @@ using MySql.Data.Types;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 using System.IO;
+using Dapper;
 
 /// <summary>
 /// 2020/1/12 V1.0.0.1 :
@@ -98,12 +99,6 @@ namespace ATSDeploySystem
             bool b3 = CheckPassWd(LoginCount.Text.Trim(), LoginUserForm, ref CheckAdmin);
             _sUserID = LoginCount.Text.Trim();
 
-            //Program.Version = "/" + cobCompany.SelectedItem.ToString();
-            if (cobCompany.SelectedItem.ToString() == "HXH")
-            {
-                Program.Version = "";
-            }
-
             if (Program.BlakeDebug)
             {
                 Program.Version = "";
@@ -136,6 +131,8 @@ namespace ATSDeploySystem
                     LRMOUpdateForm FormShow = new LRMOUpdateForm();
                     FormShow.LoginAccount = _sUserID;
                     FormShow.CheckAdimn = CheckAdmin;
+                    FormShow.CompanyCode = cobCompany.SelectedItem.ToString();
+
                     this.Hide();
                     FormShow.Show();
                     this.Close();
@@ -145,7 +142,9 @@ namespace ATSDeploySystem
                     ATSDeployForm FormShow = new ATSDeployForm();
                     FormShow.LoginAccount = _sUserID;
                     FormShow.CheckAdimn = CheckAdmin;
-                    this.Hide();
+                    FormShow.CompanyCode = cobCompany.SelectedItem.ToString();
+
+					this.Hide();
                     FormShow.Show();
                     this.Close();
                 }
@@ -165,21 +164,18 @@ namespace ATSDeploySystem
         public static bool CheckPassWd(string LogName, string LoginUserForm, ref string CheckAdmin)
         {
             bool ResultReturn = false;
-            MySqlConnection SQLMenuSelect = SQLCommunicationFunction.BuildQueryConnection();
-            SQLMenuSelect.Open();
-            string SQLMenuSelectString = string.Format("select * from {0} where ID='{1}' and UserForm='{2}'", SQLTableList.SQLTableUserPermission, LogName, LoginUserForm);
-            MySqlCommand SQLMenuSelectCMD = new MySqlCommand(SQLMenuSelectString, SQLMenuSelect);
-            MySqlDataReader SQLMenuSelectDataReader = SQLMenuSelectCMD.ExecuteReader();
-            if (SQLMenuSelectDataReader.Read())
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
-                ResultReturn = true;
-                CheckAdmin = SQLMenuSelectDataReader.GetString("Permission");
+                string SQLMenuSelectString = "select * from UserPermission where ID=@ID and UserForm=@UserForm";
+                userpermission user = connection.QueryFirstOrDefault<userpermission>(SQLMenuSelectString, new { ID = LogName, UserForm = LoginUserForm });
+
+				if (user!=null)
+                {
+                    ResultReturn = true;
+                    CheckAdmin = user.Permission;
+                }
+                return ResultReturn;
             }
-            SQLMenuSelectDataReader.Close();
-            SQLMenuSelectCMD.Cancel();
-            SQLMenuSelectCMD.Dispose();
-            SQLMenuSelect.Close();
-            return ResultReturn;
         }
 
         public static bool CheckPassWd(string LogName, ref string CheckAdmin)

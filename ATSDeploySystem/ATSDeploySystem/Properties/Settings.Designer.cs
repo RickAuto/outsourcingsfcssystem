@@ -12,7 +12,7 @@ namespace ATSDeploySystem.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "14.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.11.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -40,6 +40,16 @@ namespace ATSDeploySystem.Properties {
         public string ATSDeploySystem_PPIDMOTest_ATS {
             get {
                 return ((string)(this["ATSDeploySystem_PPIDMOTest_ATS"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/WO.asmx")]
+        public string ATSDeploySystem_WoService_WO {
+            get {
+                return ((string)(this["ATSDeploySystem_WoService_WO"]));
             }
         }
     }
