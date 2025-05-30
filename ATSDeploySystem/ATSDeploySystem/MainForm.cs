@@ -42,7 +42,6 @@ namespace ATSDeploySystem
                 SQLCommunicationFunction.OpenSqlConn(PublicConn);
                 SQLCommunicationFunction.CloseSqlConn(PublicConn);
                 if (Program.BlakeDebug)
-                //if(true)
                 {
                     button4.Enabled = true;
                     button2.Enabled = true;
@@ -58,15 +57,15 @@ namespace ATSDeploySystem
                     button2.Enabled = true;
                     button1.Enabled = true;
 
-                    button3.Enabled = false;
-                    button6.Enabled = false;
-                    button5.Enabled = false;
-                    button7.Enabled = false;
+                    //button3.Enabled = false;
+                    //button6.Enabled = false;
+                    //button5.Enabled = false;
+                    //button7.Enabled = false;
 
-                    //button3.Enabled = true;
-                    //button6.Enabled = true;
-                    //button5.Enabled = true;
-                    //button7.Enabled = true;
+                    button3.Enabled = true;
+                    button6.Enabled = true;
+                    button5.Enabled = true;
+                    button7.Enabled = true;
                 }
 
             }
