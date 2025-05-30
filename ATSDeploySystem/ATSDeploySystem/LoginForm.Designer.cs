@@ -119,7 +119,8 @@
             "SF",
             "ZT",
             "JH",
-            "HXH2"});
+            "HXH2",
+            "NYC"});
             this.cobCompany.Location = new System.Drawing.Point(71, 91);
             this.cobCompany.Name = "cobCompany";
             this.cobCompany.Size = new System.Drawing.Size(165, 28);
