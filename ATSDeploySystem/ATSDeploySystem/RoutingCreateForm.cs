@@ -10,15 +10,21 @@ using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 using System.IO;
 using Dapper;
+using Sunny.UI;
+using WNC.Equipment;
+using static WNC.IO.ParalletPort;
+using slnWncReq.Models.DB;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.RefAndLookup;
 
 namespace ATSDeploySystem
 {
-    public partial class RoutingCreateForm : Form
+    public partial class RoutingCreateForm : UIForm
     {
         public string CheckAdimn = "";
         public string LoginAccount = "";
+		private List<warningdetailssettingtable> listsettings = new List<warningdetailssettingtable>();
 
-        public RoutingCreateForm()
+		public RoutingCreateForm()
         {
             InitializeComponent();
         }
@@ -60,7 +66,10 @@ namespace ATSDeploySystem
                         cmb_SearchPN.Items.Add(DRTemp.PN);
                     }
                 }
-            }
+
+				string sql = "select * from warningdetailssettingtable where FormControl='DbConnection'";
+				listsettings = PublicConn.Query<warningdetailssettingtable>(sql).ToList();
+			}
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -209,22 +218,52 @@ namespace ATSDeploySystem
             string PN = txt_pn.Text.Trim();
             string CreateAccount = LoginAccount;
             string CreateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-            for (int i = 0; i < dg_addstation.Rows.Count; i++)
+            string msg = string.Empty;
+            foreach (var item in listsettings)
             {
-                string StationNo = dg_addstation.Rows[i].Cells[0].Value.ToString();
-                string StationStyle = dg_addstation.Rows[i].Cells[1].Value.ToString();
-                string StationName = dg_addstation.Rows[i].Cells[2].Value.ToString();
-                string Instring = string.Format("insert into {0} (TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle,CreateAccount,CreateTime) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}','{8}','{9}')", SQLTableList.TablePNRoutingDetails, TerminalNo, TerminalStatus, Model, PN, StationNo, StationName, StationStyle, CreateAccount, CreateTime);
-                SQLCommunicationFunction.OpenSqlConn(TempConn);
-                MySqlCommand TempCmd = new MySqlCommand(Instring, TempConn);
-                TempCmd.ExecuteNonQuery();
-                TempCmd.Dispose();
-                SQLCommunicationFunction.CloseSqlConn(TempConn);
+				List<pnroutingdetails> list = new List<pnroutingdetails>();
+				try
+                {
+                    using (var connectionSetting = new MySqlConnection(item.WarningValueSet))
+                    {
+                        for (int i = 0; i < dg_addstation.Rows.Count; i++)
+                        {
+                            string StationNo = dg_addstation.Rows[i].Cells[0].Value.ToString();
+                            string StationStyle = dg_addstation.Rows[i].Cells[1].Value.ToString();
+                            string StationName = dg_addstation.Rows[i].Cells[2].Value.ToString();
+                            pnroutingdetails model = new pnroutingdetails();
+                            model.TerminalNo = TerminalNo;
+                            model.TerminalStatus = TerminalStatus;
+                            model.No = SnowFlakeId.Instance().Next();
+                            model.Model = Model;
+                            model.PN = PN;
+                            model.StationNo = Convert.ToInt32(StationNo);
+                            model.StationName = StationName;
+                            model.StationStyle = StationStyle;
+                            model.CreateAccount = CreateAccount;
+                            model.CreateTime = CreateTime;
+                            list.Add(model);
+                        }
+                        string Instring = "insert into pnroutingdetails (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle,CreateAccount,CreateTime) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle,@CreateAccount,@CreateTime)";
+                        connectionSetting.Execute(Instring, list);
+                    }
+                }
+                catch
+                {
+                    msg += item.WarningItem + ",";
+
+				}
             }
-            MessageBox.Show("Routing创建成功，请联系主管确认Approve！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            dg_addstation.Rows.Clear();
-            //model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime
+            if (string.IsNullOrEmpty(msg))
+            {
+                MessageBox.Show("Routing创建成功，请联系主管确认Approve！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
+            else
+            {
+				MessageBox.Show($"Routing部分创建成功，不成功廠商為{msg}请联系主管确认Approve！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			}
+			dg_addstation.Rows.Clear();
         }
 
         private void button6_Click(object sender, EventArgs e)
@@ -318,68 +357,73 @@ namespace ATSDeploySystem
             }
             else if (DialogResult.Yes == MessageBox.Show("Approve当前版本会同步禁用其他版本，请确认是否Approve当前版本？", "提示框", MessageBoxButtons.YesNo, MessageBoxIcon.Information))
             {
-                string SerachModel = dg_SerachPNDetails.SelectedRows[0].Cells[0].Value.ToString();
-                string SerachPN = dg_SerachPNDetails.SelectedRows[0].Cells[1].Value.ToString();
-                string SerachVer = dg_SerachPNDetails.SelectedRows[0].Cells[2].Value.ToString();
-
-                MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                string UpdateString = string.Format("update {0} set TerminalStatus='Frozen' where model='{1}' and PN='{2}' and TerminalStatus='Approved'", SQLTableList.TablePNRoutingDetails, SerachModel, SerachPN);
-                SQLCommunicationFunction.OpenSqlConn(TempConn);
-                MySqlCommand TempCmd = new MySqlCommand(UpdateString, TempConn);
-                TempCmd.ExecuteNonQuery();
-                TempCmd.Dispose();
-                SQLCommunicationFunction.CloseSqlConn(TempConn);
-
-                UpdateString = string.Format("update {0} set TerminalStatus='Approved',ApproveAccount='{1}',ApproveTime='{2}' where model='{3}' and PN='{4}' and TerminalNo='{5}'", SQLTableList.TablePNRoutingDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SerachModel, SerachPN, SerachVer);
-                SQLCommunicationFunction.OpenSqlConn(TempConn);
-                TempCmd = new MySqlCommand(UpdateString, TempConn);
-                TempCmd.ExecuteNonQuery();
-                TempCmd.Dispose();
-                SQLCommunicationFunction.CloseSqlConn(TempConn);
+                using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                {
+                    connection.Open();
 
 
-                //Approve note update
-                string FileName = Directory.GetCurrentDirectory() + "/" + SerachPN + ".txt";
-                if (File.Exists(FileName))
-                {
-                    File.Delete(FileName);
-                }
-                if (!File.Exists(FileName))
-                {
-                    StreamWriter myFile;
-                    myFile = File.AppendText(FileName);
-                    myFile.Close();
-                }
-                TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                string SerchString = string.Format("select Model,PN,TerminalNo,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalNo='{3}'", SQLTableList.TablePNRoutingDetails, SerachModel, SerachPN, SerachVer);
-                SQLCommunicationFunction.OpenSqlConn(TempConn);
-                DataTable Searchtable = SQLCommunicationFunction.GetTables(TempConn, SerchString);
-                SQLCommunicationFunction.CloseSqlConn(TempConn);
-                string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                for (int i = 0; i < Searchtable.Rows.Count; i++)
-                {
-                    StreamWriter sr = File.AppendText(FileName);//Model,PN,TerminalNo,StationNo,StationStyle,StationName
-                    sr.WriteLine(UpdateTime+","+Searchtable.Rows[i][0].ToString() + "," + Searchtable.Rows[i][1].ToString() + "," + Searchtable.Rows[i][2].ToString() + "," + Searchtable.Rows[i][3].ToString() + "," + Searchtable.Rows[i][4].ToString() + "," + Searchtable.Rows[i][5].ToString());
-                    sr.Close();
-                }
-                sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-                if (sftp.Connect())
-                {
-                    string DSFTPFileName = $"IERoutingUpdate/" + SerachPN + ".txt";
-                    sftp.Put(FileName, DSFTPFileName);
-                    if (!sftp.CheckFileExit(DSFTPFileName))
-                    {
-                        MessageBox.Show("Routing上传SFTP失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        sftp.Disconnect();
-                        return;
+					string SerachModel = dg_SerachPNDetails.SelectedRows[0].Cells[0].Value.ToString();
+                    string SerachPN = dg_SerachPNDetails.SelectedRows[0].Cells[1].Value.ToString();
+                    string SerachVer = dg_SerachPNDetails.SelectedRows[0].Cells[2].Value.ToString();
+
+                    string UpdateString = string.Format("update {0} set TerminalStatus='Frozen' where model='{1}' and PN='{2}' and TerminalStatus='Approved'", SQLTableList.TablePNRoutingDetails, SerachModel, SerachPN);
+                    connection.Execute(UpdateString);
+
+                    UpdateString = string.Format("update {0} set TerminalStatus='Approved',ApproveAccount='{1}',ApproveTime='{2}' where model='{3}' and PN='{4}' and TerminalNo='{5}'", SQLTableList.TablePNRoutingDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SerachModel, SerachPN, SerachVer);
+                    connection.Execute(UpdateString);
+
+					string SerchString = "select * from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo";
+					var Searchtable = connection.Query<pnroutingdetails>(SerchString,new { Model= SerachModel, PN= SerachPN, TerminalNo= SerachVer }).ToList();
+
+                    List<otherscompanypnrouting> listCompanypnrouting = new List<otherscompanypnrouting>();
+					foreach (var row in Searchtable)
+					{
+                        otherscompanypnrouting pnrouting = new otherscompanypnrouting();
+                        pnrouting.No = SnowFlakeId.Instance().Next();
+                        pnrouting.TerminalNo = SerachVer;
+                        pnrouting.TerminalStatus = "Approved";
+                        pnrouting.Model = SerachModel;
+						pnrouting.PN = SerachPN;
+						pnrouting.StationNo = row.StationNo;
+						pnrouting.StationName = row.StationName;
+                        pnrouting.StationStyle = row.StationStyle;
+                        listCompanypnrouting.Add(pnrouting);
+					}
+					string insertSql = "insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle)";
+					connection.Execute(insertSql, listCompanypnrouting);
+					string errMsg = string.Empty;
+					foreach (var item in listsettings)
+					{
+						try
+						{
+							using (var connectionSetting = new MySqlConnection(item.WarningValueSet))
+                            {
+								string sql = "select count(1) as count from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo and TerminalStatus=@TerminalStatus";
+                                int ct = connectionSetting.ExecuteScalar<int>(sql,new {Model = SerachModel, PN= SerachPN, TerminalNo= SerachVer, TerminalStatus= "Approved" });
+                                if (ct > 0)
+                                {
+                                    continue;
+                                }
+                                else
+                                {
+                                    sql = "update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
+									connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
+
+									sql = "update otherscompanypnrouting set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
+									connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
+
+									connectionSetting.Execute(insertSql, listCompanypnrouting);
+								}
+							}
+                        }
+                        catch (Exception ex) 
+                        {
+                            errMsg += item.WarningItem + $"廠商創建異常({ex.Message})\r\n";
+						}
                     }
-                    sftp.Disconnect();
+
+					button6_Click(null, null);
                 }
-                if (File.Exists(FileName))
-                {
-                    File.Delete(FileName);
-                }
-                button6_Click(null, null);
             }
             else
             {
@@ -509,5 +553,80 @@ namespace ATSDeploySystem
             SQLCommunicationFunction.CloseSqlConn(SearchConn);
             this.dataGridView2.DataSource = dt;
         }
-    }
+
+		private void btnSyncCompany_Click(object sender, EventArgs e)
+		{
+			if (dg_SerachPNDetails.SelectedRows.Count != 1)
+			{
+                this.ShowErrorDialog2("请选中需要Approve的Routing版本");
+				return;
+			}
+			string errMsg = string.Empty;
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				connection.Open();
+
+
+				string SerachModel = dg_SerachPNDetails.SelectedRows[0].Cells[0].Value.ToString();
+				string SerachPN = dg_SerachPNDetails.SelectedRows[0].Cells[1].Value.ToString();
+				string SerachVer = dg_SerachPNDetails.SelectedRows[0].Cells[2].Value.ToString();
+
+				string SerchString = "select * from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo";
+				var Searchtable = connection.Query<pnroutingdetails>(SerchString, new { Model = SerachModel, PN = SerachPN, TerminalNo = SerachVer }).ToList();
+
+                SerchString = "select * from otherscompanypnrouting  where Model=@Model and PN=@PN and TerminalStatus='Approved'";
+				var pnRoutingList = connection.Query<otherscompanypnrouting>(SerchString, new { Model = SerachModel, PN = SerachPN }).ToList();
+				foreach (var item in listsettings)
+				{
+					try
+					{
+						using (var connectionSetting = new MySqlConnection(item.WarningValueSet))
+						{
+							string sql = "select count(1) as count from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo and TerminalStatus=@TerminalStatus";
+							int ct = connectionSetting.ExecuteScalar<int>(sql, new { Model = SerachModel, PN = SerachPN, TerminalNo = SerachVer, TerminalStatus = "Approved" });
+							if (ct > 0)
+							{
+								continue;
+							}
+							else
+							{
+								sql = "update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
+								connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
+
+								sql = "update otherscompanypnrouting set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
+								connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
+
+                                if (pnRoutingList.Count() > 0)
+                                {
+									sql = "insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle)";
+									connectionSetting.Execute(sql, pnRoutingList);
+
+								}
+								else
+                                {
+                                    foreach (var row in Searchtable)
+                                    {
+                                        sql = "insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle)";
+                                        connectionSetting.Execute(sql, new { No = SnowFlakeId.Instance().Next(), TerminalNo = SerachVer, TerminalStatus = "Approved", Model = SerachModel, PN = SerachPN, StationNo = row.StationNo, StationName = row.StationName, StationStyle = row.StationStyle });
+                                    }
+                                }
+							}
+						}
+					}
+					catch (Exception ex)
+					{
+						errMsg += item.WarningItem + $"廠商創建異常({ex.Message})\r\n";
+					}
+				}
+                if (string.IsNullOrEmpty(errMsg))
+                {
+                    this.ShowSuccessDialog2("同步成功");
+                }
+                else
+                {
+					this.ShowErrorDialog2("同步成功");
+				}
+			}
+		}
+	}
 }

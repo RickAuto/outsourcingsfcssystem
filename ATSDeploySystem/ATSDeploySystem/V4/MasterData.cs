@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using MySql.Data.MySqlClient;
 using Sunny.UI;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,7 @@ namespace ATSDeploySystem
 	{
 		List<sys_dictionaryinfo> dictionaryinfoErr = null;
 		List<sys_dictionaryinfo> dictionaryinfoRea = null;
+		private List<warningdetailssettingtable> listsettings = new List<warningdetailssettingtable>();
 		public MasterData()
 		{
 			InitializeComponent();
@@ -34,19 +36,29 @@ namespace ATSDeploySystem
 				reset();
 				return;
 			}
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection2())
+			long Id = SnowFlakeId.Instance().Next();
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				connection.Open();
-				var sql = $"insert into sys_dictionaryinfo(DictType,DictLabel,DictValue) values('ErrorCode','{dictLabel}','{dictValue}')";
+				var sql = $"insert into sys_dictionaryinfo(Id,DictType,DictLabel,DictValue) values('{Id}','ErrorCode','{dictLabel}','{dictValue}')";
 				connection.Execute(sql);
 				RefreshDataGridErrCode();
+			}
+			foreach(var itemSetting in listsettings)
+			{
+				using (var connection = new MySqlConnection(itemSetting.WarningValueSet))
+				{
+					connection.Open();
+					var sql = $"insert into sys_dictionaryinfo(Id,DictType,DictLabel,DictValue) values('{Id}','ErrorCode','{dictLabel}','{dictValue}')";
+					connection.Execute(sql);
+				}
 			}
 			reset();
 		}
 
 		private void RefreshDataGridErrCode()
 		{
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection2())
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				var sql = $"select * from sys_dictionaryinfo where DictType='ErrorCode'";
 				dictionaryinfoErr = connection.Query<sys_dictionaryinfo>(sql).ToList();
@@ -69,6 +81,15 @@ namespace ATSDeploySystem
 					var rowsAffected = connection.Execute(sql);
 					connection.Close();
 				}
+				foreach (var itemSetting in listsettings)
+				{
+					using (var connection = new MySqlConnection(itemSetting.WarningValueSet))
+					{
+						connection.Open();
+						var sql = $"delete from sys_dictionaryinfo where ID='{dictionaryinfo.Id}'"; 
+						connection.Execute(sql);
+					}
+				}
 				this.ShowSuccessTip("刪除成功");
 				RefreshDataGridErrCode();
 				reset();
@@ -77,7 +98,7 @@ namespace ATSDeploySystem
 
 		private void RefreshDataGridReasonCode()
 		{
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection2())
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				var sql = $"select * from sys_dictionaryinfo where DictType='ReasonCode'";
 				dictionaryinfoRea = connection.Query<sys_dictionaryinfo>(sql).ToList();
@@ -96,12 +117,22 @@ namespace ATSDeploySystem
 				reset();
 				return;
 			}
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection2())
+			long Id = SnowFlakeId.Instance().Next();
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				connection.Open();
-				var sql = $"insert into sys_dictionaryinfo(DictType,DictLabel,DictValue) values('ReasonCode','{dictLabel}','{dictValue}')";
+				var sql = $"insert into sys_dictionaryinfo(Id,DictType,DictLabel,DictValue) values({Id},'ReasonCode','{dictLabel}','{dictValue}')";
 				connection.Execute(sql);
 				RefreshDataGridReasonCode();
+			}
+			foreach (var itemSetting in listsettings)
+			{
+				using (var connection = new MySqlConnection(itemSetting.WarningValueSet))
+				{
+					connection.Open();
+					var sql = $"insert into sys_dictionaryinfo(Id,DictType,DictLabel,DictValue) values({Id},'ReasonCode','{dictLabel}','{dictValue}')";
+					connection.Execute(sql);
+				}
 			}
 			reset();
 		}
@@ -120,6 +151,15 @@ namespace ATSDeploySystem
 					var rowsAffected = connection.Execute(sql);
 					connection.Close();
 				}
+				foreach (var itemSetting in listsettings)
+				{
+					using (var connection = new MySqlConnection(itemSetting.WarningValueSet))
+					{
+						connection.Open();
+						var sql = $"delete from sys_dictionaryinfo where ID='{dictionaryinfo.Id}'"; 
+						connection.Execute(sql);
+					}
+				}
 				this.ShowSuccessTip("刪除成功");
 				RefreshDataGridReasonCode();
 				reset();
@@ -132,6 +172,15 @@ namespace ATSDeploySystem
 			txtDictValue.Text = string.Empty;
 			uiTextBox1.Text = string.Empty;
 			uiTextBox2.Text = string.Empty;
+		}
+
+		private void MasterData_Load(object sender, EventArgs e)
+		{
+			using (var PublicConn = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				string sql = "select * from warningdetailssettingtable where FormControl='DbConnection'";
+				listsettings = PublicConn.Query<warningdetailssettingtable>(sql).ToList();
+			}
 		}
 	}
 }

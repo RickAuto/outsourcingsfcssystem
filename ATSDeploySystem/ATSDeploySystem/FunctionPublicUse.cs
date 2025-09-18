@@ -14,7 +14,7 @@ using System.Threading;
 
 namespace ATSDeploySystem
 {
-    class FunctionPublicUse
+    public class FunctionPublicUse
     {
         /// <summary>
         /// 關閉進程任務

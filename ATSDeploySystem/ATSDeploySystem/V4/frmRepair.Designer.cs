@@ -28,11 +28,11 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+			System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
 			this.uiTabControl1 = new Sunny.UI.UITabControl();
 			this.tabPage1 = new System.Windows.Forms.TabPage();
 			this.txtSN = new Sunny.UI.UITextBox();
@@ -41,16 +41,23 @@
 			this.uiLabel1 = new Sunny.UI.UILabel();
 			this.uiLine1 = new Sunny.UI.UILine();
 			this.tabPage2 = new System.Windows.Forms.TabPage();
+			this.txtLocation = new Sunny.UI.UITextBox();
+			this.uiLabel4 = new Sunny.UI.UILabel();
+			this.txtDefectParts = new Sunny.UI.UITextBox();
+			this.uiLabel3 = new Sunny.UI.UILabel();
 			this.txtSsn2 = new Sunny.UI.UITextBox();
 			this.uiLabel6 = new Sunny.UI.UILabel();
 			this.cobReasonCode = new Sunny.UI.UIComboBox();
 			this.uiLabel9 = new Sunny.UI.UILabel();
 			this.uiLine2 = new Sunny.UI.UILine();
 			this.tabPage4 = new System.Windows.Forms.TabPage();
+			this.txtScrapReason = new Sunny.UI.UITextBox();
+			this.uiLabel7 = new Sunny.UI.UILabel();
 			this.txtSsn3 = new Sunny.UI.UITextBox();
 			this.uiLabel2 = new Sunny.UI.UILabel();
 			this.uiLine3 = new Sunny.UI.UILine();
 			this.tabPage3 = new System.Windows.Forms.TabPage();
+			this.searchSn = new Sunny.UI.UITextBox();
 			this.uiSymbolButton4 = new Sunny.UI.UISymbolButton();
 			this.dgvRepairGrid = new Sunny.UI.UIDataGridView();
 			this.SN = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -62,13 +69,6 @@
 			this.CheckInTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.CheckOutTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.ScrapTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.txtDefectParts = new Sunny.UI.UITextBox();
-			this.uiLabel3 = new Sunny.UI.UILabel();
-			this.txtLocation = new Sunny.UI.UITextBox();
-			this.uiLabel4 = new Sunny.UI.UILabel();
-			this.uiLabel7 = new Sunny.UI.UILabel();
-			this.txtScrapReason = new Sunny.UI.UITextBox();
-			this.searchSn = new Sunny.UI.UITextBox();
 			this.pnlBtm.SuspendLayout();
 			this.uiTabControl1.SuspendLayout();
 			this.tabPage1.SuspendLayout();
@@ -211,10 +211,64 @@
 			this.tabPage2.Controls.Add(this.uiLine2);
 			this.tabPage2.Location = new System.Drawing.Point(0, 40);
 			this.tabPage2.Name = "tabPage2";
-			this.tabPage2.Size = new System.Drawing.Size(658, 372);
+			this.tabPage2.Size = new System.Drawing.Size(200, 60);
 			this.tabPage2.TabIndex = 1;
 			this.tabPage2.Text = "解維修";
 			this.tabPage2.UseVisualStyleBackColor = true;
+			// 
+			// txtLocation
+			// 
+			this.txtLocation.Cursor = System.Windows.Forms.Cursors.IBeam;
+			this.txtLocation.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.txtLocation.Location = new System.Drawing.Point(172, 193);
+			this.txtLocation.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.txtLocation.MinimumSize = new System.Drawing.Size(1, 16);
+			this.txtLocation.Name = "txtLocation";
+			this.txtLocation.Padding = new System.Windows.Forms.Padding(5);
+			this.txtLocation.ShowText = false;
+			this.txtLocation.Size = new System.Drawing.Size(285, 29);
+			this.txtLocation.TabIndex = 100;
+			this.txtLocation.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.txtLocation.Watermark = "";
+			// 
+			// uiLabel4
+			// 
+			this.uiLabel4.AutoSize = true;
+			this.uiLabel4.Font = new System.Drawing.Font("宋体", 12F);
+			this.uiLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+			this.uiLabel4.Location = new System.Drawing.Point(69, 206);
+			this.uiLabel4.Name = "uiLabel4";
+			this.uiLabel4.Size = new System.Drawing.Size(87, 16);
+			this.uiLabel4.TabIndex = 99;
+			this.uiLabel4.Text = "維修位置：";
+			this.uiLabel4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+			// 
+			// txtDefectParts
+			// 
+			this.txtDefectParts.Cursor = System.Windows.Forms.Cursors.IBeam;
+			this.txtDefectParts.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.txtDefectParts.Location = new System.Drawing.Point(172, 153);
+			this.txtDefectParts.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.txtDefectParts.MinimumSize = new System.Drawing.Size(1, 16);
+			this.txtDefectParts.Name = "txtDefectParts";
+			this.txtDefectParts.Padding = new System.Windows.Forms.Padding(5);
+			this.txtDefectParts.ShowText = false;
+			this.txtDefectParts.Size = new System.Drawing.Size(285, 29);
+			this.txtDefectParts.TabIndex = 98;
+			this.txtDefectParts.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.txtDefectParts.Watermark = "";
+			// 
+			// uiLabel3
+			// 
+			this.uiLabel3.AutoSize = true;
+			this.uiLabel3.Font = new System.Drawing.Font("宋体", 12F);
+			this.uiLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+			this.uiLabel3.Location = new System.Drawing.Point(69, 166);
+			this.uiLabel3.Name = "uiLabel3";
+			this.uiLabel3.Size = new System.Drawing.Size(87, 16);
+			this.uiLabel3.TabIndex = 97;
+			this.uiLabel3.Text = "材料料號：";
+			this.uiLabel3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 			// 
 			// txtSsn2
 			// 
@@ -299,10 +353,38 @@
 			this.tabPage4.Controls.Add(this.uiLine3);
 			this.tabPage4.Location = new System.Drawing.Point(0, 40);
 			this.tabPage4.Name = "tabPage4";
-			this.tabPage4.Size = new System.Drawing.Size(658, 372);
+			this.tabPage4.Size = new System.Drawing.Size(200, 60);
 			this.tabPage4.TabIndex = 3;
 			this.tabPage4.Text = "報廢";
 			this.tabPage4.UseVisualStyleBackColor = true;
+			// 
+			// txtScrapReason
+			// 
+			this.txtScrapReason.ButtonWidth = 100;
+			this.txtScrapReason.Cursor = System.Windows.Forms.Cursors.IBeam;
+			this.txtScrapReason.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.txtScrapReason.Location = new System.Drawing.Point(210, 121);
+			this.txtScrapReason.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.txtScrapReason.MinimumSize = new System.Drawing.Size(1, 1);
+			this.txtScrapReason.Multiline = true;
+			this.txtScrapReason.Name = "txtScrapReason";
+			this.txtScrapReason.Padding = new System.Windows.Forms.Padding(5);
+			this.txtScrapReason.ShowScrollBar = true;
+			this.txtScrapReason.ShowText = false;
+			this.txtScrapReason.Size = new System.Drawing.Size(285, 156);
+			this.txtScrapReason.TabIndex = 103;
+			this.txtScrapReason.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.txtScrapReason.Watermark = "";
+			// 
+			// uiLabel7
+			// 
+			this.uiLabel7.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.uiLabel7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+			this.uiLabel7.Location = new System.Drawing.Point(94, 135);
+			this.uiLabel7.Name = "uiLabel7";
+			this.uiLabel7.Size = new System.Drawing.Size(100, 23);
+			this.uiLabel7.TabIndex = 102;
+			this.uiLabel7.Text = "報廢原因：";
 			// 
 			// txtSsn3
 			// 
@@ -352,10 +434,25 @@
 			this.tabPage3.Controls.Add(this.dgvRepairGrid);
 			this.tabPage3.Location = new System.Drawing.Point(0, 40);
 			this.tabPage3.Name = "tabPage3";
-			this.tabPage3.Size = new System.Drawing.Size(658, 372);
+			this.tabPage3.Size = new System.Drawing.Size(200, 60);
 			this.tabPage3.TabIndex = 4;
 			this.tabPage3.Text = "維修報廢記錄";
 			this.tabPage3.UseVisualStyleBackColor = true;
+			// 
+			// searchSn
+			// 
+			this.searchSn.Cursor = System.Windows.Forms.Cursors.IBeam;
+			this.searchSn.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.searchSn.Location = new System.Drawing.Point(327, 19);
+			this.searchSn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.searchSn.MinimumSize = new System.Drawing.Size(1, 16);
+			this.searchSn.Name = "searchSn";
+			this.searchSn.Padding = new System.Windows.Forms.Padding(5);
+			this.searchSn.ShowText = false;
+			this.searchSn.Size = new System.Drawing.Size(196, 29);
+			this.searchSn.TabIndex = 83;
+			this.searchSn.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.searchSn.Watermark = "SN";
 			// 
 			// uiSymbolButton4
 			// 
@@ -375,18 +472,18 @@
 			// 
 			// dgvRepairGrid
 			// 
-			dataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-			this.dgvRepairGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
+			dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+			this.dgvRepairGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
 			this.dgvRepairGrid.BackgroundColor = System.Drawing.Color.White;
 			this.dgvRepairGrid.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-			dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-			dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
-			dataGridViewCellStyle12.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			dataGridViewCellStyle12.ForeColor = System.Drawing.Color.White;
-			dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-			dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-			dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-			this.dgvRepairGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
+			dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+			dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
+			dataGridViewCellStyle2.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+			dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+			dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+			dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+			this.dgvRepairGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
 			this.dgvRepairGrid.ColumnHeadersHeight = 32;
 			this.dgvRepairGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
 			this.dgvRepairGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -399,30 +496,30 @@
             this.CheckInTime,
             this.CheckOutTime,
             this.ScrapTime});
-			dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Window;
-			dataGridViewCellStyle13.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			dataGridViewCellStyle13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-			dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-			dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-			this.dgvRepairGrid.DefaultCellStyle = dataGridViewCellStyle13;
+			dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+			dataGridViewCellStyle3.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+			dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+			dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+			dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+			this.dgvRepairGrid.DefaultCellStyle = dataGridViewCellStyle3;
 			this.dgvRepairGrid.EnableHeadersVisualStyles = false;
 			this.dgvRepairGrid.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.dgvRepairGrid.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
 			this.dgvRepairGrid.Location = new System.Drawing.Point(0, 60);
 			this.dgvRepairGrid.Name = "dgvRepairGrid";
-			dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-			dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-			dataGridViewCellStyle14.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			dataGridViewCellStyle14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
-			dataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.White;
-			dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-			this.dgvRepairGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle14;
-			dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
-			dataGridViewCellStyle15.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.dgvRepairGrid.RowsDefaultCellStyle = dataGridViewCellStyle15;
+			dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+			dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+			dataGridViewCellStyle4.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+			dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
+			dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+			dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+			this.dgvRepairGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+			dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+			dataGridViewCellStyle5.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.dgvRepairGrid.RowsDefaultCellStyle = dataGridViewCellStyle5;
 			this.dgvRepairGrid.RowTemplate.Height = 24;
 			this.dgvRepairGrid.SelectedIndex = -1;
 			this.dgvRepairGrid.Size = new System.Drawing.Size(658, 249);
@@ -483,103 +580,6 @@
 			this.ScrapTime.HeaderText = "報廢時間";
 			this.ScrapTime.Name = "ScrapTime";
 			// 
-			// txtDefectParts
-			// 
-			this.txtDefectParts.Cursor = System.Windows.Forms.Cursors.IBeam;
-			this.txtDefectParts.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.txtDefectParts.Location = new System.Drawing.Point(172, 153);
-			this.txtDefectParts.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.txtDefectParts.MinimumSize = new System.Drawing.Size(1, 16);
-			this.txtDefectParts.Name = "txtDefectParts";
-			this.txtDefectParts.Padding = new System.Windows.Forms.Padding(5);
-			this.txtDefectParts.ShowText = false;
-			this.txtDefectParts.Size = new System.Drawing.Size(285, 29);
-			this.txtDefectParts.TabIndex = 98;
-			this.txtDefectParts.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-			this.txtDefectParts.Watermark = "";
-			// 
-			// uiLabel3
-			// 
-			this.uiLabel3.AutoSize = true;
-			this.uiLabel3.Font = new System.Drawing.Font("宋体", 12F);
-			this.uiLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			this.uiLabel3.Location = new System.Drawing.Point(69, 166);
-			this.uiLabel3.Name = "uiLabel3";
-			this.uiLabel3.Size = new System.Drawing.Size(87, 16);
-			this.uiLabel3.TabIndex = 97;
-			this.uiLabel3.Text = "材料料號：";
-			this.uiLabel3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			// 
-			// txtLocation
-			// 
-			this.txtLocation.Cursor = System.Windows.Forms.Cursors.IBeam;
-			this.txtLocation.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.txtLocation.Location = new System.Drawing.Point(172, 193);
-			this.txtLocation.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.txtLocation.MinimumSize = new System.Drawing.Size(1, 16);
-			this.txtLocation.Name = "txtLocation";
-			this.txtLocation.Padding = new System.Windows.Forms.Padding(5);
-			this.txtLocation.ShowText = false;
-			this.txtLocation.Size = new System.Drawing.Size(285, 29);
-			this.txtLocation.TabIndex = 100;
-			this.txtLocation.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-			this.txtLocation.Watermark = "";
-			// 
-			// uiLabel4
-			// 
-			this.uiLabel4.AutoSize = true;
-			this.uiLabel4.Font = new System.Drawing.Font("宋体", 12F);
-			this.uiLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			this.uiLabel4.Location = new System.Drawing.Point(69, 206);
-			this.uiLabel4.Name = "uiLabel4";
-			this.uiLabel4.Size = new System.Drawing.Size(87, 16);
-			this.uiLabel4.TabIndex = 99;
-			this.uiLabel4.Text = "維修位置：";
-			this.uiLabel4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-			// 
-			// uiLabel7
-			// 
-			this.uiLabel7.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.uiLabel7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			this.uiLabel7.Location = new System.Drawing.Point(94, 135);
-			this.uiLabel7.Name = "uiLabel7";
-			this.uiLabel7.Size = new System.Drawing.Size(100, 23);
-			this.uiLabel7.TabIndex = 102;
-			this.uiLabel7.Text = "報廢原因：";
-			// 
-			// txtScrapReason
-			// 
-			this.txtScrapReason.ButtonWidth = 100;
-			this.txtScrapReason.Cursor = System.Windows.Forms.Cursors.IBeam;
-			this.txtScrapReason.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.txtScrapReason.Location = new System.Drawing.Point(210, 121);
-			this.txtScrapReason.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.txtScrapReason.MinimumSize = new System.Drawing.Size(1, 1);
-			this.txtScrapReason.Multiline = true;
-			this.txtScrapReason.Name = "txtScrapReason";
-			this.txtScrapReason.Padding = new System.Windows.Forms.Padding(5);
-			this.txtScrapReason.ShowScrollBar = true;
-			this.txtScrapReason.ShowText = false;
-			this.txtScrapReason.Size = new System.Drawing.Size(285, 156);
-			this.txtScrapReason.TabIndex = 103;
-			this.txtScrapReason.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-			this.txtScrapReason.Watermark = "";
-			// 
-			// searchSn
-			// 
-			this.searchSn.Cursor = System.Windows.Forms.Cursors.IBeam;
-			this.searchSn.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.searchSn.Location = new System.Drawing.Point(327, 19);
-			this.searchSn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.searchSn.MinimumSize = new System.Drawing.Size(1, 16);
-			this.searchSn.Name = "searchSn";
-			this.searchSn.Padding = new System.Windows.Forms.Padding(5);
-			this.searchSn.ShowText = false;
-			this.searchSn.Size = new System.Drawing.Size(196, 29);
-			this.searchSn.TabIndex = 83;
-			this.searchSn.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-			this.searchSn.Watermark = "SN";
-			// 
 			// frmRepair
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -588,6 +588,7 @@
 			this.Name = "frmRepair";
 			this.Text = "維修流程";
 			this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 800, 450);
+			this.Load += new System.EventHandler(this.frmRepair_Load);
 			this.Controls.SetChildIndex(this.uiTabControl1, 0);
 			this.Controls.SetChildIndex(this.pnlBtm, 0);
 			this.pnlBtm.ResumeLayout(false);

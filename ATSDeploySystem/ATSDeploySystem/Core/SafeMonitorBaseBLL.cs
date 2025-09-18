@@ -6,6 +6,8 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Services.Description;
+using System.Windows.Forms;
+using Sunny;
 
 namespace ATSDeploySystem
 {
@@ -40,16 +42,11 @@ namespace ATSDeploySystem
         public static void InitConfig()
         {
 			string SettingFileLocation = "D:\\SFCSSortingSystemIni\\Setting.ini";
-			if (!Directory.Exists("D:\\SFCSSortingSystemIni"))
+			if (File.Exists(SettingFileLocation))//存在配置档案，说明当前PC之前有设置过服务器相关信息
 			{
-				Directory.CreateDirectory("D:\\SFCSSortingSystemIni");
-			}
-
-			else if (File.Exists(SettingFileLocation))//存在配置档案，说明当前PC之前有设置过服务器相关信息
-			{
-				SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
-				SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
-				SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
+				Program.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
+				Program.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
+				Program.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
                 Program.CompanyCode = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerCompanyCode", "");
 			}
 			else

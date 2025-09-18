@@ -52,5 +52,15 @@ namespace ATSDeploySystem.Properties {
                 return ((string)(this["ATSDeploySystem_WoService_WO"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://c2haproxy_vip.wneweb.com.cn:9999/Services/SFCSService.svc/SFCS")]
+        public string ATSDeploySystem_SFCSService_CSFCSService {
+            get {
+                return ((string)(this["ATSDeploySystem_SFCSService_CSFCSService"]));
+            }
+        }
     }
 }

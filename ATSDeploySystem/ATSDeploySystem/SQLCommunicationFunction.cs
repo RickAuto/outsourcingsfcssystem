@@ -13,51 +13,8 @@ using Dapper;
 
 namespace ATSDeploySystem
 {
-    class SQLCommunicationFunction
-    {
-        #region 成员属性
-
-        /// <summary>
-        /// 服务器名称(IP)
-        /// </summary>
-        private static string sServerName;
-        public static string ServerName
-        {
-            get { return sServerName; }
-            set { sServerName = value; }
-        }
-
-        /// <summary>
-        /// 数据库名称
-        /// </summary>
-        private static string sDatabaseName;
-        public static string DatabaseName
-        {
-            get { return sDatabaseName; }
-            set { sDatabaseName = value; }
-        }
-
-        /// <summary>
-        /// 使用者名称
-        /// </summary>
-        private static string sUserName;
-        public static string UserName
-        {
-            get { return sUserName; }
-            set { sUserName = value; }
-        }
-
-        /// <summary>
-        /// 使用者密码
-        /// </summary>
-        private static string sPasswrod;
-        public static string Password
-        {
-            get { return sPasswrod; }
-            set { sPasswrod = value; }
-        }
-
-        #endregion       
+    public class SQLCommunicationFunction
+    { 
 
         #region 创建 MySqlConnection 对象//BuildQueryConnection()
 
@@ -67,14 +24,8 @@ namespace ATSDeploySystem
         /// <returns>返回一个有效的数据连接</returns>
         public static MySqlConnection BuildQueryConnection()
         {
-            return new MySqlConnection(string.Format("server={0};uid={1};pwd={2};database={3};Charset=utf8;Pooling=true;Max Pool Size=1024;Connect Timeout=5;",
-                                    sServerName, sUserName, sPasswrod, sDatabaseName));
-		}
-
-		public static MySqlConnection BuildQueryConnection2()
-		{
-			return new MySqlConnection(string.Format("server={0};uid={1};pwd={2};database={3};Charset=utf8;",
-									sServerName, sUserName, sPasswrod, sDatabaseName));
+			return new MySqlConnection(string.Format("server={0};uid={1};pwd={2};database={3};Charset=utf8;Pooling=true;Max Pool Size=1024;Connect Timeout=5;",
+									 Program.ServerName, Program.UserName, Program.Password, Program.DatabaseName));
 		}
 
 		#endregion

@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.DateTime;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
 using slnWncReq.Models.DB;
 using Sunny.UI;
 using System;
@@ -46,42 +47,66 @@ namespace ATSDeploySystem.V4
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					otherscompany_repair_record repair_Record = new otherscompany_repair_record();
-					repair_Record.Ssn = txtSN.Text.Trim();
-					repair_Record.CheckInTime = DateTime.Now;
-					repair_Record.ErrorCode = cobErrorCode.SelectedValue.ToString();
-					repair_Record.Status = StatusEnum.Open.ToString();
-					repair_Record.CreatedTime = DateTime.Now;
-					repair_Record.CreatedBy = Program.LoginUser;
+					var tran = connection.BeginTransaction();
+					try
+					{
+						otherscompany_repair_record repair_Record = new otherscompany_repair_record();
+						repair_Record.Ssn = txtSN.Text.Trim();
+						repair_Record.CheckInTime = DateTime.Now;
+						repair_Record.ErrorCode = cobErrorCode.SelectedValue.ToString();
+						repair_Record.Status = StatusEnum.Open.ToString();
+						repair_Record.CreatedTime = DateTime.Now;
+						repair_Record.CreatedBy = Program.LoginUser;
+						repair_Record.Id = SnowFlakeId.Instance().Next();
+						repair_Record.OutCompany = Program.CompanyCode;
 
-					string sql = "select * from otherscompanysfcssorting where PPID=@Ssn";
-					var sfcsSorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(sql, repair_Record);
-					if (sfcsSorting == null)
+						string sql = "select * from otherscompanysfcssorting where PPID=@Ssn";
+						var sfcsSorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(sql, repair_Record, tran);
+						if (sfcsSorting == null)
+						{
+							this.ShowErrorTip("当前SN不存在，请确认！！");
+							return;
+						}
+
+						//獲取製程最後一站
+						sql = "select * from otherscompanyatstestdetails where SN=@Ssn order by TestTime desc";
+						var atstestdetail = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, repair_Record, tran);
+						if (atstestdetail == null)
+						{
+							this.ShowErrorTip("當前還沒過站，無法轉維修");
+							return;
+						}
+						if (atstestdetail.TestResult != "NG")
+						{
+							this.ShowErrorTip("上一站沒有NG，無法轉維修");
+							return;
+						}
+						repair_Record.Station = atstestdetail.StationName;
+						repair_Record.Stage = atstestdetail.StationID;
+						sql = $"insert into otherscompany_repair_record (Id,Ssn,CheckInTime,ErrorCode,ReasonCode,Status,CreatedTime,CreatedBy,Station,Stage,OutCompany) VALUES(@Id,@Ssn,@CheckInTime,@ErrorCode,@ReasonCode,@Status,@CreatedTime,@CreatedBy,@Station,@Stage,@OutCompany)";
+						var rowsAffected = connection.Execute(sql, repair_Record, tran);
+
+						sys_task_todo todo = new sys_task_todo();
+						todo.Id = SnowFlakeId.Instance().Next();
+						todo.SqlText = sql;
+						todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(repair_Record);
+						todo.Type = "insert";
+						todo.OutCompany = Program.CompanyCode;
+						todo.CreateBy = Program.LoginUser;
+						todo.CreateTime = DateTime.Now;
+						string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+						connection.Execute(todoSql, todo, tran);
+
+						tran.Commit();
+						Reset();
+						this.ShowSuccessTip("添加成功");
+					}
+					catch (Exception ex) 
 					{
-						this.ShowErrorTip("当前SN不存在，请确认！！");
-						return;
+						tran.Rollback();
+						this.ShowErrorDialog("添加失敗！" + ex.Message);
 					}
 
-					//獲取製程最後一站
-					sql = "select * from otherscompanyatstestdetails where SN=@Ssn order by No desc";
-					var atstestdetail = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, repair_Record);
-					if (atstestdetail == null)
-					{
-						this.ShowErrorTip("當前還沒過站，無法轉維修");
-						return;
-					}
-					if (atstestdetail.TestResult != "NG")
-					{
-						this.ShowErrorTip("上一站沒有NG，無法轉維修");
-						return;
-					}
-					repair_Record.Station = atstestdetail.StationName;
-					repair_Record.Stage = atstestdetail.StationID;
-					sql = $"insert into otherscompany_repair_record (Ssn,CheckInTime,ErrorCode,ReasonCode,Status,CreatedTime,CreatedBy,Station,Stage) VALUES(@Ssn,@CheckInTime,@ErrorCode,@ReasonCode,@Status,@CreatedTime,@CreatedBy,@Station,@Stage)";
-					var rowsAffected = connection.Execute(sql, repair_Record);
-					connection.Close();
-					Reset();
-					this.ShowSuccessTip("添加成功");
 				}
 			}
 		}
@@ -93,30 +118,62 @@ namespace ATSDeploySystem.V4
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					otherscompany_repair_record repair_Record = new otherscompany_repair_record();
-					repair_Record.Ssn = txtSsn2.Text.Trim();
-					repair_Record.ReasonCode = cobReasonCode.SelectedValue.ToString();
-					repair_Record.CheckOutTime = DateTime.Now;
-					repair_Record.DefectParts = txtDefectParts.Text.Trim();
-					repair_Record.Location = txtLocation.Text.Trim();
-					repair_Record.Status = StatusEnum.Closed.ToString();
-					repair_Record.IsSync = false;
-					repair_Record.UpdatedBy = Program.LoginUser;
-					var sql = $"update otherscompany_repair_record set DefectParts=@DefectParts,Location=@Location,Status=@Status, ReasonCode=@ReasonCode,CheckOutTime=@CheckOutTime,IsSync=@IsSync,UpdatedBy=@UpdatedBy where Ssn=@Ssn and Status='Open'";
-					var rowsAffected = connection.Execute(sql, repair_Record);
-					if (rowsAffected == 0)
+					var tran = connection.BeginTransaction();
+					try
 					{
-						this.ShowWarningTip("該SN不需要解修，請檢查");
-						return;
+						otherscompany_repair_record repair_Record = new otherscompany_repair_record();
+						repair_Record.Ssn = txtSsn2.Text.Trim();
+						repair_Record.ReasonCode = cobReasonCode.SelectedValue.ToString();
+						repair_Record.CheckOutTime = DateTime.Now;
+						repair_Record.DefectParts = txtDefectParts.Text.Trim();
+						repair_Record.Location = txtLocation.Text.Trim();
+						repair_Record.Status = StatusEnum.Closed.ToString();
+						repair_Record.IsSync = false;
+						repair_Record.UpdatedBy = Program.LoginUser;
+						var sql = $"update otherscompany_repair_record set DefectParts=@DefectParts,Location=@Location,Status=@Status, ReasonCode=@ReasonCode,CheckOutTime=@CheckOutTime,IsSync=@IsSync,UpdatedBy=@UpdatedBy where Ssn=@Ssn and Status='Open'";
+						var rowsAffected = connection.Execute(sql, repair_Record, tran);
+						if (rowsAffected == 0)
+						{
+							this.ShowWarningTip("該SN不需要解修，請檢查");
+							return;
+						}
+						sys_task_todo todo = new sys_task_todo();
+						todo.Id = SnowFlakeId.Instance().Next();
+						todo.SqlText = sql;
+						todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(repair_Record);
+						todo.Type = "update";
+						todo.OutCompany = Program.CompanyCode;
+						todo.CreateBy = Program.LoginUser;
+						todo.CreateTime = DateTime.Now;
+						string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+						connection.Execute(todoSql, todo, tran);
+
+
+						//更新測試結果重新投入
+						sql = "update otherscompanyatstestdetails set TestResult='Rework'  where SN=@Ssn";
+						connection.Execute(sql, repair_Record, tran);
+
+						todo = new sys_task_todo();
+						todo.Id = SnowFlakeId.Instance().Next();
+						todo.SqlText = sql;
+						todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(repair_Record);
+						todo.Type = "update";
+						todo.OutCompany = Program.CompanyCode;
+						todo.CreateBy = Program.LoginUser;
+						todo.CreateTime = DateTime.Now;
+					    todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+						connection.Execute(todoSql, todo, tran);
+
+						tran.Commit();
+						this.ShowSuccessTip("解修成功");
+						Reset();
 					}
-					//更新測試結果重新投入
-					sql = "update otherscompanyatstestdetails set TestResult='Rework'  where SN=@Ssn";
-					connection.Execute(sql, repair_Record);
+					catch (Exception ex) 
+					{
+						tran.Rollback();
+						this.ShowErrorDialog("解修失敗！" + ex.Message);
+					}
 
-					connection.Close();
-
-					this.ShowSuccessTip("解修成功");
-					Reset();
 
 				}
 			}
@@ -129,28 +186,46 @@ namespace ATSDeploySystem.V4
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					otherscompany_repair_record repair_Record = new otherscompany_repair_record();
-					repair_Record.Ssn = txtSsn3.Text.Trim();
-					repair_Record.ScrapTime = DateTime.Now;
-					repair_Record.Status = StatusEnum.Scrap.ToString();
-					repair_Record.CreatedTime = DateTime.Now;
-					repair_Record.CreatedBy = Program.LoginUser;
-					repair_Record.ScrapReason = txtScrapReason.Text.Trim();
-					string sql = "select * from otherscompany_repair_record where Ssn=@Ssn";
-					var list = connection.Query<otherscompany_repair_record>(sql, repair_Record).ToList();
-					if (list.Any(p => p.Status == repair_Record.Status))
+					var tran = connection.BeginTransaction();
+					try
 					{
-						this.ShowWarningTip("該SN已經報廢");
-						return;
-					}
-				    sql = $"insert into otherscompany_repair_record (ScrapTime,Ssn,Status,CreatedTime,CreatedBy,ScrapReason) VALUES(@ScrapTime,@Ssn,@Status,@CreatedTime,@CreatedBy,@ScrapReason)";
-					var rowsAffected = connection.Execute(sql, repair_Record);
-					connection.Close();
+						otherscompany_repair_record repair_Record = new otherscompany_repair_record();
+						repair_Record.Ssn = txtSsn3.Text.Trim();
+						repair_Record.ScrapTime = DateTime.Now;
+						repair_Record.Status = StatusEnum.Scrap.ToString();
+						repair_Record.CreatedTime = DateTime.Now;
+						repair_Record.CreatedBy = Program.LoginUser;
+						repair_Record.ScrapReason = txtScrapReason.Text.Trim();
+						repair_Record.OutCompany = Program.CompanyCode;
+						string sql = "select * from otherscompany_repair_record where Ssn=@Ssn";
+						var list = connection.Query<otherscompany_repair_record>(sql, repair_Record, tran).ToList();
+						if (list.Any(p => p.Status == repair_Record.Status))
+						{
+							this.ShowWarningTip("該SN已經報廢");
+							return;
+						}
+						sql = $"insert into otherscompany_repair_record (ScrapTime,Ssn,Status,CreatedTime,CreatedBy,ScrapReason,OutCompany) VALUES(@ScrapTime,@Ssn,@Status,@CreatedTime,@CreatedBy,@ScrapReason,@OutCompany)";
+						var rowsAffected = connection.Execute(sql, repair_Record, tran);
 
-					if (rowsAffected > 0)
-					{
+						sys_task_todo todo = new sys_task_todo();
+						todo.Id = SnowFlakeId.Instance().Next();
+						todo.SqlText = sql;
+						todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(repair_Record);
+						todo.Type = "insert";
+						todo.OutCompany = Program.CompanyCode;
+						todo.CreateBy = Program.LoginUser;
+						todo.CreateTime = DateTime.Now;
+						string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+						connection.Execute(todoSql, todo, tran);
+
+						tran.Commit();
 						this.ShowSuccessTip("報廢成功");
 						Reset();
+					}
+					catch (Exception ex) 
+					{
+						tran.Rollback();
+						this.ShowErrorDialog("報廢失敗！" + ex.Message);
 					}
 				}
 			}
@@ -246,6 +321,15 @@ namespace ATSDeploySystem.V4
 			{
 				btnOK_Click(sender, e);
 				e.Handled = true;
+			}
+		}
+
+		private void frmRepair_Load(object sender, EventArgs e)
+		{
+			if (string.IsNullOrEmpty(Program.CompanyCode))
+			{
+				this.ShowErrorDialog("您沒有設定相應的廠別代碼");
+				this.Close();
 			}
 		}
 	}

@@ -19,7 +19,7 @@ namespace ATSDeploySystem
         /// Default:
         /// Nullable:False
         /// </summary>           
-        public int No { get; set; }
+        public long No { get; set; }
 
         /// <summary>
         /// Desc:
@@ -110,5 +110,7 @@ namespace ATSDeploySystem
         public DateTime CreateTime { get; set; }
 
         public bool IsSync { get; set; }
-    }
+
+		public string BoxNo { get; set; }
+	}
 }

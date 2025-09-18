@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using System.IO;
 using System.Diagnostics;
 using MySql.Data.MySqlClient;
+using Dapper;
 
 
 namespace ATSDeploySystem
@@ -17,68 +18,38 @@ namespace ATSDeploySystem
     public partial class OtherCompanyATSDownload : Form
     {
         string SettingFileLocation = "D:\\SFCSSortingSystemIni\\Setting.ini";
-        public OtherCompanyATSDownload()
+
+		private warningdetailssettingtable ftpItem = new warningdetailssettingtable();
+
+		public OtherCompanyATSDownload()
         {
             InitializeComponent();
         }
 
         private void OtherCompanyATSDownload_Load(object sender, EventArgs e)
         {
-            if (!Directory.Exists("D:\\SFCSSortingSystemIni"))
-            {
-                Directory.CreateDirectory("D:\\SFCSSortingSystemIni");
-            }
-            else if (File.Exists(SettingFileLocation))//存在配置档案，说明当前PC之前有设置过服务器相关信息
-            {
-                SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
-                SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
-                SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
-				comboBox1.Text = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerCompanyCode", "");
-			}
-            else
-            {
-            }
-
-            try
-            {
-                MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-                SQLCommunicationFunction.OpenSqlConn(PublicConn);
-                SQLCommunicationFunction.CloseSqlConn(PublicConn);
-            }
-            catch
-            {
-                ServerIPSetting ServerSettingForm = new ServerIPSetting();
-                ServerSettingForm.ShowDialog();
-                ServerSettingForm.Dispose();
-                //检查外包商本地服务器是否连接成功
-                try
-                {
-                    MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-                    SQLCommunicationFunction.OpenSqlConn(PublicConn);
-                    SQLCommunicationFunction.CloseSqlConn(PublicConn);
-                }
-                catch
-                {
-                    MessageBox.Show("服务器设定异常，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    this.Close();
-                    return;
-                }
-            }
+			Program.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
+			Program.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
+			Program.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
 			comboBox1.Text = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerCompanyCode", "");
-			//检查是否可以连接SFTP
-			sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-            if (sftp.Connect())
-            {
-                sftp.Disconnect();
-            }
-            else
-            {
-                MessageBox.Show("NYC SFTP连接异常，请确认網絡是否異常！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+
+
+			using (var con = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				var strValue = con.Query<string>("select WarningValueSet from warningdetailssettingtable where FormControl='LoginForm' and WarningItem='OutCompany'").FirstOrDefault();
+				comboBox1.DataSource = strValue.Split(',');
+			}
+			comboBox1.Text = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerCompanyCode", "");
+
             btn_SearchRouting.Enabled = true;
             InitialModelItems();
-        }
+
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				string sql = $"select * from warningdetailssettingtable where FormControl='FtpConnection' and WarningItem='{comboBox1.Text.Trim()}'";
+				ftpItem = connection.Query<warningdetailssettingtable>(sql).FirstOrDefault();
+			}
+		}
 
         private void InitialModelItems()
         {
@@ -204,8 +175,8 @@ namespace ATSDeploySystem
             string SearchPN = cmb_SerachPN.Text.Trim();
             string SearchStationNo = cmb_SerchStationNo.Text.Trim();
             string SearchStationName = cmb_SearchStationName.Text.Trim();
-			string CompanyCode = comboBox1.Text.Trim();
-			if (SearchModel == "" || SearchPN == "")
+            string CompanyCode = comboBox1.Text.Trim();
+            if (SearchModel == "" || SearchPN == "")
             {
                 ReadRichBox(rth_LogShow, "请输入机种料号", true);
                 return;
@@ -217,9 +188,9 @@ namespace ATSDeploySystem
             }
             else if (string.IsNullOrEmpty(CompanyCode))
             {
-				ReadRichBox(rth_LogShow, "请选择所屬企業簡碼", true);
-				return;
-			}
+                ReadRichBox(rth_LogShow, "请选择所屬企業簡碼", true);
+                return;
+            }
             else
             {
                 try
@@ -235,127 +206,32 @@ namespace ATSDeploySystem
                     {
                     }
                     #endregion
-
-                    #region #. ATS下载
-                    ReadRichBox(rth_LogShow, "ATS下载中，请稍等。。。。。。", false);
-                    FunctionPublicUse.KillTaskProcess("Application.exe");
-                    FunctionPublicUse.KillTaskProcess("Application");
-
-                    string TestProgramSaveDirectory = "D:\\SFCSSortingSystem\\TestProgram\\" + SearchPN;
-                    if (!Directory.Exists(TestProgramSaveDirectory))
-                        Directory.CreateDirectory(TestProgramSaveDirectory);
-                    string DSFTPPNApproveVerLocation = $"ATSDeploySystem/{CompanyCode}/{SearchModel}/{SearchPN}/{SearchStationNo}_{SearchStationName}/ApproveNote.txt";
-                    string SaveLocalPNApproveVerLocation = "D:\\SFCSSortingSystem\\TestProgram\\" + SearchPN + "\\ApproveNote.txt";
-                    string SerachVer = "";
-                    if (SafeMonitorBaseBLL.TestConnection(Program.SFTPAddress, Convert.ToInt32(Program.SFTPPort), 1000)) //判斷是否為外包商
+                    using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                     {
+                        #region #. ATS下载
+                        ReadRichBox(rth_LogShow, "ATS下载中，请稍等。。。。。。", false);
+                        FunctionPublicUse.KillTaskProcess("Application.exe");
+                        FunctionPublicUse.KillTaskProcess("Application");
 
-                        sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-                        if (sftp.Connect())
+                        string TestProgramSaveDirectory = "D:\\SFCSSortingSystem\\TestProgram";
+                        if (!Directory.Exists(TestProgramSaveDirectory))
+					            Directory.CreateDirectory(TestProgramSaveDirectory);
+
+
+						string workFtpFile = $"ATSDeploySystem/{SearchModel}/{SearchPN}/{SearchStationNo}_{SearchStationName}/";
+
+                        string sql = "SELECT * FROM atspndetails WHERE pn =@pn AND model = @model AND StationNo = @StationNo AND StationName = @StationName AND status = 'Approved'";
+                        var atspndetailItem = connection.Query<atspndetails>(sql, new { pn = SearchPN, model = SearchModel, StationNo = SearchStationNo, StationName = SearchStationName }).FirstOrDefault();
+                        if (atspndetailItem == null)
                         {
-                            if (!sftp.CheckFileExit(DSFTPPNApproveVerLocation))
-                            {
-                                ReadRichBox(rth_LogShow, "自动部署未发现此程序，请联系NYC确认ATS是否有自动部署！！！" + "\nDSFTPPNApproveVerLocation:" + DSFTPPNApproveVerLocation, true);
-                                sftp.Disconnect();
-                                return;
-                            }
-                            else
-                            {
-                                #region #.下载ATS  Approve 的版本
-                                if (File.Exists(SaveLocalPNApproveVerLocation))
-                                    File.Delete(SaveLocalPNApproveVerLocation);
-                                if (!sftp.Get(DSFTPPNApproveVerLocation, SaveLocalPNApproveVerLocation))
-                                {
-                                    ReadRichBox(rth_LogShow, "自动部署下载程序失败，请确认网络是否异常！！！", true);
-                                    sftp.Disconnect();
-                                    return;
-                                }
-                                else
-                                {
-                                    string[] ReadVerFileAlllines = File.ReadAllLines(SaveLocalPNApproveVerLocation);
-                                    SerachVer = ReadVerFileAlllines[0];
-                                }
-                                #endregion
-
-                                #region #. 下载ATS程序包清单
-                                string DSFTPTestProgramFolderFileList = $"ATSDeploySystem/{CompanyCode}/{SearchModel}/{SearchPN}/{SearchStationNo}_{SearchStationName}/{SerachVer}.txt";
-                                string SaveLocalTestProgramFolderFileList = "D:\\SFCSSortingSystem\\TestProgram\\" + SearchPN + "\\" + SearchPN + ".txt";
-                                if (!sftp.CheckFileExit(DSFTPTestProgramFolderFileList))
-                                {
-                                    ReadRichBox(rth_LogShow, "自动部署未发现此程序，请确认网络是否异常，若无异常请联系NYC确认ATS是否有自动部署！！！" + "\n DSFTPTestProgramFolderFileList:" + DSFTPTestProgramFolderFileList, true);
-                                    sftp.Disconnect();
-                                    return;
-                                }
-                                else if (!sftp.Get(DSFTPTestProgramFolderFileList, SaveLocalTestProgramFolderFileList))
-                                {
-                                    MessageBox.Show("自动部署程序清单下载失败，请确认！！！", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                    ReadRichBox(rth_LogShow, "自动部署程序清单下载失败，请确认" + "\n DSFTPTestProgramFolderFileList:" + DSFTPTestProgramFolderFileList, true);
-                                    sftp.Disconnect();
-                                    return;
-                                }
-                                else
-                                {
-                                }
-                                #endregion
-
-                                #region #. 下载ATS                     
-                                string[] ReceiveAlllines = File.ReadAllLines(SaveLocalTestProgramFolderFileList);
-                                for (int i = 0; i < ReceiveAlllines.Length; i++)
-                                {
-                                    if (ReceiveAlllines[i].Contains("/"))//二阶目录
-                                    {
-                                        if (!Directory.Exists(TestProgramSaveDirectory + "/" + ReceiveAlllines[i].Split('/')[0]))
-                                            Directory.CreateDirectory(TestProgramSaveDirectory + "/" + ReceiveAlllines[i].Split('/')[0]);
-                                    }
-                                    string DlownLoadSFTPFileName = $"ATSDeploySystem/{CompanyCode}/{SearchModel}/{SearchPN}/{SearchStationNo}_{SearchStationName}/{SerachVer}/{ReceiveAlllines[i]}";
-                                    string SaveLocationFileName = TestProgramSaveDirectory + "/" + ReceiveAlllines[i];
-                                    if (!sftp.Get(DlownLoadSFTPFileName, SaveLocationFileName))
-                                    {
-                                        MessageBox.Show("自动部署下载程序失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                        sftp.Disconnect();
-                                        return;
-                                    }
-                                    else
-                                    {
-                                    }
-
-                                }
-                                #endregion
-                            }
-                            sftp.Disconnect();
-
-                            #region #. 开启ATS
-                            Directory.SetCurrentDirectory(TestProgramSaveDirectory);
-                            System.Diagnostics.ProcessStartInfo info = new ProcessStartInfo(TestProgramSaveDirectory + "//Application.exe");
-                            info.WorkingDirectory = Path.GetDirectoryName("Application.exe");
-                            info.Arguments = Program.LoginUser;
-                            System.Diagnostics.Process.Start(info);
-                            ReadRichBox(rth_LogShow, "ATS下载成功，请开始测试", false);
-                            btn_Download.Enabled = true;
-                            #endregion
-
-                            #region #. 写入ATS唯一标识符，自动部署与ATS同生共死，确保ATS开启是从自动部署打开的
-                            FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "Model", SearchModel);
-                            FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "PN", SearchPN);
-                            FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "StationNo", SearchStationNo);
-                            FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "StationName", SearchStationName);
-                            FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "DLTime", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-                            #endregion
-                        }
-                        else
-                        {
-                            ReadRichBox(rth_LogShow, "自动部署下载程序失败，请确认网络是否异常", true);
-                            sftp.Disconnect();
+                            ReadRichBox(rth_LogShow, "自动部署未发现此程序，请联系NYC确认ATS是否有自动部署！！！", true);
                             return;
                         }
-                        sftp.Dispose();
-                        btn_Download.Enabled = false;
-                    }
-                    else
-                    {
+                        FtpHelper ftp = new FtpHelper(ftpItem.WarningValueSet, workFtpFile + atspndetailItem.ver, Program.FTPLoginUser, Program.FTPLoginPasswd);
+                        ftp.DownloadDirectory(TestProgramSaveDirectory, workFtpFile + atspndetailItem.ver);
                         #region #. 开启ATS
-                        Directory.SetCurrentDirectory(TestProgramSaveDirectory);
-                        System.Diagnostics.ProcessStartInfo info = new ProcessStartInfo(TestProgramSaveDirectory + "//Application.exe");
+                        Directory.SetCurrentDirectory(TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver);
+                        System.Diagnostics.ProcessStartInfo info = new ProcessStartInfo(TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver + "//Application.exe");
                         info.WorkingDirectory = Path.GetDirectoryName("Application.exe");
                         info.Arguments = Program.LoginUser;
                         System.Diagnostics.Process.Start(info);
@@ -370,8 +246,10 @@ namespace ATSDeploySystem
                         FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "StationName", SearchStationName);
                         FunctionPublicUse.WriteIniString(SettingFileLocation, "ATSSetting", "DLTime", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                         #endregion
+                        btn_Download.Enabled = false;
+
+                        #endregion
                     }
-                    #endregion
                 }
                 catch (Exception Ex)
                 {
@@ -415,27 +293,6 @@ namespace ATSDeploySystem
         {
 
         }
-
-
-
-
-
-
-
-
-        //private delegate void setTextBox(TextBox txb, string TextInfo);
-        //private void ReadTextBox(TextBox txb, string TextInfo)
-        //{
-        //    if (txb.InvokeRequired)
-        //    {
-        //        setTextBox stb = new setTextBox(ReadTextBox);
-        //        txb.Invoke(stb, new object[] { txb, TextInfo });
-        //    }
-        //    else
-        //    {
-        //        txb.Text = TextInfo;
-        //    }
-        //}
 
     }
 }

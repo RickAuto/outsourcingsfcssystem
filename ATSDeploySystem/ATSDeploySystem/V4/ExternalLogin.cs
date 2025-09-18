@@ -9,6 +9,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -24,13 +25,16 @@ namespace ATSDeploySystem
 
 		private void ExternalLogin_ButtonLoginClick(object sender, EventArgs e)
 		{
+
 			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
-				var sql = $"SELECT * FROM userpermission WHERE ID='{UserName}' and PassWd='{Password}' and UserForm='外包程式'";
+				var sql = $"SELECT * FROM userpermission WHERE ID='{UserName}' and PassWd='{Password}' and OutCompany='{Program.CompanyCode}'";
 				var userInfo = connection.Query<userpermission>(sql).FirstOrDefault();
-				if (userInfo != null||(UserName == "WNCMIS5700" && Password == "Aa111111"))
+				if (userInfo != null)
 				{
 					Program.LoginUser = UserName;
+					Program.Permission = userInfo.Permission;
+					Program.UserForm = userInfo.UserForm;
 					this.ShowSuccessDialog("登錄成功", false, 1000);
 					this.DialogResult = DialogResult.OK;
 				}
@@ -38,13 +42,19 @@ namespace ATSDeploySystem
 				{
 					this.ShowErrorDialog("賬號或者密碼不正確", false, 1000);
 				}
-				// 后续的数据库操作
 			}
 		}
 
 		private void ExternalLogin_Load(object sender, EventArgs e)
 		{
-			if (!SafeMonitorBaseBLL.TestConnection(SQLCommunicationFunction.ServerName, 3306, 1000))
+			lblSubText.Text = "WNC NYC " + Assembly.GetExecutingAssembly().GetName().Version.ToString();
+			if (string.IsNullOrEmpty(Program.CompanyCode))
+			{
+				ServerIPSetting ServerSettingForm = new ServerIPSetting();
+				ServerSettingForm.ShowDialog();
+				ServerSettingForm.Dispose();
+			}
+			else if (!SafeMonitorBaseBLL.TestConnection(Program.ServerName, 3306, 1000))
 			{
 				ServerIPSetting ServerSettingForm = new ServerIPSetting();
 				ServerSettingForm.ShowDialog();

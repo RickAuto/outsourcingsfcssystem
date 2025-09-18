@@ -1,4 +1,6 @@
 ﻿using Dapper;
+using Microsoft.Office.Core;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
 using Sunny.UI;
 using Sunny.UI.Win32;
 using System;
@@ -18,8 +20,16 @@ namespace ATSDeploySystem.V4
 	{
 		private static List<userpermission> users = null;
 		private int currentId = 1;
+		private string outCompany = string.Empty;
 		public UserManager()
 		{
+			IniFile ini = new IniFile(Program.SettingIni);
+		    outCompany = ini.ReadString("ServerSetting", "ServerCompanyCode", "");
+			if (string.IsNullOrEmpty(outCompany))
+			{
+				this.ShowErrorDialog("設定檔案內沒有廠別代碼請檢查", false, 1000);
+				return;
+			}
 			InitializeComponent();
 			InitializeUI();
 			LoadSampleData();
@@ -35,7 +45,7 @@ namespace ATSDeploySystem.V4
 
 		private void RefreshDataGrid()
 		{
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection2())
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				var sql = $"select * from userpermission where 1=1 ";
 				if (!string.IsNullOrEmpty(txtId.Text))
@@ -83,9 +93,30 @@ namespace ATSDeploySystem.V4
 			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				connection.Open();
-				var sql = $"insert into userpermission (ID,NAME,PASSWD,PERMISSION,USERFORM) VALUES('{txtId.Text.Trim()}','{txtName.Text.Trim()}','{txtPassword.Text.Trim()}','Admin','{UserForm}')";
-				var rowsAffected = connection.Execute(sql);
-				connection.Close();
+				var tran = connection.BeginTransaction();
+				try
+				{
+					var sql = $"insert into userpermission (NO,ID,NAME,PASSWD,PERMISSION,USERFORM,OUTCOMPANY) VALUES(@NO,@ID,@NAME,@PASSWD,@PERMISSION,@USERFORM,@OUTCOMPANY)";
+					var rowsAffected = connection.Execute(sql, new { NO = SnowFlakeId.Instance().Next(), ID = txtId.Text.Trim(), NAME = txtName.Text.Trim(), PASSWD = txtPassword.Text.Trim(), PERMISSION = "Admin", USERFORM = UserForm, OUTCOMPANY = outCompany }, tran);
+					sys_task_todo todo = new sys_task_todo();
+					todo.Id = SnowFlakeId.Instance().Next();
+					todo.SqlText = sql;
+					todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(new { NO = SnowFlakeId.Instance().Next(), ID = txtId.Text.Trim(), NAME = txtName.Text.Trim(), PASSWD = txtPassword.Text.Trim(), PERMISSION = "Admin", USERFORM = UserForm, OUTCOMPANY = outCompany });
+					todo.Type = "insert";
+					todo.OutCompany = Program.CompanyCode;
+					todo.CreateBy = Program.LoginUser;
+					todo.CreateTime = DateTime.Now;
+					string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+					connection.Execute(todoSql, todo, tran);
+
+					tran.Commit();
+				}
+				catch(Exception ex)
+				{
+					tran.Rollback();
+					this.ShowErrorTip("用户添加失敗！" + ex.Message);
+					return;
+				}
 			}
 			this.ShowSuccessTip("用户添加成功");
 			Reset();
@@ -112,9 +143,31 @@ namespace ATSDeploySystem.V4
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					var sql = $"delete from userpermission where ID='{selectedUser.ID}'";
-					var rowsAffected = connection.Execute(sql);
-					connection.Close();
+					var tran = connection.BeginTransaction();
+					try
+					{
+						var sql = $"delete from userpermission where ID=@ID";
+						var rowsAffected = connection.Execute(sql, new { ID = selectedUser.ID }, tran);
+
+						sys_task_todo todo = new sys_task_todo();
+						todo.Id = SnowFlakeId.Instance().Next();
+						todo.SqlText = sql;
+						todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(new { ID = selectedUser.ID });
+						todo.Type = "delete";
+						todo.OutCompany = Program.CompanyCode;
+						todo.CreateBy = Program.LoginUser;
+						todo.CreateTime = DateTime.Now;
+						string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+						connection.Execute(todoSql, todo, tran);
+
+						tran.Commit();
+					}
+					catch(Exception ex)
+					{
+						tran.Rollback();
+						this.ShowSuccessTip("刪除失敗!" + ex.Message);
+						return;
+					}
 				}
 				Reset();
 				this.ShowSuccessTip("刪除成功");
@@ -150,6 +203,11 @@ namespace ATSDeploySystem.V4
 			txtId.Text = "";
 			txtName.Text = "";
 			txtPassword.Text = "";
+		}
+
+		private void UserManager_Load(object sender, EventArgs e)
+		{
+			this.Text = "用戶管理(" + outCompany + ")";
 		}
 	}
 }

@@ -57,12 +57,18 @@ namespace ATSDeploySystem
 
         private void LDSAutoMachineATS_Load(object sender, EventArgs e)
         {
-            string NowUserVersion = "";
-            if (!CheckVersion(Program.Version, ref NowUserVersion))
+            if (LoginUserForm == "Routing创建"|| LoginUserForm== "ATS自动部署")
             {
-                DialogResult AAA = MessageBox.Show("當前版本不是最新版本，無法啓用，請下載最新版本使用!!!", "警告！！！", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Close();
-            }
+                cobCompany.DataSource = new string[] { "所有外包商" };
+			}
+            else
+            {
+				using (var con = SQLCommunicationFunction.BuildQueryConnection())
+				{
+					var strValue = con.Query<string>("select WarningValueSet from warningdetailssettingtable where No=3").FirstOrDefault();
+					cobCompany.DataSource = strValue.Split(',');
+				}
+			}
         }
 
 
@@ -101,7 +107,6 @@ namespace ATSDeploySystem
 
             if (Program.BlakeDebug)
             {
-                Program.Version = "";
                 b1 = true;
                 b3 = true;
                 CheckAdmin = "Admin";
@@ -131,7 +136,6 @@ namespace ATSDeploySystem
                     LRMOUpdateForm FormShow = new LRMOUpdateForm();
                     FormShow.LoginAccount = _sUserID;
                     FormShow.CheckAdimn = CheckAdmin;
-                    FormShow.CompanyCode = cobCompany.SelectedItem.ToString();
 
                     this.Hide();
                     FormShow.Show();

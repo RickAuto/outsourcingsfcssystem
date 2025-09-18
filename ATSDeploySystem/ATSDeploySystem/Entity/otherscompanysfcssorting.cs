@@ -18,7 +18,7 @@ namespace ATSDeploySystem
            /// Default:
            /// Nullable:False
            /// </summary>           
-           public int No {get;set;}
+           public long No {get;set;}
 
            /// <summary>
            /// Desc:

@@ -50,15 +50,15 @@
 			this.uiLabel1 = new Sunny.UI.UILabel();
 			this.txtDictLabel = new Sunny.UI.UITextBox();
 			this.tabPage2 = new System.Windows.Forms.TabPage();
+			this.uiSymbolButton2 = new Sunny.UI.UISymbolButton();
 			this.dgvReasonCode = new Sunny.UI.UIDataGridView();
+			this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.uiSymbolButton1 = new Sunny.UI.UISymbolButton();
 			this.uiTextBox1 = new Sunny.UI.UITextBox();
 			this.uiLabel3 = new Sunny.UI.UILabel();
 			this.uiLabel4 = new Sunny.UI.UILabel();
 			this.uiTextBox2 = new Sunny.UI.UITextBox();
-			this.uiSymbolButton2 = new Sunny.UI.UISymbolButton();
-			this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.uiTabControl1.SuspendLayout();
 			this.tabPage1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dgvMainTable)).BeginInit();
@@ -266,6 +266,31 @@
 			this.tabPage2.Text = "ReasonCode維護";
 			this.tabPage2.UseVisualStyleBackColor = true;
 			// 
+			// uiSymbolButton2
+			// 
+			this.uiSymbolButton2.Cursor = System.Windows.Forms.Cursors.Hand;
+			this.uiSymbolButton2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+			this.uiSymbolButton2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+			this.uiSymbolButton2.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+			this.uiSymbolButton2.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+			this.uiSymbolButton2.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+			this.uiSymbolButton2.Font = new System.Drawing.Font("宋体", 12F);
+			this.uiSymbolButton2.Location = new System.Drawing.Point(358, 79);
+			this.uiSymbolButton2.MinimumSize = new System.Drawing.Size(1, 1);
+			this.uiSymbolButton2.Name = "uiSymbolButton2";
+			this.uiSymbolButton2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+			this.uiSymbolButton2.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
+			this.uiSymbolButton2.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+			this.uiSymbolButton2.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+			this.uiSymbolButton2.Size = new System.Drawing.Size(79, 29);
+			this.uiSymbolButton2.Style = Sunny.UI.UIStyle.Custom;
+			this.uiSymbolButton2.StyleCustomMode = true;
+			this.uiSymbolButton2.Symbol = 361453;
+			this.uiSymbolButton2.TabIndex = 82;
+			this.uiSymbolButton2.Text = "刪除";
+			this.uiSymbolButton2.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+			this.uiSymbolButton2.Click += new System.EventHandler(this.uiSymbolButton2_Click);
+			// 
 			// dgvReasonCode
 			// 
 			dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
@@ -315,6 +340,19 @@
 			this.dgvReasonCode.Size = new System.Drawing.Size(489, 225);
 			this.dgvReasonCode.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
 			this.dgvReasonCode.TabIndex = 10;
+			// 
+			// dataGridViewTextBoxColumn1
+			// 
+			this.dataGridViewTextBoxColumn1.DataPropertyName = "DictLabel";
+			this.dataGridViewTextBoxColumn1.HeaderText = "描述";
+			this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+			this.dataGridViewTextBoxColumn1.Width = 200;
+			// 
+			// dataGridViewTextBoxColumn2
+			// 
+			this.dataGridViewTextBoxColumn2.DataPropertyName = "DictValue";
+			this.dataGridViewTextBoxColumn2.HeaderText = "鍵值";
+			this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
 			// 
 			// uiSymbolButton1
 			// 
@@ -379,44 +417,6 @@
 			this.uiTextBox2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.uiTextBox2.Watermark = "";
 			// 
-			// uiSymbolButton2
-			// 
-			this.uiSymbolButton2.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.uiSymbolButton2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-			this.uiSymbolButton2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-			this.uiSymbolButton2.FillHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
-			this.uiSymbolButton2.FillPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.uiSymbolButton2.FillSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.uiSymbolButton2.Font = new System.Drawing.Font("宋体", 12F);
-			this.uiSymbolButton2.Location = new System.Drawing.Point(358, 79);
-			this.uiSymbolButton2.MinimumSize = new System.Drawing.Size(1, 1);
-			this.uiSymbolButton2.Name = "uiSymbolButton2";
-			this.uiSymbolButton2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-			this.uiSymbolButton2.RectHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(115)))), ((int)(((byte)(115)))));
-			this.uiSymbolButton2.RectPressColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.uiSymbolButton2.RectSelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(184)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-			this.uiSymbolButton2.Size = new System.Drawing.Size(79, 29);
-			this.uiSymbolButton2.Style = Sunny.UI.UIStyle.Custom;
-			this.uiSymbolButton2.StyleCustomMode = true;
-			this.uiSymbolButton2.Symbol = 361453;
-			this.uiSymbolButton2.TabIndex = 82;
-			this.uiSymbolButton2.Text = "刪除";
-			this.uiSymbolButton2.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.uiSymbolButton2.Click += new System.EventHandler(this.uiSymbolButton2_Click);
-			// 
-			// dataGridViewTextBoxColumn1
-			// 
-			this.dataGridViewTextBoxColumn1.DataPropertyName = "DictLabel";
-			this.dataGridViewTextBoxColumn1.HeaderText = "描述";
-			this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-			this.dataGridViewTextBoxColumn1.Width = 200;
-			// 
-			// dataGridViewTextBoxColumn2
-			// 
-			this.dataGridViewTextBoxColumn2.DataPropertyName = "DictValue";
-			this.dataGridViewTextBoxColumn2.HeaderText = "鍵值";
-			this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-			// 
 			// MasterData
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -425,6 +425,7 @@
 			this.Name = "MasterData";
 			this.Text = "主數據維護";
 			this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 800, 450);
+			this.Load += new System.EventHandler(this.MasterData_Load);
 			this.uiTabControl1.ResumeLayout(false);
 			this.tabPage1.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.dgvMainTable)).EndInit();

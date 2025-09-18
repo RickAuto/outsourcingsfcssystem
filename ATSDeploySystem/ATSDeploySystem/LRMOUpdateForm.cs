@@ -10,16 +10,23 @@ using System.Windows.Forms;
 using System.IO;
 using MySql.Data.MySqlClient;
 using Dapper;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
+using Sunny.UI;
+using slnWncReq.Models.DB;
 
 namespace ATSDeploySystem
 {
-    public partial class LRMOUpdateForm : Form
+    public partial class LRMOUpdateForm : UIForm
     {
         public string CheckAdimn = "";
         public string LoginAccount = "";
-        public string CompanyCode = "";
-        
-        public LRMOUpdateForm()
+        public string woString = string.Empty;
+        public decimal woLot = 0;
+        private string sqlInsert1 = "insert into otherscompanycartonidtracking(No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,IsSync,OutCompany,Mo,CreateDate) values (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@IsSync,@OutCompany,@Mo,@CreateDate)";
+		private string sqlInsert2 = "insert into otherscompany_cartonbox(Id,CartonId,BoxNo,CreateDate,FullQty,InBoxQty,OutCompany) values (@Id,@CartonId,@BoxNo,@CreateDate,@FullQty,@InBoxQty,@OutCompany)";
+		private string sqlDelete1 = "delete from otherscompanycartonidtracking where Mo=@Mo";
+		private string sqlDelete2 = "delete from otherscompany_cartonbox where Mo=@Mo";
+		public LRMOUpdateForm()
         {
             InitializeComponent();
         }
@@ -66,7 +73,7 @@ namespace ATSDeploySystem
 
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
-                    int value = connection.ExecuteScalar<int>("select count(1) from otherscompany_mo where Mo=@Mo and OutCompany=@OutCompany", new { Mo = PreSearchMO, OutCompany = CompanyCode });
+                    int value = connection.ExecuteScalar<int>("select count(1) from otherscompany_mo where Mo=@Mo", new { Mo = PreSearchMO });
                     if (value == 0)
                     {
                         MessageBox.Show("沒有找到虛擬工單對應的正常工單的上傳記錄，請檢查！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -106,24 +113,21 @@ namespace ATSDeploySystem
             else
             {
                 DataTable BBBAAATemp = BBBTemp.Tables[0];
-                this.dg_MODetails.DataSource = BBBTemp.Tables[0];
                 string UpdateModel = BBBTemp.Tables[0].Rows[0][1].ToString();
                 string UpdatePN = BBBTemp.Tables[0].Rows[0][3].ToString();
                 string OutdoorCompanyCode = BBBTemp.Tables[0].Rows[0][10].ToString();
                 string UpdateMOSattus = BBBTemp.Tables[0].Rows[0][11].ToString();
-                if (UpdateMOSattus != "Released")
-                {
-                    MessageBox.Show("当前查询工单未Release，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-                else if (!OutdoorCompanyCode.Contains("OSP"))
+                string CompanyCode = OutdoorCompanyCode.Replace("-OSP", "");
+
+				if (!OutdoorCompanyCode.Contains("OSP"))
                 {
                     MessageBox.Show("当前查询工单不是外包工单，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 else//获取PPID
                 {
-                    PPIDMOTest.ATS AAA = new PPIDMOTest.ATS();
+					this.dg_MODetails.DataSource = BBBTemp.Tables[0];
+					PPIDMOTest.ATS AAA = new PPIDMOTest.ATS();
                     string errormessage = "";
                     if (string.IsNullOrEmpty(PreSearchMO))
                     {
@@ -154,7 +158,15 @@ namespace ATSDeploySystem
 
                         }
                     }
-                }
+
+					WoService.WO wo =new WoService.WO();
+                    var ds = wo.getMOFULL(SearchMO, ref errormessage);
+					if (ds.Tables.Count > 0)
+                    {
+                        woString = ds.Tables[0].Rows[0]["WO"].ToString();
+						woLot= decimal.Parse(ds.Tables[0].Rows[0]["LOT"].ToString());
+					}
+				}
             }
         }
 
@@ -171,14 +183,21 @@ namespace ATSDeploySystem
             string UpdateModel = dg_MODetails.Rows[0].Cells["MODEL"].Value.ToString();
             string UpdatePN = dg_MODetails.Rows[0].Cells["PN"].Value.ToString();
             int UpdateMOQty = Convert.ToInt32(dg_MODetails.Rows[0].Cells["QTY"].Value);
-            string OutdoorCompanyCode = dg_MODetails.Rows[0].Cells["CLASS_CODE"].Value.ToString();
-            string UpdateMOSattus = dg_MODetails.Rows[0].Cells["STATUS_TYPE"].Value.ToString();
+            string OutdoorCompanyCode = dg_MODetails.Rows[0].Cells["LINE_CODE"].Value.ToString().Replace("-OSP", "");
+			string UpdateMOSattus = dg_MODetails.Rows[0].Cells["STATUS_TYPE"].Value.ToString();
 
-            int orgId = Program.OrgDic[SearchMO.Substring(0, 3)];
+			int orgId = Program.OrgDic[SearchMO.Substring(0, 3)];
 
             using (var TempConn = SQLCommunicationFunction.BuildQueryConnection())
             {
-                string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
+                string sqlSetting = "select * from warningdetailssettingtable where FormControl='BoxPn'";
+				var itemBoxPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
+                string[] boxPnArr = new string[] { };
+				if (itemBoxPn != null)
+                {
+                    boxPnArr = itemBoxPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                }
+				string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
                 var Searchtable =  TempConn.Query<pnroutingdetails>(SerchString).ToList();
                 if (Searchtable.Count() == 0)
                 {
@@ -192,59 +211,136 @@ namespace ATSDeploySystem
                 }
                 else
                 {
-                    string FileName = Directory.GetCurrentDirectory() + "/" + SearchMO + ".txt";
-                    if (File.Exists(FileName))
+					this.ShowProcessForm(200);
+					warningdetailssettingtable dbSetting = null;
+					List<otherscompanysfcssorting> otherscompanysfcssortings = new List<otherscompanysfcssorting>();
+					string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+					using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                     {
-                        File.Delete(FileName);
+                        string sql = $"select * from warningdetailssettingtable where FormControl='DbConnection' and WarningItem='{OutdoorCompanyCode}'";
+                        dbSetting = connection.Query<warningdetailssettingtable>(sql).FirstOrDefault();
                     }
-                    if (!File.Exists(FileName))
-                    {
-                        StreamWriter myFile;
-                        myFile = File.AppendText(FileName);
-                        myFile.Close();
-                    }
-                    string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                    for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
-                    {
-                        StreamWriter sr = File.AppendText(FileName);//MO,Model,PN,MOQty,UpdateTime
-                        if (i == 0)
+					List<otherscompanycartonidtracking> allCartonidtracking = new List<otherscompanycartonidtracking>();
+					List<otherscompany_cartonbox> allCartonbox = new List<otherscompany_cartonbox>();
+					if (boxPnArr.Contains(UpdatePN))
+					{
+                        SFCSService.CSFCSService service = new SFCSService.CSFCSService();
+						var data = service.TxGetPackingLoadInfoInq(new SFCSService.CTGetPackingLoadInfoReqInParm
+						{
+							Spn = woString.Substring(0,4),
+							ReqCode = new SFCSService.ReqCode()
+							{
+								AppName = "ATS",
+								LangType = SFCSService.LangType.zh_Hant,
+								UserID = "TE",
+								UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
+							}
+						});
+                        var packingStandard = data.PackingStandardInfo;
+						int fullQty = packingStandard.PerCartonQty.Value;
+                        int fullBoxQty = packingStandard.PerBoxQty.Value;
+                        if (fullBoxQty == 0)
                         {
-                            sr.WriteLine(SearchMO + "," + UpdateModel + "," + UpdatePN + "," + UpdateMOQty + "," + UpdateTime);
-                        }
-                        sr.WriteLine(dg_PPIDDetails.Rows[i].Cells[0].Value.ToString());
-                        sr.Close();
-                    }
-                    sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-                    if (sftp.Connect())
-                    {
-                        string DSFTPFileName = $"LRMOUpdate/{CompanyCode}/{SearchMO}.txt";
-                        if (!sftp.CheckDirectionExit($"LRMOUpdate/{CompanyCode}/"))//不存在
+                            fullBoxQty = 2;
+						}
+						var cartonQty = Math.Ceiling(woLot / fullQty);
+						var boxQty = Math.Ceiling((decimal)fullQty / (decimal)fullBoxQty);
+						TempConn.Execute(sqlDelete1, new { Mo = SearchMO });
+						TempConn.Execute(sqlDelete2, new { Mo = SearchMO });
+						for (int i = 0; i < cartonQty; i++)
+						{
+							otherscompanycartonidtracking cartonidtracking = new otherscompanycartonidtracking();
+							cartonidtracking.No = SnowFlakeId.Instance().Next();
+							cartonidtracking.CartonID = GetNewCarton(woString);
+							cartonidtracking.Model = UpdateModel;
+							cartonidtracking.PN = UpdatePN;
+							cartonidtracking.FullQty = fullQty;
+							cartonidtracking.InBoxQty = 0;
+							cartonidtracking.SN1Checked = 0;
+							cartonidtracking.SN2Checked = 0;
+							cartonidtracking.IsSync = false;
+							cartonidtracking.OutCompany = OutdoorCompanyCode;
+							cartonidtracking.Mo = SearchMO;
+							cartonidtracking.CreateDate = DateTime.Now;
+							TempConn.Execute(sqlInsert1, cartonidtracking);
+							List<otherscompany_cartonbox> cartonboxList = new List<otherscompany_cartonbox>();
+							for (int j = 0; j < boxQty; j++)
+							{
+								otherscompany_cartonbox cartonbox = new otherscompany_cartonbox();
+								cartonbox.Id = SnowFlakeId.Instance().Next();
+								cartonbox.CartonId = cartonidtracking.CartonID;
+								cartonbox.BoxNo = GetNewBox(woString);
+								cartonbox.CreateDate = DateTime.Now;
+								cartonbox.FullQty = fullBoxQty;
+								cartonbox.InBoxQty = 0;
+								cartonbox.OutCompany = OutdoorCompanyCode;
+                                cartonbox.Mo = SearchMO;
+								cartonboxList.Add(cartonbox);
+							}
+							TempConn.Execute(sqlInsert2, cartonboxList);
+							allCartonidtracking.Add(cartonidtracking);
+							allCartonbox.AddRange(cartonboxList);
+						}
+					}
+                    using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
                         {
-                            if (!sftp.CreateDirection($"LRMOUpdate/{CompanyCode}"))
+                            connection.Open();
+                            var tran = connection.BeginTransaction();
+                            try
                             {
-                                MessageBox.Show("SFTP目录创建失败，请确认网络连接是否异常！！！", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                sftp.Disconnect();
-                                return;
+
+                                var CheckResultCount = connection.ExecuteScalar<int>("select count(1) as count from otherscompanysfcssorting where MO=@MO", new { MO = SearchMO }, tran);
+                                if (CheckResultCount > 0)//已经上传了,判斷是否有使用，沒有使用直接全部覆蓋
+                                {
+                                    var ct = connection.ExecuteScalar<int>("select count(1) from otherscompanyatstestdetails where MO=@MO", new { MO = SearchMO }, tran);
+                                    if (ct > 0)
+                                    {
+                                        this.ShowErrorDialog2(SearchMO + "已經存在過站記錄無法同步");
+                                        this.HideProcessForm();
+                                        return;
+                                    }
+                                }
+                                connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
+
+
+                                for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
+                                {
+                                    otherscompanysfcssorting otherscompanysfcssorting = new otherscompanysfcssorting();
+                                    otherscompanysfcssorting.No = SnowFlakeId.Instance().Next();
+                                    otherscompanysfcssorting.OutCompanyCode = OutdoorCompanyCode;
+                                    otherscompanysfcssorting.MO = SearchMO;
+                                    otherscompanysfcssorting.Model = UpdateModel;
+                                    otherscompanysfcssorting.PN = UpdatePN;
+                                    otherscompanysfcssorting.Moqty = UpdateMOQty;
+                                    otherscompanysfcssorting.MOUpdateTime = UpdateTime;
+                                    otherscompanysfcssorting.PPID = dg_PPIDDetails.Rows[i].Cells[0].Value.ToString();
+                                    otherscompanysfcssortings.Add(otherscompanysfcssorting);
+                                }
+                                connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID)", otherscompanysfcssortings, tran);
+                                if (allCartonidtracking.Count > 0)
+                                {
+                                    connection.Execute(sqlInsert1, allCartonidtracking, tran);
+                                    connection.Execute(sqlInsert2, allCartonbox, tran);
+                                }
+                                tran.Commit();
+                            }
+                            catch (Exception ex)
+                            {
+                                tran.Rollback();
+                                this.ShowErrorDialog2(ex.ToString());
+                                this.HideProcessForm();
                             }
                         }
-
-                        sftp.Put(FileName, DSFTPFileName);
-                        if (!sftp.CheckFileExit(DSFTPFileName))
-                        {
-                            MessageBox.Show("Routing上传SFTP失败，请确认网络是否异常", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            sftp.Disconnect();
-                            return;
-                        }
-                        sftp.Disconnect();
-
-                    }
-                    if (File.Exists(FileName))
+                    using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                     {
-                        File.Delete(FileName);
-                    }
-                    TempConn.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = CompanyCode });
-                    TempConn.Execute("insert into otherscompany_mo(Mo,OutCompany,UpdateBy,UpdateDate) value(@Mo,@OutCompany,@UpdateBy,@UpdateDate)", new { Mo = SearchMO, OutCompany = CompanyCode, UpdateBy = LoginAccount, UpdateDate = DateTime.Now });
-                    MessageBox.Show("工单上传成功", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+						connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
+						connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID)", otherscompanysfcssortings);
+					}
+
+                    TempConn.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode });
+                    TempConn.Execute("insert into otherscompany_mo(Mo,OutCompany,UpdateBy,UpdateDate) value(@Mo,@OutCompany,@UpdateBy,@UpdateDate)", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode, UpdateBy = LoginAccount, UpdateDate = DateTime.Now });
+                    this.HideProcessForm();
+                    this.ShowSuccessDialog2("工单上传成功");
                 }
             }
 
@@ -416,5 +512,47 @@ namespace ATSDeploySystem
             }
             
         }
-    }
+
+		private string GetNewCarton(string wo)
+		{
+			SFCSService.CSFCSService sfcsClinet = new SFCSService.CSFCSService();
+			var response = sfcsClinet.TxGetNewBoxOrCartonIdInq(new SFCSService.CTGetNewBoxOrCartonParm
+			{
+				IsContinueCarton = false,
+				Line = "A301",
+				SnType = "CARTON",
+				Spn = wo.Substring(0, 4),
+				Ssn = wo,
+				ReqCode = new SFCSService.ReqCode()
+				{
+					AppName = "ATS",
+					LangType = SFCSService.LangType.zh_Hant,
+					UserID = "TE",
+					UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
+				}
+			});
+			return response.BoxOrCartonId;
+		}
+
+		public string GetNewBox(string wo)
+		{
+			SFCSService.CSFCSService sfcsClinet = new SFCSService.CSFCSService();
+			var response = sfcsClinet.TxGetNewBoxOrCartonIdInq(new SFCSService.CTGetNewBoxOrCartonParm
+			{
+				IsContinueCarton = false,
+				Line = "A301",
+				SnType = "BOX",
+				Spn = wo.Substring(0, 4),
+				Ssn = wo,
+				ReqCode = new SFCSService.ReqCode()
+				{
+					AppName = "ATS",
+					LangType = SFCSService.LangType.zh_Hant,
+					UserID = "TE",
+					UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
+				}
+			});
+			return response.BoxOrCartonId;
+		}
+	}
 }

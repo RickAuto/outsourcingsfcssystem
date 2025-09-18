@@ -87,8 +87,18 @@ namespace ATSDeploySystem
 
 		public string ToStationName { get; set; }
 
-		public bool IsSync { get; set; }
+        /// <summary>
+        /// Desc:
+        /// Default:b'0'
+        /// Nullable:False
+        /// </summary>           
+        public bool IsSync { get; set; } = false;
 
+		/// <summary>
+		/// Desc:
+		/// Default:
+		/// Nullable:True
+		/// </summary>           
 		public string OutCompany { get; set; }
 	}
 }

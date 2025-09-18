@@ -11,5 +11,8 @@
     <Setting Name="ATSDeploySystem_WoService_WO" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/WO.asmx</Value>
     </Setting>
+    <Setting Name="ATSDeploySystem_SFCSService_CSFCSService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://c2haproxy_vip.wneweb.com.cn:9999/Services/SFCSService.svc/SFCS</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

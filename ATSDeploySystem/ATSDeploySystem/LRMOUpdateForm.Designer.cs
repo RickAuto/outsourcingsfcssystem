@@ -76,7 +76,7 @@
 			// 
 			this.txt_SearchMO.Location = new System.Drawing.Point(66, 10);
 			this.txt_SearchMO.Name = "txt_SearchMO";
-			this.txt_SearchMO.Size = new System.Drawing.Size(146, 22);
+			this.txt_SearchMO.Size = new System.Drawing.Size(146, 26);
 			this.txt_SearchMO.TabIndex = 2;
 			// 
 			// button1
@@ -105,7 +105,7 @@
 			// 
 			this.dg_MODetails.AllowUserToAddRows = false;
 			this.dg_MODetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dg_MODetails.Location = new System.Drawing.Point(5, 167);
+			this.dg_MODetails.Location = new System.Drawing.Point(4, 192);
 			this.dg_MODetails.Name = "dg_MODetails";
 			this.dg_MODetails.ReadOnly = true;
 			this.dg_MODetails.RowTemplate.Height = 24;
@@ -119,7 +119,7 @@
 			this.dg_PPIDDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			this.dg_PPIDDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.CSN});
-			this.dg_PPIDDetails.Location = new System.Drawing.Point(237, 20);
+			this.dg_PPIDDetails.Location = new System.Drawing.Point(236, 26);
 			this.dg_PPIDDetails.Name = "dg_PPIDDetails";
 			this.dg_PPIDDetails.ReadOnly = true;
 			this.dg_PPIDDetails.RowTemplate.Height = 24;
@@ -137,16 +137,16 @@
 			this.label3.AutoSize = true;
 			this.label3.Location = new System.Drawing.Point(240, 7);
 			this.label3.Name = "label3";
-			this.label3.Size = new System.Drawing.Size(53, 12);
+			this.label3.Size = new System.Drawing.Size(71, 16);
 			this.label3.TabIndex = 8;
 			this.label3.Text = "PPID明细";
 			// 
 			// label4
 			// 
 			this.label4.AutoSize = true;
-			this.label4.Location = new System.Drawing.Point(9, 152);
+			this.label4.Location = new System.Drawing.Point(6, 170);
 			this.label4.Name = "label4";
-			this.label4.Size = new System.Drawing.Size(53, 12);
+			this.label4.Size = new System.Drawing.Size(71, 16);
 			this.label4.TabIndex = 9;
 			this.label4.Text = "工单明细";
 			// 
@@ -157,10 +157,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
 			this.tabControl1.Controls.Add(this.自动部署);
 			this.tabControl1.Controls.Add(this.账号管理);
-			this.tabControl1.Location = new System.Drawing.Point(1, 1);
+			this.tabControl1.Location = new System.Drawing.Point(1, 35);
 			this.tabControl1.Name = "tabControl1";
 			this.tabControl1.SelectedIndex = 0;
-			this.tabControl1.Size = new System.Drawing.Size(580, 339);
+			this.tabControl1.Size = new System.Drawing.Size(580, 370);
 			this.tabControl1.TabIndex = 10;
 			// 
 			// 自动部署
@@ -175,10 +175,10 @@
 			this.自动部署.Controls.Add(this.dg_PPIDDetails);
 			this.自动部署.Controls.Add(this.button2);
 			this.自动部署.Controls.Add(this.dg_MODetails);
-			this.自动部署.Location = new System.Drawing.Point(4, 22);
+			this.自动部署.Location = new System.Drawing.Point(4, 26);
 			this.自动部署.Name = "自动部署";
 			this.自动部署.Padding = new System.Windows.Forms.Padding(3);
-			this.自动部署.Size = new System.Drawing.Size(572, 313);
+			this.自动部署.Size = new System.Drawing.Size(572, 340);
 			this.自动部署.TabIndex = 0;
 			this.自动部署.Text = "自动部署";
 			// 
@@ -198,10 +198,10 @@
 			// 
 			this.账号管理.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
 			this.账号管理.Controls.Add(this.panel1);
-			this.账号管理.Location = new System.Drawing.Point(4, 22);
+			this.账号管理.Location = new System.Drawing.Point(4, 26);
 			this.账号管理.Name = "账号管理";
 			this.账号管理.Padding = new System.Windows.Forms.Padding(3);
-			this.账号管理.Size = new System.Drawing.Size(572, 313);
+			this.账号管理.Size = new System.Drawing.Size(572, 340);
 			this.账号管理.TabIndex = 1;
 			this.账号管理.Text = "账号管理";
 			// 
@@ -219,7 +219,7 @@
 			this.panel1.Controls.Add(this.label9);
 			this.panel1.Location = new System.Drawing.Point(3, 6);
 			this.panel1.Name = "panel1";
-			this.panel1.Size = new System.Drawing.Size(564, 300);
+			this.panel1.Size = new System.Drawing.Size(564, 328);
 			this.panel1.TabIndex = 96;
 			// 
 			// button5
@@ -240,10 +240,10 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
 			this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dataGridView2.Location = new System.Drawing.Point(4, 155);
+			this.dataGridView2.Location = new System.Drawing.Point(0, 155);
 			this.dataGridView2.Name = "dataGridView2";
 			this.dataGridView2.RowTemplate.Height = 24;
-			this.dataGridView2.Size = new System.Drawing.Size(557, 142);
+			this.dataGridView2.Size = new System.Drawing.Size(561, 170);
 			this.dataGridView2.TabIndex = 93;
 			this.dataGridView2.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellContentClick);
 			// 
@@ -344,15 +344,15 @@
 			// 
 			// LRMOUpdateForm
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-			this.ClientSize = new System.Drawing.Size(584, 340);
+			this.ClientSize = new System.Drawing.Size(584, 408);
 			this.Controls.Add(this.tabControl1);
 			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
 			this.MaximizeBox = false;
 			this.Name = "LRMOUpdateForm";
 			this.Text = "LRMOUpdateForm";
+			this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 584, 340);
 			this.Load += new System.EventHandler(this.LRMOUpdateForm_Load);
 			((System.ComponentModel.ISupportInitialize)(this.dg_MODetails)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.dg_PPIDDetails)).EndInit();

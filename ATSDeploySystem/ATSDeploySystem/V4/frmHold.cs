@@ -1,4 +1,6 @@
-﻿using Dapper;
+﻿using ATSDeploySystem.SFCSService;
+using Dapper;
+using MySql.Data.MySqlClient;
 using slnWncReq.Models.DB;
 using Sunny.UI;
 using System;
@@ -7,6 +9,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -41,54 +44,129 @@ namespace ATSDeploySystem.V4
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					if (uiComboBox1.Text == "SN")
+					var tran = connection.BeginTransaction();
+					try
 					{
-						otherscompany_hold_record hold_Record = new otherscompany_hold_record();
-						hold_Record.Sn = txtSn1.Text.Trim();
-						hold_Record.Reason1 = txtReason1.Text.Trim();
-						hold_Record.Status = StatusEnum.Open.ToString();
-						hold_Record.CreateTime = DateTime.Now;
-						hold_Record.CreateBy = Program.LoginUser;
-						hold_Record.HoldType = uiComboBox1.Text;
-
-						string sql = "select * from otherscompanysfcssorting where PPID=@Sn";
-						var sfcsSorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(sql, hold_Record);
-						if (sfcsSorting == null)
+						if (uiComboBox1.Text == "SN")
 						{
-							this.ShowErrorTip("当前SN不存在，请确认！！");
-							return;
+							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
+							hold_Record.Sn = txtSn1.Text.Trim();
+							hold_Record.Reason1 = txtReason1.Text.Trim();
+							hold_Record.Status = StatusEnum.Open.ToString();
+							hold_Record.CreateTime = DateTime.Now;
+							hold_Record.CreateBy = Program.LoginUser;
+							hold_Record.HoldType = uiComboBox1.Text;
+							hold_Record.Id = SnowFlakeId.Instance().Next();
+							hold_Record.OutCompany = Program.CompanyCode;
+
+							string sql = "select * from otherscompanysfcssorting where PPID=@Sn";
+							var sfcsSorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(sql, hold_Record, tran);
+							if (sfcsSorting == null)
+							{
+								this.ShowErrorTip("当前SN不存在，请确认！！");
+								return;
+							}
+
+							sql = $"insert into otherscompany_hold_record (Id,Sn,Reason1,Status,CreateTime,CreateBy,HoldType,OutCompany) VALUES(@Id,@Sn,@Reason1,@Status,@CreateTime,@CreateBy,@HoldType,@OutCompany)";
+							var rowsAffected = connection.Execute(sql, hold_Record, tran);
+
+							sys_task_todo todo = new sys_task_todo();
+							todo.Id = SnowFlakeId.Instance().Next();
+							todo.SqlText = sql;
+							todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(hold_Record);
+							todo.Type = "insert";
+							todo.OutCompany = Program.CompanyCode;
+							todo.CreateBy = Program.LoginUser;
+							todo.CreateTime = DateTime.Now;
+							string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+							connection.Execute(todoSql, todo, tran);
+							Reset();
+							this.ShowSuccessTip("Hold成功");
+						}
+						else if (uiComboBox1.Text == "盒號")
+						{
+							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
+							hold_Record.Sn = txtSn1.Text.Trim();
+							hold_Record.Reason1 = txtReason1.Text.Trim();
+							hold_Record.Status = StatusEnum.Open.ToString();
+							hold_Record.CreateTime = DateTime.Now;
+							hold_Record.CreateBy = Program.LoginUser;
+							hold_Record.HoldType = uiComboBox1.Text;
+							hold_Record.OutCompany = Program.CompanyCode;
+							hold_Record.Id = SnowFlakeId.Instance().Next();
+
+
+							string sql = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
+							var sfcsSorting = connection.QueryFirstOrDefault<otherscompany_cartonbox>(sql, new { BoxNo = hold_Record.Sn }, tran);
+							if (sfcsSorting == null)
+							{
+								this.ShowErrorTip("当前盒號不存在，请确认！！");
+								return;
+							}
+
+							sql = $"insert into otherscompany_hold_record (Id,Sn,Reason1,Status,CreateTime,CreateBy,HoldType) VALUES(@Id,@Sn,@Reason1,@Status,@CreateTime,@CreateBy,@HoldType)";
+							var rowsAffected = connection.Execute(sql, hold_Record, tran);
+
+							sys_task_todo todo = new sys_task_todo();
+							todo.Id = SnowFlakeId.Instance().Next();
+							todo.SqlText = sql;
+							todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(hold_Record);
+							todo.Type = "insert";
+							todo.OutCompany = Program.CompanyCode;
+							todo.CreateBy = Program.LoginUser;
+							todo.CreateTime = DateTime.Now;
+							string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+							connection.Execute(todoSql, todo, tran);
+
+							Reset();
+							this.ShowSuccessTip("Hold成功");
+						}
+						else if (uiComboBox1.Text == "箱號")
+						{
+							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
+							hold_Record.Sn = txtSn1.Text.Trim();
+							hold_Record.Reason1 = txtReason1.Text.Trim();
+							hold_Record.Status = StatusEnum.Open.ToString();
+							hold_Record.CreateTime = DateTime.Now;
+							hold_Record.CreateBy = Program.LoginUser;
+							hold_Record.HoldType = uiComboBox1.Text;
+							hold_Record.OutCompany= Program.CompanyCode;
+							hold_Record.Id = SnowFlakeId.Instance().Next();
+
+
+							string sql = "select * from otherscompanycartonidtracking where CartonID=@CartonID";
+							var sfcsSorting = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(sql, new { CartonID = hold_Record.Sn }, tran);
+							if (sfcsSorting == null)
+							{
+								this.ShowErrorTip("当前箱號不存在，请确认！！");
+								return;
+							}
+
+							sql = $"insert into otherscompany_hold_record (Id,Sn,Reason1,Status,CreateTime,CreateBy,HoldType) VALUES(@Id,@Sn,@Reason1,@Status,@CreateTime,@CreateBy,@HoldType)";
+							var rowsAffected = connection.Execute(sql, hold_Record, tran);
+
+							sys_task_todo todo = new sys_task_todo();
+							todo.Id = SnowFlakeId.Instance().Next();
+							todo.SqlText = sql;
+							todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(hold_Record);
+							todo.Type = "insert";
+							todo.OutCompany = Program.CompanyCode;
+							todo.CreateBy = Program.LoginUser;
+							todo.CreateTime = DateTime.Now;
+							string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+							connection.Execute(todoSql, todo, tran);
+
+							Reset();
+							this.ShowSuccessTip("Hold成功");
 						}
 
-						sql = $"insert into otherscompany_hold_record (Sn,Reason1,Status,CreateTime,CreateBy,HoldType) VALUES(@Sn,@Reason1,@Status,@CreateTime,@CreateBy,@HoldType)";
-						var rowsAffected = connection.Execute(sql, hold_Record);
-						connection.Close();
-						Reset();
-						this.ShowSuccessTip("Hold成功");
+						tran.Commit();
 					}
-					else if(uiComboBox1.Text == "箱號")
+					catch(Exception ex)
 					{
-                        otherscompany_hold_record hold_Record = new otherscompany_hold_record();
-                        hold_Record.Sn = txtSn1.Text.Trim();
-                        hold_Record.Reason1 = txtReason1.Text.Trim();
-                        hold_Record.Status = StatusEnum.Open.ToString();
-                        hold_Record.CreateTime = DateTime.Now;
-                        hold_Record.CreateBy = Program.LoginUser;
-                        hold_Record.HoldType = uiComboBox1.Text;
-
-                        string sql = "select * from otherscompanycartonidtracking where CartonID=@CartonID";
-						var sfcsSorting = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(sql, new { CartonID = hold_Record.Sn });
-                        if (sfcsSorting == null)
-                        {
-                            this.ShowErrorTip("当前箱號不存在，请确认！！");
-                            return;
-                        }
-
-                        sql = $"insert into otherscompany_hold_record (Sn,Reason1,Status,CreateTime,CreateBy,HoldType) VALUES(@Sn,@Reason1,@Status,@CreateTime,@CreateBy,@HoldType)";
-                        var rowsAffected = connection.Execute(sql, hold_Record);
-                        connection.Close();
-                        Reset();
-                        this.ShowSuccessTip("Hold成功");
-                    }
+						tran.Rollback();
+						this.ShowErrorDialog("HOLD失敗！" + ex.Message);
+					}
 				}
 			}
 		}
@@ -101,102 +179,192 @@ namespace ATSDeploySystem.V4
 				{
 					connection.Open();
                     var tran = connection.BeginTransaction();
-
-                    if (uiComboBox2.Text == "SN")
+					try
 					{
-						string sql = $"select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
-						int i = connection.ExecuteScalar<int>(sql, new { Sn = txtSn2.Text.Trim() }, tran);
-						if (i == 0)
+						var listStationDto = (List<StationDto>)cobStation.DataSource;
+						if (uiComboBox2.Text == "SN")
 						{
-							this.ShowErrorTip("未查詢的Hold記錄！");
-						}
-						otherscompany_hold_record hold_Record = new otherscompany_hold_record();
-						hold_Record.Sn = txtSn2.Text.Trim();
-						hold_Record.Reason2 = txtReason2.Text.Trim();
-						hold_Record.UpdateBy = Program.LoginUser;
-						hold_Record.UpdateTime = DateTime.Now;
-						hold_Record.HoldType = uiComboBox2.Text.Trim();
-						hold_Record.ToStation =Convert.ToInt32(cobStation.SelectedValue);
-						hold_Record.ToStationName= cobStation.SelectedText;
-						hold_Record.Status = StatusEnum.Closed.ToString();
-						hold_Record.IsSync = false;
-						sql = "update otherscompany_hold_record set Reason2=@Reason2,UpdateBy=@UpdateBy,UpdateTime=@UpdateTime,Status=@Status,ToStation=@ToStation,ToStationName=@ToStationName,HoldType=@HoldType,IsSync=@IsSync where Sn=@Sn and Status='Open'";
-						connection.Execute(sql, hold_Record, tran);
-
-						if (hold_Record.ToStationName.ToUpper() == "PACKING")
-						{
-							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where SN=@Sn and StationName='PACKING'";
-							connection.Execute(sql, hold_Record, tran);
-							sql = "select * from otherscompanyatstestdetails where SN=@Sn and StationName='PACKING' order by No desc limit 1";
-							var detail = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, hold_Record, tran);
-                            sql = "update otherscompanycartonidtracking set InBoxQty=InBoxQty-1 where CartonID=@CartonID";
-							connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
-                        }
-						else
-						{
-							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where SN=@Sn";
-							connection.Execute(sql, hold_Record, tran);
-							if (hold_Record.ToStation == 1)  //回到第一站
+							string sql = $"select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
+							int i = connection.ExecuteScalar<int>(sql, new { Sn = txtSn2.Text.Trim() }, tran);
+							if (i == 0)
 							{
-								sql = "select * from otherscompanyatstestdetails where SN=@Sn and StationName='PACKING' order by No desc limit 1";
-							    var detail = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, hold_Record, tran);
-								if (detail != null)
-								{
-									sql = "update otherscompanycartonidtracking set InBoxQty=InBoxQty-1 where CartonID=@CartonID";
-									connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
-								}
+								this.ShowErrorTip("未查詢的Hold記錄！");
+								return;
+							}
+							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
+							hold_Record.Sn = txtSn2.Text.Trim();
+							hold_Record.Reason2 = txtReason2.Text.Trim();
+							hold_Record.UpdateBy = Program.LoginUser;
+							hold_Record.UpdateTime = DateTime.Now;
+							hold_Record.HoldType = uiComboBox2.Text.Trim();
+							hold_Record.ToStation = Convert.ToInt32(cobStation.SelectedValue);
+							hold_Record.ToStationName = cobStation.SelectedText;
+							hold_Record.Status = StatusEnum.Closed.ToString();
+							hold_Record.IsSync = false;
+							sql = "update otherscompany_hold_record set Reason2=@Reason2,UpdateBy=@UpdateBy,UpdateTime=@UpdateTime,Status=@Status,ToStation=@ToStation,ToStationName=@ToStationName,HoldType=@HoldType,IsSync=@IsSync where Sn=@Sn and Status='Open'";
+							connection.Execute(sql, hold_Record, tran);
+
+							sys_task_todo todo = new sys_task_todo();
+							todo.Id = SnowFlakeId.Instance().Next();
+							todo.SqlText = sql;
+							todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(hold_Record);
+							todo.Type = "update";
+							todo.OutCompany = Program.CompanyCode;
+							todo.CreateBy = Program.LoginUser;
+							todo.CreateTime = DateTime.Now;
+							string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+							connection.Execute(todoSql, todo, tran);
+
+							sql = "select * from otherscompanyatstestdetails where SN=@Sn and StationName='PACKING' and TestResult!='Cancel' order by No desc limit 1";
+							var detail = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, hold_Record, tran);
+
+							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where SN=@SN and StationId>=@StationID";
+							connection.Execute(sql, new { SN = hold_Record.Sn, StationID = hold_Record.ToStation }, tran);
+							InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { SN = hold_Record.Sn, StationID = hold_Record.ToStation }), "update", tran);
+							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName.ToUpper() == "PACKING")&& detail!=null)
+							{
+								sql = "update otherscompanycartonidtracking set InBoxQty=InBoxQty-1 where CartonID=@CartonID";
+								connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = detail.CartonID }), "update", tran);
+
+								sql = "update otherscompany_cartonbox set InBoxQty=InBoxQty-1 where BoxNo=@BoxNo";
+								connection.Execute(sql, new { BoxNo = detail.BoxNo }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = detail.BoxNo }), "update", tran);
 							}
 						}
+						else if (uiComboBox2.Text == "盒號")
+						{
+							string sql = $"select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
+							int i = connection.ExecuteScalar<int>(sql, new { Sn = txtSn2.Text.Trim() }, tran);
+							if (i == 0)
+							{
+								this.ShowErrorTip("未查詢的Hold記錄！");
+								return;
+							}
+							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
+							hold_Record.Sn = txtSn2.Text.Trim();
+							hold_Record.Reason2 = txtReason2.Text.Trim();
+							hold_Record.UpdateBy = Program.LoginUser;
+							hold_Record.UpdateTime = DateTime.Now;
+							hold_Record.HoldType = uiComboBox2.Text.Trim();
+							hold_Record.ToStation = Convert.ToInt32(cobStation.SelectedValue);
+							hold_Record.ToStationName = cobStation.SelectedText;
+							hold_Record.Status = StatusEnum.Closed.ToString();
+							hold_Record.IsSync = false;
+							sql = "update otherscompany_hold_record set Reason2=@Reason2,UpdateBy=@UpdateBy,UpdateTime=@UpdateTime,Status=@Status,ToStation=@ToStation,ToStationName=@ToStationName,HoldType=@HoldType where Sn=@Sn and Status='Open'";
+							connection.Execute(sql, hold_Record, tran);
 
+							sys_task_todo todo = new sys_task_todo();
+							todo.Id = SnowFlakeId.Instance().Next();
+							todo.SqlText = sql;
+							todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(hold_Record);
+							todo.Type = "update";
+							todo.OutCompany = Program.CompanyCode;
+							todo.CreateBy = Program.LoginUser;
+							todo.CreateTime = DateTime.Now;
+							string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+							connection.Execute(todoSql, todo, tran);
+
+							sql = "select SN from otherscompanyatstestdetails where BoxNo=@BoxNo and TestResult='PASS'";
+							var listSN = connection.Query<string>(sql, new { BoxNo = hold_Record.Sn }, tran).ToList();
+							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where SN IN @SN and StationId>=@StationID";
+							if (listSN.Count() > 0)
+							{
+								connection.Execute(sql, new { SN = listSN, StationID = hold_Record.ToStation }, tran);
+								todo = new sys_task_todo();
+								todo.Id = SnowFlakeId.Instance().Next();
+								todo.SqlText = sql;
+								todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(new { SN = listSN, StationID = hold_Record.ToStation });
+								todo.Type = "update";
+								todo.OutCompany = Program.CompanyCode;
+								todo.CreateBy = Program.LoginUser;
+								todo.CreateTime = DateTime.Now;
+								todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+								connection.Execute(todoSql, todo, tran);
+							}
+
+							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName == "Packing"))
+							{
+								sql = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
+								var cartonBoxInfo = connection.QueryFirstOrDefault<otherscompany_cartonbox>(sql, new { BoxNo = hold_Record.Sn });
+								sql = $"update otherscompanycartonidtracking set InBoxQty=InBoxQty - {cartonBoxInfo.InBoxQty} where CartonID=@CartonID";
+								connection.Execute(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran);
+								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null where  BoxNo=@BoxNo";
+								connection.Execute(sql, new { BoxNo = hold_Record.Sn }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = hold_Record.Sn }), "update", tran);
+							}
+						}
+						else if (uiComboBox2.Text == "箱號")
+						{
+							string sql = $"select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
+							int i = connection.ExecuteScalar<int>(sql, new { Sn = txtSn2.Text.Trim() }, tran);
+							if (i == 0)
+							{
+								this.ShowErrorTip("未查詢的Hold記錄！");
+								return;
+							}
+							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
+							hold_Record.Sn = txtSn2.Text.Trim();
+							hold_Record.Reason2 = txtReason2.Text.Trim();
+							hold_Record.UpdateBy = Program.LoginUser;
+							hold_Record.UpdateTime = DateTime.Now;
+							hold_Record.HoldType = uiComboBox2.Text.Trim();
+							hold_Record.ToStation = Convert.ToInt32(cobStation.SelectedValue);
+							hold_Record.ToStationName = cobStation.SelectedText;
+							hold_Record.Status = StatusEnum.Closed.ToString();
+							hold_Record.IsSync = false;
+							sql = "update otherscompany_hold_record set Reason2=@Reason2,UpdateBy=@UpdateBy,UpdateTime=@UpdateTime,Status=@Status,ToStation=@ToStation,ToStationName=@ToStationName,HoldType=@HoldType where Sn=@Sn and Status='Open'";
+							connection.Execute(sql, hold_Record, tran);
+
+							sys_task_todo todo = new sys_task_todo();
+							todo.Id = SnowFlakeId.Instance().Next();
+							todo.SqlText = sql;
+							todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(hold_Record);
+							todo.Type = "update";
+							todo.OutCompany = Program.CompanyCode;
+							todo.CreateBy = Program.LoginUser;
+							todo.CreateTime = DateTime.Now;
+							string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+							connection.Execute(todoSql, todo, tran);
+
+							sql = "select SN from otherscompanyatstestdetails where CartonID=@CartonID and TestResult='PASS' and StationId>=@StationID";
+							var listSN = connection.Query<string>(sql, new { CartonID = hold_Record.Sn, StationID = hold_Record.ToStation },tran).ToList();
+
+							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where  SN IN @SN and StationId>=@StationID";
+							if (listSN.Count() > 0)
+							{
+								connection.Execute(sql, new { SN = listSN, StationID = hold_Record.ToStation }, tran);
+								todo = new sys_task_todo();
+								todo.Id = SnowFlakeId.Instance().Next();
+								todo.SqlText = sql;
+								todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(new { SN = listSN });
+								todo.Type = "update";
+								todo.OutCompany = Program.CompanyCode;
+								todo.CreateBy = Program.LoginUser;
+								todo.CreateTime = DateTime.Now;
+								todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+								connection.Execute(todoSql, todo, tran);
+							}
+							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName.ToUpper() == "PACKING"))
+							{
+								sql = "update otherscompanycartonidtracking set InBoxQty=0,UseIp=null where  CartonID=@CartonID";
+								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update",tran);
+								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null where  CartonID=@CartonID";
+								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update", tran);
+							}
+						}
+						tran.Commit();
 						Reset();
 						this.ShowSuccessTip("解HOLD成功！");
 					}
-					else if (uiComboBox2.Text == "箱號")
-                    {
-                        string sql = $"select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
-                        int i = connection.ExecuteScalar<int>(sql, new { Sn = txtSn2.Text.Trim() }, tran);
-                        if (i == 0)
-                        {
-                            this.ShowErrorTip("未查詢的Hold記錄！");
-                        }
-                        otherscompany_hold_record hold_Record = new otherscompany_hold_record();
-                        hold_Record.Sn = txtSn2.Text.Trim();
-                        hold_Record.Reason2 = txtReason2.Text.Trim();
-                        hold_Record.UpdateBy = Program.LoginUser;
-                        hold_Record.UpdateTime = DateTime.Now;
-                        hold_Record.HoldType = uiComboBox2.Text.Trim();
-						hold_Record.ToStation = Convert.ToInt32(cobStation.SelectedValue);
-						hold_Record.ToStationName = cobStation.SelectedText;
-						hold_Record.Status = StatusEnum.Closed.ToString();
-                        sql = "update otherscompany_hold_record set Reason2=@Reason2,UpdateBy=@UpdateBy,UpdateTime=@UpdateTime,Status=@Status,ToStation=@ToStation,ToStationName=@ToStationName,HoldType=@HoldType where Sn=@Sn and Status='Open'";
-                        connection.Execute(sql, hold_Record,tran);
-						sql = "select SN from otherscompanyatstestdetails where CartonID=@CartonID and TestResult='PASS'";
-						var listSN = connection.Query<string>(sql, new { CartonID = hold_Record.Sn }).ToList();
-						if (hold_Record.ToStation==2) //包裝站
-                        {
-							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where SN IN @SN and StationId>=@StationID";
-                            connection.Execute(sql, new { SN= listSN, StationID= hold_Record.ToStation }, tran);
-							sql = "delete from otherscompanycartonidtracking where  CartonID=@CartonID";
-                            connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
-                        }
-                        else if (hold_Record.ToStation==1) //測試站
-						{
-                            sql = "update otherscompanyatstestdetails set TestResult='Cancel' where  SN IN @SN";
-                            connection.Execute(sql, new { SN = listSN }, tran);
-							sql = "delete from otherscompanycartonidtracking where CartonID=@CartonID";
-							connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
-							
-						}
-						else
-						{
-							this.ShowErrorDialog("箱子解Hold只能解到第一站或第二站");
-							return;
-						}
-                        Reset();
-                        this.ShowSuccessTip("解HOLD成功！");
-                    }
-					tran.Commit();
-
+					catch(Exception ex)
+					{
+						tran.Rollback();
+						this.ShowErrorDialog("解HOLD失敗！" + ex.Message);
+					}
                 }
 			}
 		}
@@ -248,10 +416,30 @@ namespace ATSDeploySystem.V4
 					{
 						string sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join otherscompanypnrouting B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID  and B.TerminalStatus='Approved'";
 						var StationList = connection.Query<StationDto>(sql, new { PPID = txtSn2.Text.Trim() }).ToList();
+						if (StationList.Count() == 0)
+						{
+							this.ShowErrorTip("沒有可解Hold的站點！");
+							return;
+						}
 						cobStation.ValueMember = "StationId";
 						cobStation.DisplayMember = "StationName";
 						cobStation.DataSource = StationList;
 
+					}
+					else if (uiComboBox2.Text == "盒號")
+					{
+						string sql = $"select * from otherscompanyatstestdetails where BoxNo=@BoxNo limit 1";
+						var firstModel = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, new { BoxNo = txtSn2.Text.Trim() });
+						sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join otherscompanypnrouting B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID and B.TerminalStatus='Approved'";
+						var StationList = connection.Query<StationDto>(sql, new { PPID = firstModel.SN }).ToList();
+						if (StationList.Count() == 0)
+						{
+							this.ShowErrorTip("沒有可解Hold的站點！");
+							return;
+						}
+						cobStation.ValueMember = "StationId";
+						cobStation.DisplayMember = "StationName";
+						cobStation.DataSource = StationList;
 					}
 					else if(uiComboBox2.Text == "箱號")
 					{
@@ -259,12 +447,44 @@ namespace ATSDeploySystem.V4
 						var firstModel = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, new { CartonID = txtSn2.Text.Trim() });
                         sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join otherscompanypnrouting B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID and B.TerminalStatus='Approved'";
 						var StationList = connection.Query<StationDto>(sql, new { PPID = firstModel.SN }).ToList();
+						if (StationList.Count() == 0)
+						{
+							this.ShowErrorTip("沒有可解Hold的站點！");
+							return;
+						}
 						cobStation.ValueMember = "StationId";
 						cobStation.DisplayMember = "StationName";
 						cobStation.DataSource = StationList;
                     }
 				}
 				e.Handled = true;
+			}
+		}
+
+		private void frmHold_Load(object sender, EventArgs e)
+		{
+			if (string.IsNullOrEmpty(Program.CompanyCode))
+			{
+				this.ShowErrorDialog("您沒有設定相應的廠別代碼");
+				this.Close();
+			}
+		}
+
+
+		private void InsertTask(string sql, string param, string type, MySqlTransaction tran)
+		{
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				sys_task_todo todo = new sys_task_todo();
+				todo.Id = SnowFlakeId.Instance().Next();
+				todo.SqlText = sql;
+				todo.SqlParm = param;
+				todo.Type = type;
+				todo.OutCompany = Program.CompanyCode;
+				todo.CreateBy = Program.LoginUser;
+				todo.CreateTime = DateTime.Now;
+				string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+				connection.Execute(todoSql, todo, tran);
 			}
 		}
 	}

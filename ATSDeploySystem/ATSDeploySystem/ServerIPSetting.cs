@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Dapper;
 using MySql.Data.MySqlClient;
 
 
@@ -14,14 +15,18 @@ namespace ATSDeploySystem
 {
     public partial class ServerIPSetting : Form
     {
-        public ServerIPSetting()
+		public ServerIPSetting()
         {
             InitializeComponent();
         }
 
         private void ServerIPSetting_Load(object sender, EventArgs e)
         {
-
+            using (var con = SQLCommunicationFunction.BuildQueryConnection())
+            {
+				var strValue = con.Query<string>("select WarningValueSet from warningdetailssettingtable where FormControl='LoginForm' and WarningItem='OutCompany'").FirstOrDefault();
+				comboBox1.DataSource = strValue.Split(',');
+			}
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -50,9 +55,9 @@ namespace ATSDeploySystem
             }
             else
             {
-                SQLCommunicationFunction.ServerName = IPAddress;
-                SQLCommunicationFunction.UserName = UserAccount;
-                SQLCommunicationFunction.Password = PassWd;
+				Program.ServerName = IPAddress;
+				Program.UserName = UserAccount;
+				Program.Password = PassWd;
                 try
                 {
                     MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
@@ -68,9 +73,9 @@ namespace ATSDeploySystem
 					FunctionPublicUse.WriteIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerCompanyCode", CompanyCode);
 
 					//读取服务器配置档案
-					SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
-                    SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
-                    SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
+					Program.ServerName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
+					Program.UserName = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
+					Program.Password = FunctionPublicUse.ReadIniString(OtherCompanyServerForm.SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
 
                     //检查服务器配置档案
                     PublicConn = SQLCommunicationFunction.BuildQueryConnection();

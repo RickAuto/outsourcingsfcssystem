@@ -14,6 +14,9 @@ using WNC.API;
 using System.Threading;
 using Dapper;
 using slnWncReq.Models.DB;
+using Sunny.UI;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
+using WNC.Equipment;
 
 
 namespace ATSDeploySystem
@@ -22,76 +25,27 @@ namespace ATSDeploySystem
     {
 
         string SettingFileLocation = "D:\\SFCSSortingSystemIni\\Setting.ini";
-        public OthersCompanyPackingForm()
+
+        string FtpServer = "";
+
+		public OthersCompanyPackingForm()
         {
             InitializeComponent();
-        }
+		}
 
         private void OthersCompanyPackingForm_Load(object sender, EventArgs e)
         {
-            if (!Directory.Exists("D:\\SFCSSortingSystemIni"))
-            {
-                Directory.CreateDirectory("D:\\SFCSSortingSystemIni");
-            }
-            else if (File.Exists(SettingFileLocation))//存在配置档案，说明当前PC之前有设置过服务器相关信息
-            {
-                SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
-                SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
-                SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
-            }
-            else
-            {
-            }
-
-            try
-            {
-                MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-                SQLCommunicationFunction.OpenSqlConn(PublicConn);
-                SQLCommunicationFunction.CloseSqlConn(PublicConn);
-            }
-            catch
-            {
-                ServerIPSetting ServerSettingForm = new ServerIPSetting();
-                ServerSettingForm.ShowDialog();
-                ServerSettingForm.Dispose();
-                //检查外包商本地服务器是否连接成功
-                try
-                {
-                    MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-                    SQLCommunicationFunction.OpenSqlConn(PublicConn);
-                    SQLCommunicationFunction.CloseSqlConn(PublicConn);
-                }
-                catch
-                {
-                    MessageBox.Show("服务器设定异常，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    this.Close();
-                    return;
-                }
-            }
-
-
-            //检查是否可以连接SFTP
-            //sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-            //if (sftp.Connect())
-            //{
-            //    sftp.Disconnect();
-            //}
-            //else
-            //{
-            //    MessageBox.Show("NYC SFTP连接异常，请确认網絡是否異常！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            //    return;
-            //}
-            btn_SearchRouting.Enabled = true;
+			btn_SearchRouting.Enabled = true;
             InitialModelItems();
 
             #region #. 上传本地log文档至SFTP
-            System.Windows.Forms.Timer getValueTimer = null;
-            getValueTimer = new System.Windows.Forms.Timer();
-            getValueTimer.Interval = 1000;
-            getValueTimer.Tick += new EventHandler(getValueTimer1_Tick);
-            getValueTimer.Enabled = true;
+            //System.Windows.Forms.Timer getValueTimer = null;
+            //getValueTimer = new System.Windows.Forms.Timer();
+            //getValueTimer.Interval = 1000;
+            //getValueTimer.Tick += new EventHandler(getValueTimer1_Tick);
+            //getValueTimer.Enabled = true;
 
-            UpdateLocalFileToSFTP();  //打開就執行
+            //UpdateLocalFileToSFTP();  // 包裝不上傳了，直接取資料庫
             #endregion
         }
         private void InitialModelItems()
@@ -329,9 +283,21 @@ namespace ATSDeploySystem
                             if (DialogResult.Yes == MessageBox.Show("请确认当前作业信息是否正确\n机种:" + Model + "\n料号:" + PN + "\n箱号:" + CartonID + "\n满箱数量:" + CartionIDQty + "\n串号SN1是否串号:" + (ch_SN1.Checked ? "是" : "否") + "\n串号SN2是否串号:" + (ch_SN2.Checked ? "是" : "否"), "提示框", MessageBoxButtons.YesNo, MessageBoxIcon.Information))
 
                             {
-                                string InsertString = string.Format("insert into {0} (CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}')", SQLTableList.TableOthersCompanyCartonIDTracking, CartonID, Model, PN, CartionIDQty, 0, (ch_SN1.Checked ? 1 : 0), (ch_SN1.Checked ? 1 : 0));
-                                connection.Execute(InsertString);
-                                ReadCartonIDFullQty = CartionIDQty;
+                                string InsertString = "insert into otherscompanycartonidtracking (No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,OutCompany) value (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@OutCompany)";
+                                connection.Execute(InsertString, new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InBoxQty = 0, SN1Checked = (ch_SN1.Checked ? 1 : 0), SN2Checked = (ch_SN1.Checked ? 1 : 0), OutCompany = Program.CompanyCode });
+
+								sys_task_todo todo = new sys_task_todo();
+								todo.Id = SnowFlakeId.Instance().Next();
+								todo.SqlText = InsertString;
+								todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InBoxQty = 0, SN1Checked = (ch_SN1.Checked ? 1 : 0), SN2Checked = (ch_SN1.Checked ? 1 : 0), OutCompany = Program.CompanyCode });
+								todo.Type = "insert";
+								todo.OutCompany = Program.CompanyCode;
+								todo.CreateBy = Program.LoginUser;
+								todo.CreateTime = DateTime.Now;
+								string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+								connection.Execute(todoSql, todo);
+
+								ReadCartonIDFullQty = CartionIDQty;
                             }
                             else
                             {
@@ -429,12 +395,6 @@ namespace ATSDeploySystem
         {
             if (e.KeyChar == (char)13)
             {
-                if (UpdateFileIsbusy)
-                {
-                    this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "SFTP数据上傳中，请稍等！！！", false); }));
-                    txt_PSN.Clear();
-                    return;
-                }
                 txt_PSN.Text = txt_PSN.Text.Trim().ToUpper();
                 string _sImputMAC = txt_PSN.Text;
                 if (ch_SN1.Checked)
@@ -498,6 +458,12 @@ namespace ATSDeploySystem
 
 
                 #region #. 自检输入栏位
+                if (string.IsNullOrEmpty(CartonID))
+                {
+					ReadRichBox(rth_LogShow, "箱號不能為空！！！", true);
+					txt_CartonID.Focus();
+					return;
+				}
                 if (_sInputMAC == "")
                 {
                     ReadRichBox(rth_LogShow, "请输入PSN！！！", true);
@@ -526,7 +492,7 @@ namespace ATSDeploySystem
                 //{
                 #region #. 获取最後一次測試PASS的站別序號信息
 
-                string ReadSqlString = string.Format("select OutCompanyCode,MO, Model,PN,StationID,StationName from {0} where SN='{1}' and TestResult='PASS' order by No desc", SQLTableList.TableOthersCompanyATSTestResults, _sInputMAC);
+                string ReadSqlString = string.Format("select OutCompanyCode,MO, Model,PN,StationID,StationName from {0} where SN='{1}' and TestResult='PASS' order by TestTime desc", SQLTableList.TableOthersCompanyATSTestResults, _sInputMAC);
                 var ReadData = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(ReadSqlString);
 
 
@@ -642,9 +608,22 @@ namespace ATSDeploySystem
                 #region#. 更新箱号数据，检查是否满箱，若满箱报错
                 ReadSqlString = string.Format("update {0} set InBoxQty=InBoxQty+1 where CartonID='{1}' and  InBoxQty<FullQty", SQLTableList.TableOthersCompanyCartonIDTracking, CartonID);
                 int CheckResult = connection.Execute(ReadSqlString);
-                #endregion
 
-                ReadRichBox(rth_LogShow, _sInputMAC + "包装成功", false);
+				sys_task_todo todo = new sys_task_todo();
+				todo.Id = SnowFlakeId.Instance().Next();
+				todo.SqlText = ReadSqlString;
+                todo.SqlParm = "";
+				todo.Type = "update";
+				todo.OutCompany = Program.CompanyCode;
+				todo.CreateBy = Program.LoginUser;
+				todo.CreateTime = DateTime.Now;
+				string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+				connection.Execute(todoSql, todo);
+
+
+				#endregion
+
+				ReadRichBox(rth_LogShow, _sInputMAC + "包装成功", false);
                 ReadRichBox_2(richTextBox1, _sInputMAC, false);
                 ReadCartonIDInBoxQty = ReadCartonIDInBoxQty + 1;
                 label10.Text = ReadCartonIDInBoxQty.ToString();
@@ -670,8 +649,8 @@ namespace ATSDeploySystem
             {
                 connection.Open();
                 string DateTimeNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                string ReadSqlString = "insert into otherscompanyatstestdetails (OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime) value (@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime)";
-                connection.Execute(ReadSqlString, new { OutCompanyCode = OutCompanyCode, Mo = TestMO, Model = TestModel, PN = TestPN, SN = TestSN, SN1 = TestSN1, SN2 = TestSN2, CartonID = CartonID, StationID = TestStationNo, StationName = TestStationName, TestTime = DateTime.Now, TestResult = TestResult ? "PASS" : "NG", CreateBy = Program.LoginUser, CreateTime = DateTime.Now });
+                string ReadSqlString = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
+                connection.Execute(ReadSqlString, new { No = SnowFlakeId.Instance().Next(), OutCompanyCode = OutCompanyCode, Mo = TestMO, Model = TestModel, PN = TestPN, SN = TestSN, SN1 = TestSN1, SN2 = TestSN2, CartonID = CartonID, StationID = TestStationNo, StationName = TestStationName, TestTime = DateTime.Now, TestResult = TestResult ? "PASS" : "NG", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = OutCompanyCode + "Line" });
             }
         }
 
@@ -740,17 +719,17 @@ namespace ATSDeploySystem
                 AllFileNameSaveArray[i] = AllFileLocationSaveArray[i].Split(new string[] { "\\" }, StringSplitOptions.None)[AllFileLocationSaveArray[i].Split(new string[] { "\\" }, StringSplitOptions.None).Length - 1];
             }
 
-            var ftpClient = new FtpClient(SQLCommunicationFunction.ServerName, "NYC", SQLCommunicationFunction.Password);
-            UpdateFileIsbusy = true;
-            try
+			var ftpClient = new FtpClient(Program.SFTPAddress, Program.FTPLoginUser, Program.FTPLoginPasswd);
+			try
             {
                 for (int item = 0; item < AllFileLocationSaveArray.Length; item++)
                 {
-                    string SourceFile = AllFileLocationSaveArray[item];
-                    string FileName = AllFileNameSaveArray[item];
-                    ftpClient.MakeDir("Packing");
-                    ftpClient.Upload(SourceFile, "Packing");
-                    if (File.Exists(SourceFile))
+					string SourceFile = AllFileLocationSaveArray[item];
+					string FileName = AllFileNameSaveArray[item];
+					ftpClient.MakeDir("Packing");
+					ftpClient.Upload(SourceFile, "Packing");
+
+					if (File.Exists(SourceFile))
                     {
                         if (!Directory.Exists(@"C:\SFCS_Back\bak"))
                         { Directory.CreateDirectory(@"C:\SFCS_Back\bak"); }
@@ -760,61 +739,11 @@ namespace ATSDeploySystem
                     this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "数据上传成功", false); }));
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "数据上传失败，请确认网络连接是否异常。\n异常报错信息:" + ex.ToString(), true); }));
             }
-            UpdateFileIsbusy = false;
 
-
-            //sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
-            //try
-            //{
-            //    UpdateFileIsbusy = true;
-            //    if (sftp.Connect())
-            //    {
-            //        for (int item = 0; item < AllFileLocationSaveArray.Length; item++)
-            //        {
-            //            string SourceFile = AllFileLocationSaveArray[item];
-            //            string FileName = AllFileNameSaveArray[item];
-
-            //            //上传文档清单文件
-            //            if (!sftp.Put(SourceFile, $"SFCS_Back/" + FileName.Split('.')[0] + "_" + DateTime.Now.ToString("yyyyMMddHHmssffff") + ".txt"))
-            //            {
-            //                this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "SFTP上傳失敗，請確認網絡是否異常！！！", false); }));
-            //                sftp.Disconnect();
-            //                return;
-            //            }
-            //            if (File.Exists(SourceFile))
-            //            {
-            //                if (!Directory.Exists(@"C:\SFCS_Back\bak"))
-            //                { Directory.CreateDirectory(@"C:\SFCS_Back\bak"); }
-            //                File.Move(SourceFile, @"C:\SFCS_Back\bak\" + FileName.Split('.')[0] + "_" + DateTime.Now.ToString("yyyyMMddHHmssffff") + ".txt");
-            //                File.Delete(SourceFile);
-            //            }
-            //        }
-            //        sftp.Disconnect();
-            //        this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "数据上传成功", false); }));
-            //        UpdateFileIsbusy = false;
-            //    }
-            //    else
-            //    {
-            //        this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "SFTP上傳失敗，請確認網絡是否異常！！！", false); }));
-            //        sftp.Disconnect();
-            //        return;
-            //    }
-            //}
-            //catch (Exception Ex)
-            //{
-            //    this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "数据上传失败，请确认网络连接是否异常。\n异常报错信息:" + Ex.ToString(), true); }));
-            //    sftp.Disconnect();
-            //    UpdateFileIsbusy = false;
-            //}
-            //finally
-            //{
-            //    sftp.Disconnect();
-            //    UpdateFileIsbusy = false;
-            //}
         }
 
         private struct sfcs_con
@@ -879,7 +808,7 @@ namespace ATSDeploySystem
             string str;
             string checksum = msfcs.sSN + msfcs.sResult + msfcs.sFixNum + msfcs.sTestSoftware + "##" + msfcs.sErrItems.Replace("\r", "").Replace("\n", "").Replace("\r\n", "") + "##" + stime;
             checksum = checksum.Replace("\r", "").Replace("\n", "");
-            string CheckSum = new Crc32().GetCRC32(checksum, out str);
+            string CheckSum = new WNC.API.Crc32().GetCRC32(checksum, out str);
             return "CHECKSUM=" + CheckSum + "," + cmb_SerachPN.Text.Trim().ToUpper();
         }
 

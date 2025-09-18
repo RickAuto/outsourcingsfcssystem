@@ -11,15 +11,13 @@ namespace ATSDeploySystem
     {
         public userpermission()
         {
-
-
         }
         /// <summary>
         /// Desc:
         /// Default:
         /// Nullable:False
         /// </summary>           
-        public int NO { get; set; }
+        public long NO { get; set; }
 
         /// <summary>
         /// Desc:

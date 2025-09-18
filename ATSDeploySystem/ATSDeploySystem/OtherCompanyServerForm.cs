@@ -53,9 +53,9 @@ namespace ATSDeploySystem
             }
             else if (File.Exists(SettingFileLocation))//存在配置档案，说明当前PC之前有设置过服务器相关信息
             {
-                SQLCommunicationFunction.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
-                SQLCommunicationFunction.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
-                SQLCommunicationFunction.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
+				Program.ServerName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerIPAddress", "");
+				Program.UserName = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginAccount", "");
+				Program.Password = FunctionPublicUse.ReadIniString(SettingFileLocation, "ServerSetting", "ServerLoginPasswd", "");
 			}
 			else
             {
@@ -194,11 +194,11 @@ namespace ATSDeploySystem
 
             //连接成功，相关进程开启
             //數據統計
-            System.Windows.Forms.Timer getValueTimer = null;
-            getValueTimer = new System.Windows.Forms.Timer();
-            getValueTimer.Interval = 1000;
-            getValueTimer.Tick += new EventHandler(getValueTimer1_Tick);
-            getValueTimer.Enabled = true;
+            //System.Windows.Forms.Timer getValueTimer = null;
+            //getValueTimer = new System.Windows.Forms.Timer();
+            //getValueTimer.Interval = 1000;
+            //getValueTimer.Tick += new EventHandler(getValueTimer1_Tick);
+            //getValueTimer.Enabled = true;
 
             //SFTP同生共灭机制，NYC Server自检外包商服务器是否已经开启
             System.Windows.Forms.Timer getValueTimer2 = null;
@@ -216,11 +216,11 @@ namespace ATSDeploySystem
             getValueTimer3.Enabled = true;
 
             //同步HOLD 和Repair資料
-			System.Windows.Forms.Timer getValueTimer4 = null;
-			getValueTimer4 = new System.Windows.Forms.Timer();
-			getValueTimer4.Interval = 1000;
-			getValueTimer4.Tick += new EventHandler(getValueTimer4_Tick);
-			getValueTimer4.Enabled = true;
+			//System.Windows.Forms.Timer getValueTimer4 = null;
+			//getValueTimer4 = new System.Windows.Forms.Timer();
+			//getValueTimer4.Interval = 1000;
+			//getValueTimer4.Tick += new EventHandler(getValueTimer4_Tick);
+			//getValueTimer4.Enabled = true;
 		}
 
         private object getValueTimer1_Lock = new object();
@@ -236,7 +236,7 @@ namespace ATSDeploySystem
                     if (getValueTimer1_CountTime_Sorting == getValueTimer1_SetCountTime_Sorting)
                     {
                         getValueTimer1_CountTime_Sorting = 0;
-                        SortingFunction();
+                        //SortingFunction();
                     }
                 }
                 catch (Exception Ex)
@@ -260,83 +260,83 @@ namespace ATSDeploySystem
                 sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
                 if (sftp.Connect())
                 {
-                    #region #. Routing 统计
-                    FunctionPublicUse.WriteDailyLog("ServerWarninng", "Routing 统计:");
-                    string SFTPRoutingLocation = $"/IERoutingUpdate/";
-                    ArrayList GetAllRoutingFileArray = sftp.GetFileList(SFTPRoutingLocation, ".txt");
-                    if (GetAllRoutingFileArray.Count > 0)//有上传的Routing料号信息
-                    {
-                        using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-                        {
-                            connection.Open();
-                            for (int GetFileItem = 0; GetFileItem < GetAllRoutingFileArray.Count; GetFileItem++)
-                            {
-                                string SFTPFileLocation = SFTPRoutingLocation + GetAllRoutingFileArray[GetFileItem];
-                                string SaveLocalFileLocation = Directory.GetCurrentDirectory() + "/" + GetAllRoutingFileArray[GetFileItem];
-                                if (!sftp.Get(SFTPFileLocation, SaveLocalFileLocation))
-                                {
-                                    string ShowErrorMessage = "服务器下载Routing失败，当前下载文件:" + SFTPFileLocation;
-                                    FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
-                                    sftp.Disconnect();
-                                    return;
-                                }
-                                else//文件下载成功，上传服务器
-                                {
-                                    string[] ReadStationFileAlllines = File.ReadAllLines(SaveLocalFileLocation);
-                                    if (ReadStationFileAlllines.Length >= 1)
-                                    {
-                                        if (!ReadStationFileAlllines[0].Contains(","))
-                                        {
-                                            string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "   ReadFirstLine:" + ReadStationFileAlllines[0];
-                                            FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
-                                        }
-                                        else
-                                        {
-                                            string UpdateModel = ReadStationFileAlllines[0].Split(',')[1];
-                                            string UpdatePN = ReadStationFileAlllines[0].Split(',')[2];
-                                            string UpdateVer = ReadStationFileAlllines[0].Split(',')[3];
+                    //#region #. Routing 统计
+                    //FunctionPublicUse.WriteDailyLog("ServerWarninng", "Routing 统计:");
+                    //string SFTPRoutingLocation = $"/IERoutingUpdate/";
+                    //ArrayList GetAllRoutingFileArray = sftp.GetFileList(SFTPRoutingLocation, ".txt");
+                    //if (GetAllRoutingFileArray.Count > 0)//有上传的Routing料号信息
+                    //{
+                    //    using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                    //    {
+                    //        connection.Open();
+                    //        for (int GetFileItem = 0; GetFileItem < GetAllRoutingFileArray.Count; GetFileItem++)
+                    //        {
+                    //            string SFTPFileLocation = SFTPRoutingLocation + GetAllRoutingFileArray[GetFileItem];
+                    //            string SaveLocalFileLocation = Directory.GetCurrentDirectory() + "/" + GetAllRoutingFileArray[GetFileItem];
+                    //            if (!sftp.Get(SFTPFileLocation, SaveLocalFileLocation))
+                    //            {
+                    //                string ShowErrorMessage = "服务器下载Routing失败，当前下载文件:" + SFTPFileLocation;
+                    //                FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                    //                sftp.Disconnect();
+                    //                return;
+                    //            }
+                    //            else//文件下载成功，上传服务器
+                    //            {
+                    //                string[] ReadStationFileAlllines = File.ReadAllLines(SaveLocalFileLocation);
+                    //                if (ReadStationFileAlllines.Length >= 1)
+                    //                {
+                    //                    if (!ReadStationFileAlllines[0].Contains(","))
+                    //                    {
+                    //                        string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "   ReadFirstLine:" + ReadStationFileAlllines[0];
+                    //                        FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                    //                    }
+                    //                    else
+                    //                    {
+                    //                        string UpdateModel = ReadStationFileAlllines[0].Split(',')[1];
+                    //                        string UpdatePN = ReadStationFileAlllines[0].Split(',')[2];
+                    //                        string UpdateVer = ReadStationFileAlllines[0].Split(',')[3];
 
-                                            //检查当前版本是否已经上传服务器，若上传则不再更新
-                                            // MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                                            string CheckDataExitString = string.Format("select count(1) as count from {0} where Model='{1}' and PN='{2}' and TerminalNo='{3}' and TerminalStatus='{4}'", SQLTableList.TableOthersCompanyPNRouting, UpdateModel, UpdatePN, UpdateVer, "Approved");
-                                            if (SQLCommunicationFunction.CheckTableExit(CheckDataExitString))
-                                            {
-                                                continue;
-                                            }
-                                            else
-                                            {
-                                                MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                                                string UpdateString = string.Format("update {0} set TerminalStatus='Frozen' where model='{1}' and PN='{2}' and TerminalStatus='Approved'", SQLTableList.TableOthersCompanyPNRouting, UpdateModel, UpdatePN);
-                                                connection.Execute(UpdateString);
+                    //                        //检查当前版本是否已经上传服务器，若上传则不再更新
+                    //                        // MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
+                    //                        string CheckDataExitString = string.Format("select count(1) as count from {0} where Model='{1}' and PN='{2}' and TerminalNo='{3}' and TerminalStatus='{4}'", SQLTableList.TableOthersCompanyPNRouting, UpdateModel, UpdatePN, UpdateVer, "Approved");
+                    //                        if (SQLCommunicationFunction.CheckTableExit(CheckDataExitString))
+                    //                        {
+                    //                            continue;
+                    //                        }
+                    //                        else
+                    //                        {
+                    //                            MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
+                    //                            string UpdateString = string.Format("update {0} set TerminalStatus='Frozen' where model='{1}' and PN='{2}' and TerminalStatus='Approved'", SQLTableList.TableOthersCompanyPNRouting, UpdateModel, UpdatePN);
+                    //                            connection.Execute(UpdateString);
 
-                                                for (int ReadLineItem = 0; ReadLineItem < ReadStationFileAlllines.Length; ReadLineItem++)
-                                                {
-                                                    string StationNo = ReadStationFileAlllines[ReadLineItem].Split(',')[4];
-                                                    string StationStyle = ReadStationFileAlllines[ReadLineItem].Split(',')[5];
-                                                    string StationName = ReadStationFileAlllines[ReadLineItem].Split(',')[6];
-                                                    string Instring = string.Format("insert into {0} (TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}')", SQLTableList.TableOthersCompanyPNRouting, UpdateVer, "Approved", UpdateModel, UpdatePN, StationNo, StationName, StationStyle);
-                                                    connection.Execute(Instring);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    else//空文档，继续下一个Routing
-                                    {
-                                        string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "。文档为空文档";
-                                        FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
-                                    }
-                                    if (File.Exists(SaveLocalFileLocation))
-                                        File.Delete(SaveLocalFileLocation);
-                                }
-                                string ShowDailyReportMessage = "Routing更新成功:" + SFTPFileLocation;
-                                FunctionPublicUse.WriteDailyLog("DailyReport", ShowDailyReportMessage);
-                            }
-                        }
-                    }
-                    else//没有上传的Routing文档
-                    {
-                    }
-                    #endregion
+                    //                            for (int ReadLineItem = 0; ReadLineItem < ReadStationFileAlllines.Length; ReadLineItem++)
+                    //                            {
+                    //                                string StationNo = ReadStationFileAlllines[ReadLineItem].Split(',')[4];
+                    //                                string StationStyle = ReadStationFileAlllines[ReadLineItem].Split(',')[5];
+                    //                                string StationName = ReadStationFileAlllines[ReadLineItem].Split(',')[6];
+                    //                                string Instring = string.Format("insert into {0} (TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) value ('{1}','{2}','{3}','{4}','{5}','{6}','{7}')", SQLTableList.TableOthersCompanyPNRouting, UpdateVer, "Approved", UpdateModel, UpdatePN, StationNo, StationName, StationStyle);
+                    //                                connection.Execute(Instring);
+                    //                            }
+                    //                        }
+                    //                    }
+                    //                }
+                    //                else//空文档，继续下一个Routing
+                    //                {
+                    //                    string ShowErrorMessage = "服务器下载Routing文档格式异常，当前下载文件:" + SFTPFileLocation + "。文档为空文档";
+                    //                    FunctionPublicUse.WriteDailyLog("ServerWarninng", ShowErrorMessage);
+                    //                }
+                    //                if (File.Exists(SaveLocalFileLocation))
+                    //                    File.Delete(SaveLocalFileLocation);
+                    //            }
+                    //            string ShowDailyReportMessage = "Routing更新成功:" + SFTPFileLocation;
+                    //            FunctionPublicUse.WriteDailyLog("DailyReport", ShowDailyReportMessage);
+                    //        }
+                    //    }
+                    //}
+                    //else//没有上传的Routing文档
+                    //{
+                    //}
+                    //#endregion
 
                     #region #. LR PPID 上传
                     FunctionPublicUse.WriteDailyLog("ServerWarninng", "Routing 统计:");
@@ -555,23 +555,24 @@ namespace ATSDeploySystem
         }
         private void LocalFtpToServerFtp()
         {
-            sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
+            var dtString = DateTime.Today.ToString("yyyyMMdd");
+			sftpHelper sftp = new sftpHelper(Program.SFTPAddress, Program.SFTPLoginUser, Program.SFTPLoginPasswd, Program.SFTPPort);
             if (sftp.Connect())
             {
                 string FilePath = FunctionPublicUse.ReadIniString(SettingFileLocation, "FtpFile", "FilePath", "");
-                DirectoryInfo root =new DirectoryInfo(FilePath);
-                FileInfo[] files =root.GetFiles();
-				foreach (var item in files)
+                DirectoryInfo root = new DirectoryInfo(FilePath);
+                FileInfo[] files = root.GetFiles();
+                foreach (var item in files)
                 {
-					if (!sftp.CheckFileExit("/SFCS_Back/" + item.Name))
+                    if (!sftp.CheckFileExit("/SFCS_Back/" + item.Name))
                     {
                         sftp.Put(item.FullName, "/SFCS_Back/" + item.Name);
                     }
-                    if (!Directory.Exists(@"C:\SFCS_Back\bak"))
-                    { Directory.CreateDirectory(@"C:\SFCS_Back\bak"); }
-                    if (!File.Exists(@"C:\SFCS_Back\bak\" + item.Name))
+                    if (!Directory.Exists(@"D:\ftpfile\BackUp\" + dtString))
+                    { Directory.CreateDirectory(@"D:\ftpfile\BackUp\" + dtString); }
+                    if (!File.Exists($@"D:\ftpfile\BackUp\{dtString}\" + item.Name))
                     {
-                        File.Move(item.FullName, @"C:\SFCS_Back\bak\" + item.Name);
+                        File.Move(item.FullName, $@"D:\ftpfile\BackUp\{dtString}\" + item.Name);
                     }
                     if (File.Exists(item.FullName))
                     {
@@ -581,7 +582,7 @@ namespace ATSDeploySystem
 
                 FilePath = FunctionPublicUse.ReadIniString(SettingFileLocation, "FtpFile", "FilePath", "");
                 string pathCHild = FilePath.Replace("SFCS_BAK", "Packing");
-				if (Directory.Exists(pathCHild))
+                if (Directory.Exists(pathCHild))
                 {
                     root = new DirectoryInfo(pathCHild);
                     FileInfo[] arrPacking = root.GetFiles();
@@ -591,11 +592,13 @@ namespace ATSDeploySystem
                         {
                             sftp.Put(item.FullName, "/SFCS_Back/" + item.Name);
                         }
-                        if (!Directory.Exists(@"C:\SFCS_Back\bak"))
-                        { Directory.CreateDirectory(@"C:\SFCS_Back\bak"); }
-                        if (!File.Exists(@"C:\SFCS_Back\bak\" + item.Name))
+                        if (!Directory.Exists($@"D:\ftpfile\BackUp\{dtString}"))
                         {
-                            File.Move(item.FullName, @"C:\SFCS_Back\bak\" + item.Name);
+                            Directory.CreateDirectory($@"D:\ftpfile\BackUp\{dtString}"); 
+                        }
+                        if (!File.Exists($@"D:\ftpfile\BackUp\{dtString}\" + item.Name))
+                        {
+                            File.Move(item.FullName, $@"D:\ftpfile\BackUp\{dtString}\" + item.Name);
                         }
                         if (File.Exists(item.FullName))
                         {
@@ -617,7 +620,7 @@ namespace ATSDeploySystem
             if (getValueTimer4_CountTime_Sorting == getValueTimer4_SetCountTime_Sorting)
             {
                 getValueTimer4_CountTime_Sorting = 0;
-                LocalDataBaseToServerDataBase();
+                //LocalDataBaseToServerDataBase();
             }
 		}
 
@@ -629,19 +632,13 @@ namespace ATSDeploySystem
             if (SafeMonitorBaseBLL.TestConnection("cnwncweb.wnc.com.cn", 19001, 1000))
             {
                 ServicePointManager.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => { return true; };
-                List<otherscompany_hold_record> listHoldRecord = null;
-                List<otherscompany_repair_record> listRepairRecord = null;
                 List<otherscompanyatstestdetails> listAtsDetail = null;
-                List<userpermission> listUserPermission = null;
 
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
                     connection.Open();
-                    listHoldRecord = connection.Query<otherscompany_hold_record>("select * from otherscompany_hold_record where IsSync='0' and Status='Closed'").ToList();
-                    listRepairRecord = connection.Query<otherscompany_repair_record>("select * from otherscompany_repair_record where IsSync='0' and STATUS!='Open'").ToList();
-                    listAtsDetail = connection.Query<otherscompanyatstestdetails>("select * from otherscompanyatstestdetails where IsSync='0' limit 999").ToList();
-                    listUserPermission = connection.Query<userpermission>("select * from userpermission where IsSync='0'").ToList();
-                    if (listHoldRecord.Count() > 0 || listRepairRecord.Count() > 0 || listAtsDetail.Count() > 0 || listUserPermission.Count() > 0 || string.IsNullOrEmpty(token))
+                    listAtsDetail = connection.Query<otherscompanyatstestdetails>("select * from otherscompanyatstestdetails where IsSync='0' and StationName!='PACKING' limit 999").ToList();
+                    if (listAtsDetail.Count() > 0 || string.IsNullOrEmpty(token))
                     {
                         string jsonContent = "{\"UserName\":\"HXH\", \"Password\":\"L1OdWtZf\"}";
                         var responseBody = HttpPost($"{url}/WncNqxUser/OtherCompanyLogin", jsonContent);
@@ -650,45 +647,6 @@ namespace ATSDeploySystem
                     }
                     try
                     {
-                        if (listHoldRecord.Count() > 0)
-                        {
-                            listHoldRecord.ForEach(p => p.OutCompany = OtherCompanyCode);
-                            if (!string.IsNullOrEmpty(token))
-                            {
-                                //Hold 記錄上傳中間庫
-                                string jsonContent = JsonConvert.SerializeObject(listHoldRecord);
-                                string responseBody = HttpPost($"{url}/OthersCompany/SyncHoldRecord", jsonContent, token);
-                                var response = JsonConvert.DeserializeObject<dynamic>(responseBody);
-                                if (response.code == 200)
-                                {
-                                    foreach (var holdRecord in listHoldRecord)
-                                    {
-                                        holdRecord.IsSync = true;
-                                        connection.Execute("update otherscompany_hold_record set IsSync=@IsSync where Id=@Id", holdRecord);
-                                    }
-                                }
-
-                            }
-                        }
-                        if (listRepairRecord.Count() > 0)
-                        {
-                            listRepairRecord.ForEach(p => p.OutCompany = OtherCompanyCode);
-                            if (!string.IsNullOrEmpty(token))
-                            {
-                                //Repair 記錄上傳中間庫
-                                string jsonContent = JsonConvert.SerializeObject(listRepairRecord);
-                                string responseBody = HttpPost($"{url}/OthersCompany/SyncRepairRecord", jsonContent, token);
-                                var response = JsonConvert.DeserializeObject<dynamic>(responseBody);
-                                if (response.code == 200)
-                                {
-                                    foreach (var repairRecord in listRepairRecord)
-                                    {
-                                        repairRecord.IsSync = true;
-                                        connection.Execute("update otherscompany_repair_record set IsSync=@IsSync where Id=@Id", repairRecord);
-                                    }
-                                }
-                            }
-                        }
                         if (listAtsDetail.Count() > 0)
                         {
                             listAtsDetail.ForEach(p => p.OutCompanyCode = OtherCompanyCode);
@@ -707,24 +665,6 @@ namespace ATSDeploySystem
                                 }
                             }
                         }
-                        if (listUserPermission.Count() > 0)
-                        {
-                            listUserPermission.ForEach(p => p.OutCompany = OtherCompanyCode);
-                            if (!string.IsNullOrEmpty(token))
-                            {
-                                string jsonContent = JsonConvert.SerializeObject(listUserPermission);
-                                string responseBody = HttpPost($"{url}/OthersCompany/SyncUserPermission", jsonContent, token);
-                                var response = JsonConvert.DeserializeObject<dynamic>(responseBody);
-                                if (response.code == 200)
-                                {
-                                    foreach (var userPermission in listUserPermission)
-                                    {
-                                        userPermission.IsSync = true;
-                                        connection.Execute("update userpermission set IsSync=@IsSync where No=@No", userPermission);
-                                    }
-                                }
-                            }
-                        }
                     }
                     catch (Exception ex) 
                     {
@@ -736,10 +676,10 @@ namespace ATSDeploySystem
 		}
 		private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SortingFunction();
+            //SortingFunction();
             NYCServerCheckFunction();
             LocalFtpToServerFtp();
-            LocalDataBaseToServerDataBase();
+            //LocalDataBaseToServerDataBase();
 
 			MessageBox.Show("success");
         }
