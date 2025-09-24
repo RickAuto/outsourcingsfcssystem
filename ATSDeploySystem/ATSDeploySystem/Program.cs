@@ -1,4 +1,7 @@
-﻿using MySql.Data.MySqlClient;
+﻿using Dapper;
+using MySql.Data.MySqlClient;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
+using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +10,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Web.UI;
 using System.Windows.Forms;
+using WNC.Equipment;
 
 namespace ATSDeploySystem
 {
@@ -98,5 +102,23 @@ namespace ATSDeploySystem
             }
 
         }
-    }
+
+        public static void InsertTaskTodo(string Sql, object SqlParm,string Type)
+		{
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+            {
+                connection.Open();
+                sys_task_todo todo = new sys_task_todo();
+                todo.Id = SnowFlakeId.Instance().Next();
+                todo.SqlText = Sql;
+                todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(SqlParm);
+                todo.Type = Type;
+                todo.OutCompany = Program.CompanyCode;
+                todo.CreateBy = Program.LoginUser;
+                todo.CreateTime = DateTime.Now;
+                string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+                connection.Execute(todoSql, todo);
+            }
+		}
+	}
 }

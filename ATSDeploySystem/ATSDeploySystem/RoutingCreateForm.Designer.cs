@@ -32,6 +32,7 @@
 			this.tabControl1 = new System.Windows.Forms.TabControl();
 			this.tabPage1 = new System.Windows.Forms.TabPage();
 			this.panel2 = new System.Windows.Forms.Panel();
+			this.btnSyncCompany = new Sunny.UI.UIButton();
 			this.btn_Frozen = new System.Windows.Forms.Button();
 			this.dg_SearchStationDetails = new System.Windows.Forms.DataGridView();
 			this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -84,7 +85,6 @@
 			this.txt_ID = new System.Windows.Forms.TextBox();
 			this.txt_Name = new System.Windows.Forms.TextBox();
 			this.label3 = new System.Windows.Forms.Label();
-			this.btnSyncCompany = new Sunny.UI.UIButton();
 			this.tabControl1.SuspendLayout();
 			this.tabPage1.SuspendLayout();
 			this.panel2.SuspendLayout();
@@ -141,9 +141,22 @@
 			this.panel2.Size = new System.Drawing.Size(576, 456);
 			this.panel2.TabIndex = 29;
 			// 
+			// btnSyncCompany
+			// 
+			this.btnSyncCompany.Cursor = System.Windows.Forms.Cursors.Hand;
+			this.btnSyncCompany.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.btnSyncCompany.Location = new System.Drawing.Point(41, 189);
+			this.btnSyncCompany.MinimumSize = new System.Drawing.Size(1, 1);
+			this.btnSyncCompany.Name = "btnSyncCompany";
+			this.btnSyncCompany.Size = new System.Drawing.Size(117, 28);
+			this.btnSyncCompany.TabIndex = 28;
+			this.btnSyncCompany.Text = "同步外包商資料";
+			this.btnSyncCompany.TipsFont = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.btnSyncCompany.Click += new System.EventHandler(this.btnSyncCompany_Click);
+			// 
 			// btn_Frozen
 			// 
-			this.btn_Frozen.Location = new System.Drawing.Point(41, 166);
+			this.btn_Frozen.Location = new System.Drawing.Point(41, 160);
 			this.btn_Frozen.Name = "btn_Frozen";
 			this.btn_Frozen.Size = new System.Drawing.Size(117, 23);
 			this.btn_Frozen.TabIndex = 27;
@@ -165,7 +178,7 @@
 			this.dg_SearchStationDetails.Name = "dg_SearchStationDetails";
 			this.dg_SearchStationDetails.ReadOnly = true;
 			this.dg_SearchStationDetails.RowTemplate.Height = 24;
-			this.dg_SearchStationDetails.Size = new System.Drawing.Size(394, 217);
+			this.dg_SearchStationDetails.Size = new System.Drawing.Size(394, 214);
 			this.dg_SearchStationDetails.TabIndex = 26;
 			// 
 			// Column4
@@ -214,11 +227,11 @@
             this.Column13,
             this.Column14,
             this.Column15});
-			this.dg_SerachPNDetails.Location = new System.Drawing.Point(8, 226);
+			this.dg_SerachPNDetails.Location = new System.Drawing.Point(8, 223);
 			this.dg_SerachPNDetails.Name = "dg_SerachPNDetails";
 			this.dg_SerachPNDetails.ReadOnly = true;
 			this.dg_SerachPNDetails.RowTemplate.Height = 24;
-			this.dg_SerachPNDetails.Size = new System.Drawing.Size(566, 213);
+			this.dg_SerachPNDetails.Size = new System.Drawing.Size(566, 216);
 			this.dg_SerachPNDetails.TabIndex = 16;
 			// 
 			// Column8
@@ -325,7 +338,7 @@
 			// 
 			// btn_Approve
 			// 
-			this.btn_Approve.Location = new System.Drawing.Point(41, 135);
+			this.btn_Approve.Location = new System.Drawing.Point(41, 131);
 			this.btn_Approve.Name = "btn_Approve";
 			this.btn_Approve.Size = new System.Drawing.Size(117, 23);
 			this.btn_Approve.TabIndex = 23;
@@ -335,7 +348,7 @@
 			// 
 			// btn_SerachRouting
 			// 
-			this.btn_SerachRouting.Location = new System.Drawing.Point(41, 104);
+			this.btn_SerachRouting.Location = new System.Drawing.Point(41, 102);
 			this.btn_SerachRouting.Name = "btn_SerachRouting";
 			this.btn_SerachRouting.Size = new System.Drawing.Size(117, 23);
 			this.btn_SerachRouting.TabIndex = 22;
@@ -345,7 +358,7 @@
 			// 
 			// btn_SerachPN
 			// 
-			this.btn_SerachPN.Location = new System.Drawing.Point(41, 73);
+			this.btn_SerachPN.Location = new System.Drawing.Point(41, 75);
 			this.btn_SerachPN.Name = "btn_SerachPN";
 			this.btn_SerachPN.Size = new System.Drawing.Size(117, 23);
 			this.btn_SerachPN.TabIndex = 21;
@@ -567,7 +580,7 @@
 			this.tabPage2.Location = new System.Drawing.Point(4, 26);
 			this.tabPage2.Name = "tabPage2";
 			this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-			this.tabPage2.Size = new System.Drawing.Size(979, 428);
+			this.tabPage2.Size = new System.Drawing.Size(979, 508);
 			this.tabPage2.TabIndex = 1;
 			this.tabPage2.Text = "权限维护";
 			// 
@@ -699,19 +712,6 @@
 			this.label3.Size = new System.Drawing.Size(47, 19);
 			this.label3.TabIndex = 100;
 			this.label3.Text = "姓名";
-			// 
-			// btnSyncCompany
-			// 
-			this.btnSyncCompany.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnSyncCompany.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.btnSyncCompany.Location = new System.Drawing.Point(41, 192);
-			this.btnSyncCompany.MinimumSize = new System.Drawing.Size(1, 1);
-			this.btnSyncCompany.Name = "btnSyncCompany";
-			this.btnSyncCompany.Size = new System.Drawing.Size(117, 28);
-			this.btnSyncCompany.TabIndex = 28;
-			this.btnSyncCompany.Text = "同步外包商資料";
-			this.btnSyncCompany.TipsFont = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.btnSyncCompany.Click += new System.EventHandler(this.btnSyncCompany_Click);
 			// 
 			// RoutingCreateForm
 			// 

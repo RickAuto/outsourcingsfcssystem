@@ -69,6 +69,9 @@ namespace ATSDeploySystem
 
 				string sql = "select * from warningdetailssettingtable where FormControl='DbConnection'";
 				listsettings = PublicConn.Query<warningdetailssettingtable>(sql).ToList();
+
+                var listOutCompany = listsettings.Select(p => p.WarningItem).ToList(); ;
+                listOutCompany.Insert(0, "");
 			}
         }
 

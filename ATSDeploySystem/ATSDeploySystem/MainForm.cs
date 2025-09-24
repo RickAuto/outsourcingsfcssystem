@@ -178,5 +178,10 @@ namespace ATSDeploySystem
 			}
 		}
 
+		private void btnPrinter_Click(object sender, EventArgs e)
+		{
+			frmPrinter FormShow = new frmPrinter();
+			FormShow.Show();
+		}
 	}
 }

@@ -15,6 +15,7 @@ namespace ATSDeploySystem
 {
     public partial class ServerIPSetting : Form
     {
+		LabelManager2.ApplicationClass labApp = new LabelManager2.ApplicationClass();
 		public ServerIPSetting()
         {
             InitializeComponent();

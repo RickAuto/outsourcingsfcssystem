@@ -686,6 +686,10 @@ namespace ATSDeploySystem
 				{
 					try
 					{
+                        if (settingDb.WarningItem == "HHT")
+                        {
+                            string ss = "";
+                        }
 						using (var connection = new MySqlConnection(settingDb.WarningValueSet))
 						{
                             string searchSql = "select * from atspndetails where ver=@ver";
@@ -697,8 +701,10 @@ namespace ATSDeploySystem
 								connection.Execute(UpdateString, new { model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName });
 								string insertSql = @"insert into atspndetails(item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,approveaccount,approvetime,outCompany)values(@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@approveaccount,@approvetime,@outCompany)";
                                 connection.Execute(insertSql, nycEntity);
+
 								FtpHelper ftpRomote = new FtpHelper(listsettings.Find(x=>x.WarningItem == nycEntity.outCompany).WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
-                                ftpRomote.UploadDirectory(Path.Combine(localAdress, ATSDeploySaveLocation), ATSDeploySaveLocation);
+								ftpRomote.MakeDir(ATSDeploySaveLocation);
+								ftpRomote.UploadDirectory(Path.Combine(localAdress, ATSDeploySaveLocation), ATSDeploySaveLocation);
 							}
 						}
 					}

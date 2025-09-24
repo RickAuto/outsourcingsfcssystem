@@ -142,6 +142,7 @@
     <Compile Include="ATSDeployForm.Designer.cs">
       <DependentUpon>ATSDeployForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Core\Enum\OperEnum.cs" />
     <Compile Include="Core\Helper\FtpHelper.cs" />
     <Compile Include="Core\Helper\ToolHelper.cs" />
     <Compile Include="Core\SafeMonitorBaseBLL.cs" />
@@ -157,6 +158,8 @@
     <Compile Include="Entity\otherscompany_cartonbox.cs" />
     <Compile Include="Entity\otherscompany_hold_record.cs" />
     <Compile Include="Entity\otherscompany_mo.cs" />
+    <Compile Include="Entity\otherscompany_printer_record.cs" />
+    <Compile Include="Entity\otherscompany_printer_setting.cs" />
     <Compile Include="Entity\otherscompany_repair_record.cs" />
     <Compile Include="Entity\pnroutingdetails.cs" />
     <Compile Include="Entity\sys_dictionaryinfo.cs" />
@@ -215,6 +218,12 @@
     </Compile>
     <Compile Include="OthersCompanyProductionSerachForm.Designer.cs">
       <DependentUpon>OthersCompanyProductionSerachForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\frmPrinter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\frmPrinter.Designer.cs">
+      <DependentUpon>frmPrinter.cs</DependentUpon>
     </Compile>
     <Compile Include="V4\OthersCompanyPackingPrintForm.cs">
       <SubType>Form</SubType>
@@ -328,6 +337,9 @@
     <EmbeddedResource Include="OthersCompanyProductionSerachForm.resx">
       <DependentUpon>OthersCompanyProductionSerachForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="V4\frmPrinter.resx">
+      <DependentUpon>frmPrinter.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="V4\OthersCompanyPackingPrintForm.resx">
       <DependentUpon>OthersCompanyPackingPrintForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -367,6 +379,15 @@
     <EmbeddedResource Include="V4\UserManager.resx">
       <DependentUpon>UserManager.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Lab\81VPAF15.G05-BOX_EF.Lab">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Lab\81VPAF15.G05-CARTON2_EF.Lab">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Lab\81VPAF15.G05-CARTON1_EF.Lab">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -2316,6 +2337,7 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\..\..\..\..\..\..\..\..\NewNYC\sourcecode\NYCPMS Update明细\NYC-Solution\packages\Fody.6.5.5\build\Fody.targets" Condition="Exists('..\..\..\..\..\..\..\..\..\NewNYC\sourcecode\NYCPMS Update明细\NYC-Solution\packages\Fody.6.5.5\build\Fody.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

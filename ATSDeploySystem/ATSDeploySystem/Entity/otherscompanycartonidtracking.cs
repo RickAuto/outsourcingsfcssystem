@@ -54,6 +54,20 @@ namespace ATSDeploySystem
 		/// Default:0
 		/// Nullable:True
 		/// </summary>           
+		public int? InQty { get; set; }
+
+		/// <summary>
+		/// Desc:
+		/// Default:0
+		/// Nullable:True
+		/// </summary>           
+		public int? FullBoxQty { get; set; }
+
+		/// <summary>
+		/// Desc:
+		/// Default:0
+		/// Nullable:True
+		/// </summary>           
 		public int? InBoxQty { get; set; }
 
 		/// <summary>

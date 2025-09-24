@@ -21,7 +21,8 @@ namespace ATSDeploySystem
         public string CheckAdimn = "";
         public string LoginAccount = "";
         public string woString = string.Empty;
-        public decimal woLot = 0;
+		public string poString = string.Empty;
+		public decimal woLot = 0;
         private string sqlInsert1 = "insert into otherscompanycartonidtracking(No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,IsSync,OutCompany,Mo,CreateDate) values (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@IsSync,@OutCompany,@Mo,@CreateDate)";
 		private string sqlInsert2 = "insert into otherscompany_cartonbox(Id,CartonId,BoxNo,CreateDate,FullQty,InBoxQty,OutCompany) values (@Id,@CartonId,@BoxNo,@CreateDate,@FullQty,@InBoxQty,@OutCompany)";
 		private string sqlDelete1 = "delete from otherscompanycartonidtracking where Mo=@Mo";
@@ -43,7 +44,9 @@ namespace ATSDeploySystem
             dg_PPIDDetails.Rows.Clear();
             string SearchMO = txt_SearchMO.Text.ToUpper().Trim();
             string PreSearchMO = string.Empty;
-            if (SearchMO == "")
+            poString = string.Empty;
+
+			if (SearchMO == "")
             {
                 MessageBox.Show("请输入需要查询的工单信息", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txt_SearchMO.Focus();
@@ -163,8 +166,14 @@ namespace ATSDeploySystem
                     var ds = wo.getMOFULL(SearchMO, ref errormessage);
 					if (ds.Tables.Count > 0)
                     {
-                        woString = ds.Tables[0].Rows[0]["WO"].ToString();
-						woLot= decimal.Parse(ds.Tables[0].Rows[0]["LOT"].ToString());
+                        if (ds.Tables[0].Rows.Count > 0)
+                        {
+                            woString = ds.Tables[0].Rows[0]["WO"].ToString();
+                            woLot = decimal.Parse(ds.Tables[0].Rows[0]["LOT"].ToString());
+
+                            var ds2 = wo.getWO_Flexfield(woString, ref errormessage);
+                            poString = ds2.Tables[0].Rows[0]["VALUE"].ToString();
+                        }
 					}
 				}
             }
@@ -254,8 +263,10 @@ namespace ATSDeploySystem
 							cartonidtracking.CartonID = GetNewCarton(woString);
 							cartonidtracking.Model = UpdateModel;
 							cartonidtracking.PN = UpdatePN;
-							cartonidtracking.FullQty = fullQty;
+                            cartonidtracking.FullQty = fullBoxQty * (int)boxQty;
 							cartonidtracking.InBoxQty = 0;
+                            cartonidtracking.FullBoxQty = fullQty;
+							cartonidtracking.InQty = 0;
 							cartonidtracking.SN1Checked = 0;
 							cartonidtracking.SN2Checked = 0;
 							cartonidtracking.IsSync = false;
@@ -303,20 +314,22 @@ namespace ATSDeploySystem
                                 connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
 
 
-                                for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
-                                {
-                                    otherscompanysfcssorting otherscompanysfcssorting = new otherscompanysfcssorting();
-                                    otherscompanysfcssorting.No = SnowFlakeId.Instance().Next();
-                                    otherscompanysfcssorting.OutCompanyCode = OutdoorCompanyCode;
-                                    otherscompanysfcssorting.MO = SearchMO;
-                                    otherscompanysfcssorting.Model = UpdateModel;
-                                    otherscompanysfcssorting.PN = UpdatePN;
-                                    otherscompanysfcssorting.Moqty = UpdateMOQty;
-                                    otherscompanysfcssorting.MOUpdateTime = UpdateTime;
-                                    otherscompanysfcssorting.PPID = dg_PPIDDetails.Rows[i].Cells[0].Value.ToString();
-                                    otherscompanysfcssortings.Add(otherscompanysfcssorting);
-                                }
-                                connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID)", otherscompanysfcssortings, tran);
+                            for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
+                            {
+                                otherscompanysfcssorting otherscompanysfcssorting = new otherscompanysfcssorting();
+                                otherscompanysfcssorting.No = SnowFlakeId.Instance().Next();
+                                otherscompanysfcssorting.OutCompanyCode = OutdoorCompanyCode;
+                                otherscompanysfcssorting.MO = SearchMO;
+                                otherscompanysfcssorting.Model = UpdateModel;
+                                otherscompanysfcssorting.PN = UpdatePN;
+                                otherscompanysfcssorting.Moqty = UpdateMOQty;
+                                otherscompanysfcssorting.MOUpdateTime = UpdateTime;
+                                otherscompanysfcssorting.PPID = dg_PPIDDetails.Rows[i].Cells[0].Value.ToString();
+                                otherscompanysfcssorting.PO = poString;
+
+                                otherscompanysfcssortings.Add(otherscompanysfcssorting);
+                            }
+                                connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings, tran);
                                 if (allCartonidtracking.Count > 0)
                                 {
                                     connection.Execute(sqlInsert1, allCartonidtracking, tran);
@@ -334,7 +347,7 @@ namespace ATSDeploySystem
                     using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                     {
 						connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
-						connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID)", otherscompanysfcssortings);
+						connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings);
 					}
 
                     TempConn.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode });

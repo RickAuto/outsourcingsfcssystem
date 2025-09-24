@@ -42,6 +42,7 @@
 			this.button11 = new System.Windows.Forms.Button();
 			this.btnSetting = new System.Windows.Forms.Button();
 			this.btnUpdate = new System.Windows.Forms.Button();
+			this.btnPrinter = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// button1
@@ -216,6 +217,19 @@
 			this.btnUpdate.UseVisualStyleBackColor = false;
 			this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
 			// 
+			// btnPrinter
+			// 
+			this.btnPrinter.BackColor = System.Drawing.Color.Transparent;
+			this.btnPrinter.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+			this.btnPrinter.Font = new System.Drawing.Font("新細明體", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.btnPrinter.Location = new System.Drawing.Point(546, 148);
+			this.btnPrinter.Name = "btnPrinter";
+			this.btnPrinter.Size = new System.Drawing.Size(95, 71);
+			this.btnPrinter.TabIndex = 13;
+			this.btnPrinter.Text = "列印\r\n管理";
+			this.btnPrinter.UseVisualStyleBackColor = false;
+			this.btnPrinter.Click += new System.EventHandler(this.btnPrinter_Click);
+			// 
 			// MainForm
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -223,6 +237,7 @@
 			this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
 			this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
 			this.ClientSize = new System.Drawing.Size(940, 234);
+			this.Controls.Add(this.btnPrinter);
 			this.Controls.Add(this.btnUpdate);
 			this.Controls.Add(this.btnSetting);
 			this.Controls.Add(this.button11);
@@ -261,5 +276,6 @@
 		private System.Windows.Forms.Button button11;
 		private System.Windows.Forms.Button btnSetting;
 		private System.Windows.Forms.Button btnUpdate;
+		private System.Windows.Forms.Button btnPrinter;
 	}
 }
