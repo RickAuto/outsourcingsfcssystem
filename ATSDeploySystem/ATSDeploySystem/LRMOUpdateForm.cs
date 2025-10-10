@@ -23,8 +23,8 @@ namespace ATSDeploySystem
         public string woString = string.Empty;
 		public string poString = string.Empty;
 		public decimal woLot = 0;
-        private string sqlInsert1 = "insert into otherscompanycartonidtracking(No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,IsSync,OutCompany,Mo,CreateDate) values (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@IsSync,@OutCompany,@Mo,@CreateDate)";
-		private string sqlInsert2 = "insert into otherscompany_cartonbox(Id,CartonId,BoxNo,CreateDate,FullQty,InBoxQty,OutCompany) values (@Id,@CartonId,@BoxNo,@CreateDate,@FullQty,@InBoxQty,@OutCompany)";
+        private string sqlInsert1 = "insert into otherscompanycartonidtracking(No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,IsSync,OutCompany,Mo,CreateDate,InQty,FullBoxQty) values (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@IsSync,@OutCompany,@Mo,@CreateDate,@InQty,@FullBoxQty)";
+		private string sqlInsert2 = "insert into otherscompany_cartonbox(Id,CartonId,BoxNo,CreateDate,FullQty,InBoxQty,OutCompany,MO) values (@Id,@CartonId,@BoxNo,@CreateDate,@FullQty,@InBoxQty,@OutCompany,@Mo)";
 		private string sqlDelete1 = "delete from otherscompanycartonidtracking where Mo=@Mo";
 		private string sqlDelete2 = "delete from otherscompany_cartonbox where Mo=@Mo";
 		public LRMOUpdateForm()
@@ -45,6 +45,7 @@ namespace ATSDeploySystem
             string SearchMO = txt_SearchMO.Text.ToUpper().Trim();
             string PreSearchMO = string.Empty;
             poString = string.Empty;
+            button2.Enabled = true;
 
 			if (SearchMO == "")
             {
@@ -171,9 +172,16 @@ namespace ATSDeploySystem
                             woString = ds.Tables[0].Rows[0]["WO"].ToString();
                             woLot = decimal.Parse(ds.Tables[0].Rows[0]["LOT"].ToString());
 
-                            var ds2 = wo.getWO_Flexfield(woString, ref errormessage);
-                            poString = ds2.Tables[0].Rows[0]["VALUE"].ToString();
-                        }
+                            SpnService.SPN spn = new SpnService.SPN();
+                            var ds2 = spn.getPOBySPN(woString.Substring(0, 4), ref errormessage);
+                            poString = ds2.Tables[0].Rows[0]["PO"].ToString();
+                            if (poString.IsNullOrEmpty())
+                            {
+								MessageBox.Show("当前查询工单沒有維護PO，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                button2.Enabled = false;
+                                return;
+							}
+						}
 					}
 				}
             }
@@ -220,7 +228,7 @@ namespace ATSDeploySystem
                 }
                 else
                 {
-					this.ShowProcessForm(200);
+					this.ShowWaitForm("工單數據開始準備上傳");
 					warningdetailssettingtable dbSetting = null;
 					List<otherscompanysfcssorting> otherscompanysfcssortings = new List<otherscompanysfcssorting>();
 					string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
@@ -265,7 +273,7 @@ namespace ATSDeploySystem
 							cartonidtracking.PN = UpdatePN;
                             cartonidtracking.FullQty = fullBoxQty * (int)boxQty;
 							cartonidtracking.InBoxQty = 0;
-                            cartonidtracking.FullBoxQty = fullQty;
+                            cartonidtracking.FullBoxQty = (int)boxQty;
 							cartonidtracking.InQty = 0;
 							cartonidtracking.SN1Checked = 0;
 							cartonidtracking.SN2Checked = 0;
@@ -294,24 +302,24 @@ namespace ATSDeploySystem
 						}
 					}
                     using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
+                    {
+                        connection.Open();
+                        var tran = connection.BeginTransaction();
+                        try
                         {
-                            connection.Open();
-                            var tran = connection.BeginTransaction();
-                            try
-                            {
 
-                                var CheckResultCount = connection.ExecuteScalar<int>("select count(1) as count from otherscompanysfcssorting where MO=@MO", new { MO = SearchMO }, tran);
-                                if (CheckResultCount > 0)//已经上传了,判斷是否有使用，沒有使用直接全部覆蓋
+                            var CheckResultCount = connection.ExecuteScalar<int>("select count(1) as count from otherscompanysfcssorting where MO=@MO", new { MO = SearchMO }, tran);
+                            if (CheckResultCount > 0)//已经上传了,判斷是否有使用，沒有使用直接全部覆蓋
+                            {
+                                var ct = connection.ExecuteScalar<int>("select count(1) from otherscompanyatstestdetails where MO=@MO", new { MO = SearchMO }, tran);
+                                if (ct > 0)
                                 {
-                                    var ct = connection.ExecuteScalar<int>("select count(1) from otherscompanyatstestdetails where MO=@MO", new { MO = SearchMO }, tran);
-                                    if (ct > 0)
-                                    {
-                                        this.ShowErrorDialog2(SearchMO + "已經存在過站記錄無法同步");
-                                        this.HideProcessForm();
-                                        return;
-                                    }
+                                    this.ShowErrorDialog2(SearchMO + "已經存在過站記錄無法同步");
+                                    this.HideProcessForm();
+                                    return;
                                 }
-                                connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
+                            }
+                            connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
 
 
                             for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
@@ -329,21 +337,36 @@ namespace ATSDeploySystem
 
                                 otherscompanysfcssortings.Add(otherscompanysfcssorting);
                             }
-                                connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings, tran);
-                                if (allCartonidtracking.Count > 0)
+                            int pageSize = 200;
+                            int pageTotal = otherscompanysfcssortings.Count / pageSize;
+							for (int i = 0; i <= pageTotal; i++)
+							{
+                                var pageData = otherscompanysfcssortings.Skip(i * pageSize).Take(pageSize).ToList();
+                                if (pageData.Count > 0) {
+                                    connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", pageData, tran);
+                                    this.SetWaitFormDescription("工單正在上傳中,請稍後..." + ((i + 1) / (double)(pageTotal + 1)).ToString("0.0%"));
+								}
+                                else 
                                 {
-                                    connection.Execute(sqlInsert1, allCartonidtracking, tran);
-                                    connection.Execute(sqlInsert2, allCartonbox, tran);
+                                    this.SetWaitFormDescription("工單正在上傳中,請稍後...100%");
                                 }
-                                tran.Commit();
-                            }
-                            catch (Exception ex)
+							}
+							//網絡延遲會卡
+							//connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings, tran);
+                            if (allCartonidtracking.Count > 0)
                             {
-                                tran.Rollback();
-                                this.ShowErrorDialog2(ex.ToString());
-                                this.HideProcessForm();
+                                connection.Execute(sqlInsert1, allCartonidtracking, tran);
+                                connection.Execute(sqlInsert2, allCartonbox, tran);
                             }
+                            tran.Commit();
                         }
+                        catch (Exception ex)
+                        {
+                            tran.Rollback();
+                            this.ShowErrorDialog2(ex.ToString());
+                            this.HideProcessForm();
+                        }
+                    }
                     using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                     {
 						connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
@@ -352,8 +375,8 @@ namespace ATSDeploySystem
 
                     TempConn.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode });
                     TempConn.Execute("insert into otherscompany_mo(Mo,OutCompany,UpdateBy,UpdateDate) value(@Mo,@OutCompany,@UpdateBy,@UpdateDate)", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode, UpdateBy = LoginAccount, UpdateDate = DateTime.Now });
-                    this.HideProcessForm();
-                    this.ShowSuccessDialog2("工单上传成功");
+					this.HideWaitForm();
+					this.ShowSuccessDialog2("工单上传成功");
                 }
             }
 

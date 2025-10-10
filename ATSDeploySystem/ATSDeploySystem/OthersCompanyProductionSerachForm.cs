@@ -156,7 +156,7 @@ namespace ATSDeploySystem
                 MessageBox.Show("请输入箱号", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            string Serachstring = string.Format("select No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked from {0} where CartonID='{1}'", SQLTableList.TableOthersCompanyCartonIDTracking, SearchMO);
+            string Serachstring = string.Format("select No,CartonID,Model,PN,FullQty,InQty,SN1Checked,SN2Checked from {0} where CartonID='{1}'", SQLTableList.TableOthersCompanyCartonIDTracking, SearchMO);
             string[] SearchCartonIDeColumnName = { "序號", "箱号", "機種", "料號", "满箱数量", "已包装数量", "SN1是否串号", "SN2是否串号" };
             SerchDetails(Serachstring, SearchCartonIDeColumnName);
         }

@@ -13,6 +13,8 @@ using MySql.Data.MySqlClient;
 using Dapper;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using Sunny.UI;
+using ATSDeploySystem.Component;
+using FluentFTP;
 
 
 namespace ATSDeploySystem
@@ -87,6 +89,23 @@ namespace ATSDeploySystem
 
                 localftpsettings = listsettings.Find(x => x.WarningItem == "NYC");
 			}
+            int i = 1;
+            foreach (var db in listsettings)
+            {
+                if (i <= 3)
+                {
+                    AddProgressBar(db.WarningItem, 100, i, 1, 180 * (i-1));
+                }
+				else if (i <= 6)
+                {
+                    AddProgressBar(db.WarningItem, 100, (i-3), 4, 180 * (i - 4));
+                }
+				else if (i <= 9)
+				{
+					AddProgressBar(db.WarningItem, 100, (i - 6), 7, 180 * (i - 7));
+				}
+				i++;
+            }
 		}
 
         private void setTag(Control cons)
@@ -213,57 +232,65 @@ namespace ATSDeploySystem
                 TempUpdatePNDetails.approveaccount = "";
                 TempUpdatePNDetails.approvetime = "";
                 long Id = SnowFlakeId.Instance().Next();
-
-				this.ShowStatusForm(100, "文檔開始上傳......", 0);
-                decimal i = 0;
-				int errorNum = 0;
-				foreach (var setting in listsettings)
+                var arrTask = new Task[listsettings.Count()];
+                int n = 0;
+                foreach (var setting in listsettings)
                 {
-                    i++;
-					try
+                    arrTask[n] = Task.Run(() =>
                     {
-						CompanyCode = setting.WarningItem;
-						this.SetStatusFormDescription(CompanyCode + "開始上傳...");
-                        var dbSetting = listsettingDb.FirstOrDefault(x => x.WarningItem == CompanyCode);
-                        FtpHelper ftp = new FtpHelper(setting.WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
-                        if (!ftp.IsConnect())
+						var progressBar = this.Controls.Find(setting.WarningItem, true).FirstOrDefault() as UIProcessBar;
+                        var label2 = this.Controls.Find("lab2" + setting.WarningItem, true).FirstOrDefault() as UILabel;
+                        try
                         {
-							this.SetStatusFormDescription(CompanyCode + "未開啟ftp連接");
-							this.SetStatusFormStepIt((int)(i * 100 / listsettings.Count));
-							errorNum++;
-							continue;
+                            CompanyCode = setting.WarningItem;
+                            var dbSetting = listsettingDb.FirstOrDefault(x => x.WarningItem == CompanyCode);
+                            FtpHelper ftp = new FtpHelper(setting.WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
+                            string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver;
+                            ftp.MakeDir(ATSDeploySaveLocation);
+                            IEnumerable<string> files = Directory.EnumerateFiles(DirectionShow, "*.*", SearchOption.AllDirectories);
+                            int i = 0;
+                            using (var client = new FluentFTP.FtpClient(setting.WarningValueSet, Program.FTPLoginUser, Program.FTPLoginPasswd))
+                            {
+                                client.Connect();
+                                foreach (var localFile in files)
+                                {
+                                    i++;
+									string localFileName = localFile.Substring(localFile.IndexOf(TempUpdatePNDetails.ver) + TempUpdatePNDetails.ver.Length + 1);
+									var remoteFile = Path.Combine(ATSDeploySaveLocation, localFileName);
+									client.UploadFile(localFile, remoteFile, FtpRemoteExists.Overwrite, true);
+									this.Invoke((MethodInvoker)delegate { 
+                                        progressBar.Value = 100 * i / files.Count();
+										progressBar.Refresh();
+										if (100 * i / files.Count() != 100)
+                                        {
+											label2.Text = 100 * i / files.Count() + "%";
+                                            label2.Refresh();
+										}
+									});
+                                }
+                            }
+                            //ftp.UploadDirectory(DirectionShow, ATSDeploySaveLocation);
+
+                            using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
+                            {
+                                string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
+                                connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.stationno, StationName = TempUpdatePNDetails.stationname, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
+                            }
+                            this.Invoke((MethodInvoker)delegate { label2.Text = "上傳成功"; });
                         }
-                        string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver;
-
-                        ftp.MakeDir(ATSDeploySaveLocation);
-                        ftp.UploadDirectory(DirectionShow, ATSDeploySaveLocation);
-
-                        using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
+                        catch (Exception ex)
                         {
-                            string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
-                            connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.stationno, StationName = TempUpdatePNDetails.stationname, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
+                            this.Invoke((MethodInvoker)delegate { progressBar.Value = 0; }); // 如果在非UI线程上更新UI，使用Invoke确保在UI线程上执行
+                            this.Invoke((MethodInvoker)delegate { label2.Text = ex.Message; }); // 如果在非UI线程上更新UI，使用Invoke确保在UI线程上执行
+
                         }
-                        this.SetStatusFormDescription(CompanyCode + "上傳完成");
-                        this.SetStatusFormStepIt((int)(i * 100 / listsettings.Count));
-					}
-                    catch(Exception ex)
-                    {
-						this.SetStatusFormDescription(CompanyCode + ex.ToString());
-						this.SetStatusFormStepIt();
-                        errorNum++;
-						continue;
-                    }
-				}
-				this.HideStatusForm();
-                if (errorNum == 0)
-                {
-                    this.ShowSuccessDialog2("ATS上传自动部署成功！！！");
+                    });
+                    n++;
                 }
-                else
+                Task.WhenAll(arrTask).ContinueWith(t =>
                 {
-                    this.ShowErrorDialog2("ATS上传自动部署部分成功，失敗廠商數量為：" + errorNum);
-				}
-                button4_Click(null, null);
+					this.Invoke((MethodInvoker)delegate { button4_Click(null, null); });
+                });
             }
             else
             {
@@ -670,53 +697,81 @@ namespace ATSDeploySystem
 				string SerachStationName = dg_ShowATSdeployDetails.SelectedRows[0].Cells[3].Value.ToString();
 				string SerachVer = dg_ShowATSdeployDetails.SelectedRows[0].Cells[4].Value.ToString();
 
+                ProgressForm progressForm = new ProgressForm(SearchModel, SearchPN, SerachStationNo, SerachStationName, SerachVer, "");
+                progressForm.Show();
+				//FtpHelper ftp = new FtpHelper(localftpsettings.WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
+				//string ATSDeploySaveLocation = $"ATSDeploySystem/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/" + SerachVer;
+				//            string localAdress = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+				//            //string localAdress = @"C:\Users\22001131\AppData\Local\Temp\f9854329-b1bb-4479-87b4-33cbb2b18c59";
+				//ftp.DownloadDirectory(localAdress, ATSDeploySaveLocation);
+				//atspndetails nycEntity = null;
+				//using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+				//{
+				//	string searchSql = "select * from atspndetails where ver=@ver";
+				//	nycEntity = connection.Query<atspndetails>(searchSql, new { ver = SerachVer }).FirstOrDefault();
+				//}
+				//foreach (var settingDb in listsettingDb)
+				//{
+				//	try
+				//	{
+				//		using (var connection = new MySqlConnection(settingDb.WarningValueSet))
+				//		{
+				//                        string searchSql = "select * from atspndetails where ver=@ver";
+				//                        var entity = connection.Query<atspndetails>(searchSql,new { ver= SerachVer }).FirstOrDefault();
+				//                        if (entity == null)
+				//                        {
+				//                            nycEntity.outCompany = settingDb.WarningItem;
+				//				string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
+				//				connection.Execute(UpdateString, new { model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName });
+				//				string insertSql = @"insert into atspndetails(item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,approveaccount,approvetime,outCompany)values(@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@approveaccount,@approvetime,@outCompany)";
+				//                            connection.Execute(insertSql, nycEntity);
 
-				FtpHelper ftp = new FtpHelper(localftpsettings.WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
-				string ATSDeploySaveLocation = $"ATSDeploySystem/" + SearchModel + "/" + SearchPN + "/" + SerachStationNo + "_" + SerachStationName + "/" + SerachVer;
-                string localAdress = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
-                //string localAdress = @"C:\Users\22001131\AppData\Local\Temp\f9854329-b1bb-4479-87b4-33cbb2b18c59";
-				ftp.DownloadDirectory(localAdress, ATSDeploySaveLocation);
-				atspndetails nycEntity = null;
-				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-				{
-					string searchSql = "select * from atspndetails where ver=@ver";
-					nycEntity = connection.Query<atspndetails>(searchSql, new { ver = SerachVer }).FirstOrDefault();
-				}
-				foreach (var settingDb in listsettingDb)
-				{
-					try
-					{
-                        if (settingDb.WarningItem == "HHT")
-                        {
-                            string ss = "";
-                        }
-						using (var connection = new MySqlConnection(settingDb.WarningValueSet))
-						{
-                            string searchSql = "select * from atspndetails where ver=@ver";
-                            var entity = connection.Query<atspndetails>(searchSql,new { ver= SerachVer }).FirstOrDefault();
-                            if (entity == null)
-                            {
-                                nycEntity.outCompany = settingDb.WarningItem;
-								string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
-								connection.Execute(UpdateString, new { model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName });
-								string insertSql = @"insert into atspndetails(item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,approveaccount,approvetime,outCompany)values(@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@approveaccount,@approvetime,@outCompany)";
-                                connection.Execute(insertSql, nycEntity);
-
-								FtpHelper ftpRomote = new FtpHelper(listsettings.Find(x=>x.WarningItem == nycEntity.outCompany).WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
-								ftpRomote.MakeDir(ATSDeploySaveLocation);
-								ftpRomote.UploadDirectory(Path.Combine(localAdress, ATSDeploySaveLocation), ATSDeploySaveLocation);
-							}
-						}
-					}
-					catch
-					{
-						continue;
-					}
-				}
-				Directory.Delete(localAdress, true); // 删除临时目录及其内容
-                this.ShowSuccessDialog2("同步完成");
+				//				FtpHelper ftpRomote = new FtpHelper(listsettings.Find(x=>x.WarningItem == nycEntity.outCompany).WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
+				//				ftpRomote.MakeDir(ATSDeploySaveLocation);
+				//				ftpRomote.UploadDirectory(Path.Combine(localAdress, ATSDeploySaveLocation), ATSDeploySaveLocation);
+				//			}
+				//		}
+				//	}
+				//	catch
+				//	{
+				//		continue;
+				//	}
+				//}
+				//Directory.Delete(localAdress, true); // 删除临时目录及其内容
+				//            this.ShowSuccessDialog2("同步完成");
 			}
 			else { }
 		}
+
+		public void AddProgressBar(string name, int maximum = 100, int x=1,int y=1,int n=1)
+		{
+			UILabel label = new UILabel();
+			label.Name = "lab" + name;
+            label.Location = new Point(x * 40+n, 10 * y);
+			label.Size = new Size(40, 20);
+            label.Font= new Font("微软雅黑", 8, FontStyle.Regular);
+			label.Text = name + ":";
+            this.uiPanel1.Controls.Add(label);
+
+            UIProcessBar progressBar = new UIProcessBar();
+            progressBar.Name = name;
+            progressBar.Maximum = maximum;
+            progressBar.Location = new Point(x * 40 + 40+n, 10 * y); // 假设每个进度条之间有10像素的间隔
+            progressBar.Size = new Size(100, 20); // 设置进度条的大小
+            progressBar.Value = 0;
+            progressBar.Maximum = 100;
+            progressBar.ShowValue = true;
+            //progressBar.ShowPercent = true;
+            this.uiPanel1.Controls.Add(progressBar);
+
+            UILabel label2 = new UILabel();
+            label2.Name = "lab2" + name;
+            label2.Location = new Point(x * 40 + 140 + n, y * 10);
+            label2.Size = new Size(80, 20); // 设置进度条的大小
+			label2.Font = new Font("微软雅黑", 8, FontStyle.Regular);
+			label2.ForeColor = Color.Red;
+            label2.Text = "";
+			this.uiPanel1.Controls.Add(label2);
+        }
 	}
 }

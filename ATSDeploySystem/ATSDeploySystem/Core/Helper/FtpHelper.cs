@@ -7,6 +7,8 @@ using FluentFTP;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Windows.Forms;
 using System.Web.UI.WebControls;
+using static System.Windows.Forms.LinkLabel;
+using Sunny.UI.Win32;
 
 public class FtpHelper
 {
@@ -462,6 +464,39 @@ public class FtpHelper
 				// 遞歸地上傳子文件夾內容
 				UploadDirectory(localSubDir, remoteSubDir);
 			}
+		}
+	}
+
+	public void UploadDirectory(string localDir, string remoteDir,Control control)
+	{
+		using (var client = new FluentFTP.FtpClient(ftpServerIP, ftpUserID, ftpPassword)
+		{
+			ConnectTimeout = 300000,
+			ReadTimeout = 300000,
+		})
+		{
+			var localFiles = Directory.GetFiles(localDir);
+			var localSubDirs = Directory.GetDirectories(localDir);
+			IEnumerable<string> files = Directory.EnumerateFiles(localDir, "*.*", SearchOption.AllDirectories); // 包括子目录中的文件和文件夹的搜索选项设置为AllDirectories以递归搜索所有子目录。 你可以根据需要更改搜索模式。例如，使用"*.txt"来只搜索文本文件。 默认是"*"搜索所有文件。 默认的搜索选项是TopDirectoryOnly，这意味着它只搜索顶层目录，不包括子目录。 设置为AllDirectories则会递归搜索所有子目录。 第三个参数是SearchOption枚举。 设置为SearchOption.AllDirectories以包括所有子目录。 设置为SearchOption.TopDirectoryOnly则不包括子目录。 默认值是TopDirectoryOnly。 如果你想包括所有子目录，你应该将其设置为AllDirectories。 如果你想排除某些特定的文件或文件夹，你可以使用LINQ进行过滤。例如，下面的代码排除了所有隐藏文件和系统文件。 如果你想排除特定类型的文件，如PDF文件，你可以添加一个额外的Where条件，如Where(f => !f.EndsWith(".pdf"))。 注意，这里的f代表FileInfo对象，你可以使用它的各种属性来过滤文件，例如Name, Extension等。 这里是如何排除隐藏文件和系统文件的示例：var allFiles = Directory.EnumerateFiles(rootDirectory, "*.*", SearchOption.AllDirectories).Where(f => !(new FileInfo(f).Attributes.HasFlag(FileAttributes.Hidden) || new FileInfo(f).Attributes.HasFlag(FileAttributes.System)));
+			// 上傳所有文件到FTP伺服器
+			foreach (var localFile in files)
+			{
+				var remoteFile = Path.Combine(remoteDir, Path.GetFileName(localFile));
+				client.UploadFile(localFile, remoteFile);
+			}
+
+			//// 遞歸地上傳所有子文件夾及其內容
+			//foreach (var localSubDir in localSubDirs)
+			//{
+			//	var remoteSubDir = Path.Combine(remoteDir, Path.GetFileName(localSubDir));
+			//	// 創建遠程目錄（如果還不存在）
+			//	if (!client.DirectoryExists(remoteSubDir))
+			//	{
+			//		client.CreateDirectory(remoteSubDir);
+			//	}
+			//	// 遞歸地上傳子文件夾內容
+			//	UploadDirectory(localSubDir, remoteSubDir);
+			//}
 		}
 	}
 

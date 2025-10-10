@@ -31,6 +31,7 @@
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ATSDeployForm));
 			this.tabControl1 = new System.Windows.Forms.TabControl();
 			this.自动部署 = new System.Windows.Forms.TabPage();
+			this.btnSync = new Sunny.UI.UIButton();
 			this.button4 = new System.Windows.Forms.Button();
 			this.button3 = new System.Windows.Forms.Button();
 			this.button2 = new System.Windows.Forms.Button();
@@ -74,7 +75,7 @@
 			this.button6 = new System.Windows.Forms.Button();
 			this.label9 = new System.Windows.Forms.Label();
 			this.txt_Name = new System.Windows.Forms.TextBox();
-			this.btnSync = new Sunny.UI.UIButton();
+			this.uiPanel1 = new Sunny.UI.UIPanel();
 			this.tabControl1.SuspendLayout();
 			this.自动部署.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dg_StationShow)).BeginInit();
@@ -100,6 +101,7 @@
 			// 自动部署
 			// 
 			this.自动部署.BackColor = System.Drawing.SystemColors.Control;
+			this.自动部署.Controls.Add(this.uiPanel1);
 			this.自动部署.Controls.Add(this.btnSync);
 			this.自动部署.Controls.Add(this.button4);
 			this.自动部署.Controls.Add(this.button3);
@@ -122,6 +124,19 @@
 			this.自动部署.Size = new System.Drawing.Size(870, 535);
 			this.自动部署.TabIndex = 0;
 			this.自动部署.Text = "自动部署";
+			// 
+			// btnSync
+			// 
+			this.btnSync.Cursor = System.Windows.Forms.Cursors.Hand;
+			this.btnSync.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.btnSync.Location = new System.Drawing.Point(24, 238);
+			this.btnSync.MinimumSize = new System.Drawing.Size(1, 1);
+			this.btnSync.Name = "btnSync";
+			this.btnSync.Size = new System.Drawing.Size(100, 35);
+			this.btnSync.TabIndex = 15;
+			this.btnSync.Text = "同步外包商";
+			this.btnSync.TipsFont = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.btnSync.Click += new System.EventHandler(this.btnSync_Click);
 			// 
 			// button4
 			// 
@@ -288,11 +303,11 @@
             this.Column7,
             this.Column8,
             this.Column11});
-			this.dg_ShowATSdeployDetails.Location = new System.Drawing.Point(3, 246);
+			this.dg_ShowATSdeployDetails.Location = new System.Drawing.Point(3, 301);
 			this.dg_ShowATSdeployDetails.Name = "dg_ShowATSdeployDetails";
 			this.dg_ShowATSdeployDetails.ReadOnly = true;
 			this.dg_ShowATSdeployDetails.RowTemplate.Height = 24;
-			this.dg_ShowATSdeployDetails.Size = new System.Drawing.Size(864, 247);
+			this.dg_ShowATSdeployDetails.Size = new System.Drawing.Size(864, 192);
 			this.dg_ShowATSdeployDetails.TabIndex = 0;
 			// 
 			// Column2
@@ -563,18 +578,16 @@
 			this.txt_Name.Size = new System.Drawing.Size(154, 30);
 			this.txt_Name.TabIndex = 101;
 			// 
-			// btnSync
+			// uiPanel1
 			// 
-			this.btnSync.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.btnSync.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.btnSync.Location = new System.Drawing.Point(280, 205);
-			this.btnSync.MinimumSize = new System.Drawing.Size(1, 1);
-			this.btnSync.Name = "btnSync";
-			this.btnSync.Size = new System.Drawing.Size(100, 35);
-			this.btnSync.TabIndex = 15;
-			this.btnSync.Text = "同步外包商";
-			this.btnSync.TipsFont = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.btnSync.Click += new System.EventHandler(this.btnSync_Click);
+			this.uiPanel1.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.uiPanel1.Location = new System.Drawing.Point(143, 205);
+			this.uiPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.uiPanel1.MinimumSize = new System.Drawing.Size(1, 1);
+			this.uiPanel1.Name = "uiPanel1";
+			this.uiPanel1.Size = new System.Drawing.Size(724, 96);
+			this.uiPanel1.TabIndex = 16;
+			this.uiPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
 			// 
 			// ATSDeployForm
 			// 
@@ -647,6 +660,7 @@
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Panel panel1;
 		private Sunny.UI.UIButton btnSync;
+		private Sunny.UI.UIPanel uiPanel1;
 	}
 }
 

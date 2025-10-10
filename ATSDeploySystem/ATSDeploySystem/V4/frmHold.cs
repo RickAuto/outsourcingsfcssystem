@@ -223,8 +223,18 @@ namespace ATSDeploySystem.V4
 							InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { SN = hold_Record.Sn, StationID = hold_Record.ToStation }), "update", tran);
 							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName.ToUpper() == "PACKING")&& detail!=null)
 							{
-								sql = "update otherscompanycartonidtracking set InBoxQty=InBoxQty-1 where CartonID=@CartonID";
-								connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+								sql = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
+								var cartonboxInfo = connection.Query<otherscompany_cartonbox>(sql, new { BoxNo = detail.BoxNo }, tran).FirstOrDefault();
+								if (cartonboxInfo.InBoxQty == 1)
+								{
+									sql = "update otherscompanycartonidtracking set InQty=InQty-1,InBoxQty=InBoxQty-1 where CartonID=@CartonID";
+									connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+								}
+								else
+								{
+									sql = "update otherscompanycartonidtracking set InQty=InQty-1 where CartonID=@CartonID";
+									connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+								}
 								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = detail.CartonID }), "update", tran);
 
 								sql = "update otherscompany_cartonbox set InBoxQty=InBoxQty-1 where BoxNo=@BoxNo";
@@ -286,8 +296,8 @@ namespace ATSDeploySystem.V4
 							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName == "Packing"))
 							{
 								sql = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
-								var cartonBoxInfo = connection.QueryFirstOrDefault<otherscompany_cartonbox>(sql, new { BoxNo = hold_Record.Sn });
-								sql = $"update otherscompanycartonidtracking set InBoxQty=InBoxQty - {cartonBoxInfo.InBoxQty} where CartonID=@CartonID";
+								var cartonBoxInfo = connection.QueryFirstOrDefault<otherscompany_cartonbox>(sql, new { BoxNo = hold_Record.Sn }, tran);
+								sql = $"update otherscompanycartonidtracking set InBoxQty=InBoxQty-1, InQty=InQty - {cartonBoxInfo.InBoxQty} where CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
 								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran);
 								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null where  BoxNo=@BoxNo";
@@ -348,7 +358,7 @@ namespace ATSDeploySystem.V4
 							}
 							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName.ToUpper() == "PACKING"))
 							{
-								sql = "update otherscompanycartonidtracking set InBoxQty=0,UseIp=null where  CartonID=@CartonID";
+								sql = "update otherscompanycartonidtracking set InQty=0, InBoxQty=0,UseIp=null where  CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
 								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update",tran);
 								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null where  CartonID=@CartonID";

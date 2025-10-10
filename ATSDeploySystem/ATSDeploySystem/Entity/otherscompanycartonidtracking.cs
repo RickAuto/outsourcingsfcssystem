@@ -119,5 +119,7 @@ namespace ATSDeploySystem
 		/// </summary>           
 		public DateTime? CreateDate { get; set; }
 
+		public bool IsClosed { get; set; }
+
 	}
 }

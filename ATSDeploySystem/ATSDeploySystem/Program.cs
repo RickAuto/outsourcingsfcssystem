@@ -55,6 +55,7 @@ namespace ATSDeploySystem
                 Properties.Settings.Default["ATSDeploySystem_WebserverGetWipData_WS_WIP"] = "http://10.159.100.51/WebService_ERP/WS_WIP.asmx";
                 Properties.Settings.Default["ATSDeploySystem_PPIDMOTest_ATS"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/ATS.asmx";
 				Properties.Settings.Default["ATSDeploySystem_SFCSService_CSFCSService"] = "http://v2haproxy_vip.wneweb.com.tw:9999/Services/SFCSService.svc/SFCS";
+				Properties.Settings.Default["ATSDeploySystem_SpnService_SPN"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/SPN.asmx";
 				Properties.Settings.Default.Save();
             }
 			//初始化所有SQL表格信息

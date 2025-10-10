@@ -62,5 +62,15 @@ namespace ATSDeploySystem.Properties {
                 return ((string)(this["ATSDeploySystem_SFCSService_CSFCSService"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/SPN.asmx")]
+        public string ATSDeploySystem_SpnService_SPN {
+            get {
+                return ((string)(this["ATSDeploySystem_SpnService_SPN"]));
+            }
+        }
     }
 }

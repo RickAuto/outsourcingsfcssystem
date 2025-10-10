@@ -18,6 +18,7 @@ using ATSDeploySystem.SFCSService;
 using LabelManager2;
 using DateTime = System.DateTime;
 using Renci.SshNet.Security;
+using System.Windows.Media.Animation;
 
 namespace ATSDeploySystem
 {
@@ -27,6 +28,7 @@ namespace ATSDeploySystem
 		private static string CartonId = string.Empty;
 		private static string BoxId = string.Empty;
 		private static string Po = string.Empty;
+		private static bool Lock = false;
 		private IniFile ini = new IniFile(Program.SettingIni);
 		public OthersCompanyPackingPrintForm()
 		{
@@ -99,6 +101,7 @@ namespace ATSDeploySystem
 
 		private void btnSelStation_Click(object sender, EventArgs e)
 		{
+			Lock = false;
 			uiRichTextBox1.Text = "";
 			uiRichTextBox2.Text = "";
 			string SearchModel = cobModel.Text.Trim();
@@ -177,7 +180,16 @@ namespace ATSDeploySystem
 			if (e.KeyChar == (char)13)
 			{
 				txtSN.Text = txtSN.Text.Trim().ToUpper();
-				MainFunction();
+				if (Lock)
+				{
+					this.ShowErrorTip("操作過快，请稍等一會兒或重新選擇站別");
+				}
+				else
+				{
+					Lock = true;
+					MainFunction();
+					Lock = false;
+				}
 
 			}
 		}
@@ -226,7 +238,7 @@ namespace ATSDeploySystem
 			{
 				#region 检测资料是否符合要求
 
-				string ReadSqlString = "select OutCompanyCode,MO, Model,PN from otherscompanysfcssorting where PPID=@PPID";
+				string ReadSqlString = "select * from otherscompanysfcssorting where PPID=@PPID";
 				var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = sn });
 				string Mo = sfcssorting.MO;
 				Po = sfcssorting.PO;
@@ -244,23 +256,35 @@ namespace ATSDeploySystem
 					Reset1();
 					return;
 				}
-				ReadSqlString = "select OutCompanyCode,MO, Model,PN,StationID,StationName from otherscompanyatstestdetails where SN=@SN and TestResult='PASS' order by TestTime desc";
+				ReadSqlString = "select OutCompanyCode,MO, Model,PN,StationID,StationName from otherscompanyatstestdetails where SN=@SN and TestResult='PASS' order by No desc";
 				var ReadData = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(ReadSqlString, new { SN = txtSN.Text.Trim() });
-				if (ReadData == null)
+				if (stationNo > 1)
 				{
-					uiRichTextBox1.AppendText("流程错误:包裝流程错误，请确认！！！");
-					uiRichTextBox1.BackColor = Color.Red;
-					Reset1();
-					return;
+					if (ReadData == null)
+					{
+						uiRichTextBox1.AppendText("流程错误:包裝流程错误，请确认！！！");
+						uiRichTextBox1.BackColor = Color.Red;
+						Reset1();
+						return;
+					}
+					if (stationNo != ReadData.StationID.ToInt() + 1)
+					{
+						uiRichTextBox1.AppendText("流程错误:包裝流程错误，请确认！！！");
+						uiRichTextBox1.BackColor = Color.Red;
+						Reset1();
+						return;
+					}
 				}
-				if (stationNo != ReadData.StationID.ToInt() + 1)
+				else
 				{
-					uiRichTextBox1.AppendText("流程错误:包裝流程错误，请确认！！！");
-					uiRichTextBox1.BackColor = Color.Red;
-					Reset1();
-					return;
+					if (ReadData != null && stationNo != ReadData.StationID.ToInt() + 1)
+					{
+						uiRichTextBox1.AppendText("流程错误:包裝流程错误，请确认！！！");
+						uiRichTextBox1.BackColor = Color.Red;
+						Reset1();
+						return;
+					}
 				}
-
 				ReadSqlString = "select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
 				if (connection.ExecuteScalar<int>(ReadSqlString, new { Sn = sn }) > 0)
 				{
@@ -275,6 +299,21 @@ namespace ATSDeploySystem
 				if (!pnString.Contains(pn))
 				{
 					uiRichTextBox1.AppendText("當前SN不能使用箱盒包裝，請檢查！");
+					uiRichTextBox1.BackColor = Color.Red;
+					Reset1();
+					return;
+				}
+
+				if (NoBoxPack <= 0)
+				{
+					uiRichTextBox1.AppendText("當前盒子已滿箱，請重新選擇站別！");
+					uiRichTextBox1.BackColor = Color.Red;
+					Reset1();
+					return;
+				}
+				if (NoPack <= 0)
+				{
+					uiRichTextBox1.AppendText("當前箱子已滿箱，請重新選擇站別！");
 					uiRichTextBox1.BackColor = Color.Red;
 					Reset1();
 					return;
@@ -302,16 +341,15 @@ namespace ATSDeploySystem
 
 				if (NoPack == 1 && NoBoxPack == 1)
 				{
-					InitPackingPanel("Carton");
 					sqlUpdate = "update otherscompanycartonidtracking set IsClosed=1 where CartonID=@CartonID";
 					connection.Execute(sqlUpdate, new { CartonID = CartonId });
 					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = CartonId }), "update");
 
-					InitPackingPanel("Box");
 					sqlUpdate = "update otherscompany_cartonbox set IsClosed=1 where BoxNo=@BoxNo";
 					connection.Execute(sqlUpdate, new { BoxNo = BoxId });
 					Program.InsertTaskTodo(sqlUpdate, new { BoxNo = BoxId }, OperEnum.update.ToString());
 
+					btnSelStation_Click(null, null);
 					btnBoxPrinter_Click(null, null);
 					btnCartonPrinter_Click(null, null);
 				}
@@ -344,7 +382,7 @@ namespace ATSDeploySystem
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
-					string sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InQty and UseIp=@UseIp and Pn=@Pn and Model=@Model";
+					string sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InQty and UseIp=@UseIp and Pn=@Pn and Model=@Model and IsClosed=0";
 					var cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { UseIp = ToolHelper.DisplayLocalIP(), Pn = cobPn.Text.Trim(), Model = cobModel.Text.Trim() }).FirstOrDefault();
 					if (cartonidtracking != null)
 					{
@@ -353,7 +391,7 @@ namespace ATSDeploySystem
 						labPacked.Text = "已包装：" + cartonidtracking.InQty.ToString();
 						labNoPack.Text = "待包装：" + (cartonidtracking.FullQty - cartonidtracking.InQty);
 
-						sqlSearch = "select * from otherscompany_cartonbox where CartonId=@CartonId and FullQty>InBoxQty and UseIp=@UseIp";
+						sqlSearch = "select * from otherscompany_cartonbox where CartonId=@CartonId and FullQty>InBoxQty and UseIp=@UseIp and IsClosed=0";
 						var cartonBox = connection.Query<otherscompany_cartonbox>(sqlSearch, new { CartonId = cartonidtracking.CartonID, UseIp = ToolHelper.DisplayLocalIP() }).FirstOrDefault();
 						if (cartonBox != null)
 						{
@@ -363,7 +401,7 @@ namespace ATSDeploySystem
 						}
 						else
 						{
-							sqlSearch = "select * from otherscompany_cartonbox where CartonId=@CartonId and FullQty>InBoxQty and (UseIp is null or UseIp=@UseIp or UseIp ='')";
+							sqlSearch = "select * from otherscompany_cartonbox where CartonId=@CartonId and FullQty>InBoxQty and (UseIp is null or UseIp=@UseIp or UseIp ='') and IsClosed=0";
 							cartonBox = connection.Query<otherscompany_cartonbox>(sqlSearch, new { CartonId = cartonidtracking.CartonID, UseIp = ToolHelper.DisplayLocalIP() }).FirstOrDefault();
 							txtBoxId.Text = cartonBox.BoxNo;
 							txtFullBoxQty.Text = cartonBox.FullQty.ToString();
@@ -403,11 +441,11 @@ namespace ATSDeploySystem
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
-					string sqlSearch = "select * from otherscompany_cartonbox where CartonId=@CartonId and FullQty>InBoxQty and (UseIp is null || UseIp=@UseIp or UseIp ='')";
+					string sqlSearch = "select * from otherscompany_cartonbox where CartonId=@CartonId and FullQty>InBoxQty and (UseIp is null or UseIp=@UseIp or UseIp ='')";
 					var cartonBox = connection.Query<otherscompany_cartonbox>(sqlSearch, new { CartonId = txtCartonId.Text.Trim(), UseIp = ToolHelper.DisplayLocalIP() }).FirstOrDefault();
 					if (cartonBox == null)
 					{
-						this.ShowErrorDialog("该机种料号还未产生盒号，请联系WNC！");
+						uiRichTextBox1.AppendText("沒有可用的盒號，請先確認是否有可生產的工單！！！");
 						return false;
 					}
 					else
@@ -503,7 +541,7 @@ namespace ATSDeploySystem
 				string ReadSqlString = "select OutCompanyCode,MO, Model,PN from otherscompanysfcssorting where PPID=@PPID";
 				var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = sn });
 				string Mo = sfcssorting.MO;
-				string Po = sfcssorting.PO;
+				Po = sfcssorting.PO;
 				if (sfcssorting == null)
 				{
 					uiRichTextBox2.AppendText("序号不存在:当前测试序号SFCS系统中不存在，请确认！！！");
@@ -600,9 +638,25 @@ namespace ATSDeploySystem
 			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				string strCartonOrBox = txtCartonOrBox.Text.Trim().ToUpper();
+				var Pn = cobPn.SelectedItem.ToString();
+				if (Pn == null)
+				{
+					this.ShowErrorDialog2("請先選擇料號！");
+					return;
+				}
 				if (strCartonOrBox.StartsWith("C"))
 				{
 					CartonId = strCartonOrBox;
+					string sqlSearch = "select * from otherscompanycartonidtracking where CartonID=@CartonID";
+					var model = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { CartonID = CartonId }).FirstOrDefault();
+					if (model.IsClosed)
+					{
+						this.ShowErrorDialog2("該箱子已關閉，不能重複關閉");
+						return;
+					}
+					sqlSearch = "select *from otherscompanysfcssorting where MO=@MO limit 1";
+					var sfcssorting = connection.Query<otherscompanysfcssorting>(sqlSearch, new { MO = model.Mo }).FirstOrDefault();
+					Po = sfcssorting.PO;
 					string sqlUpdate = "update otherscompanycartonidtracking set IsClosed=1 where CartonId=@CartonId";
 					connection.Execute(sqlUpdate, new { CartonId = strCartonOrBox });
 					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonId = strCartonOrBox }), "update");
@@ -614,6 +668,13 @@ namespace ATSDeploySystem
 				else
 				{
 					BoxId = strCartonOrBox;
+					string sqlSearch = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
+					var model = connection.Query<otherscompany_cartonbox>(sqlSearch, new { BoxNo = BoxId }).FirstOrDefault();
+					if (model.IsClosed)
+					{
+						this.ShowErrorDialog2("該盒子已關閉，不能重複關閉");
+						return;
+					}
 					string sqlUpdate = "update otherscompany_cartonbox set IsClosed=1 where BoxNo=@BoxNo";
 					connection.Execute(sqlUpdate, new { BoxNo = strCartonOrBox });
 					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = strCartonOrBox }), "update");
@@ -644,9 +705,8 @@ namespace ATSDeploySystem
 		{
 			if (e.KeyChar == (char)13)
 			{
-				txtCartonOrBox.Text = "";
 				btnClose_Click(sender, e);
-
+				txtCartonOrBox.Text = "";
 			}
 		}
 
@@ -655,6 +715,11 @@ namespace ATSDeploySystem
 			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				var Pn = cobPn.SelectedItem.ToString();
+				if (Pn == null)
+				{
+					this.ShowErrorDialog2("請先選擇料號！");
+					return;
+				}
 
 				string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Carton%'";
 				var printerInfos = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = Pn }).ToList();
@@ -698,7 +763,7 @@ namespace ATSDeploySystem
 
 		private object BindCartonPrinterValue(string key)
 		{
-			if (key == "[[CARTONID1]]")
+			if (key == "[[CARTONID]]1")
 			{
 				return CartonId;
 			}
@@ -707,7 +772,7 @@ namespace ATSDeploySystem
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					string sqlSearch = "select * from otherscompanyatstestdetails where CartonID=@CartonID";
+					string sqlSearch = "select distinct BoxNo from otherscompanyatstestdetails where CartonID=@CartonID and TestResult='PASS'";
 					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { CartonID = CartonId }).OrderBy(p => p.No).ToList();
 					if(key.Replace("[[S_BOX_CARTON]]", "").ToInt() - 1>= cartonInfo.Count)
 					{
@@ -716,13 +781,13 @@ namespace ATSDeploySystem
 					return cartonInfo[key.Replace("[[S_BOX_CARTON]]", "").ToInt() - 1].BoxNo;
 				}
 			}
-			else if (key == "[[VPAF_BOXID_GROUPID]]1")
+			else if (key == "[[VPAF_BOXID_GROUP]]1")
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					string sqlSearch = "select * from otherscompanyatstestdetails where CartonID=@CartonID";
-					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { CartonID = CartonId }).OrderBy(p => p.No).ToList();
+					string sqlSearch = "select distinct BoxNo from otherscompanyatstestdetails where CartonID=@CartonID and TestResult='PASS'";
+					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { CartonID = CartonId }).ToList();
 					return string.Join(",", cartonInfo.Select(p => p.BoxNo));
 				}
 			}
@@ -741,7 +806,7 @@ namespace ATSDeploySystem
 					connection.Open();
 					string sqlSearch = "select * from otherscompanycartonidtracking where CartonID=@CartonID";
 					var cartonInfo = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { CartonID = CartonId }).FirstOrDefault();
-					return cartonInfo.InBoxQty;
+					return cartonInfo.InQty;
 				}
 			}
 			else
@@ -761,7 +826,7 @@ namespace ATSDeploySystem
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					connection.Open();
-					string sqlSearch = "select * from otherscompanyatstestdetails where BoxNo=@BoxNo";
+					string sqlSearch = "select * from otherscompanyatstestdetails where BoxNo=@BoxNo and TestResult='PASS'";
 					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { BoxNo = BoxId }).OrderBy(p => p.No).ToList();
 					if (key.Replace("[[VPAF_SN]]", "").ToInt() - 1 >= cartonInfo.Count())
 					{
@@ -819,7 +884,7 @@ namespace ATSDeploySystem
 						string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
 						otherscompany_printer_record printerRecord = new otherscompany_printer_record();
 						printerRecord.Id = SnowFlakeId.Instance().Next();
-						printerRecord.No = CartonId;
+						printerRecord.No = BoxId;
 						printerRecord.Num = 1;
 						printerRecord.CreateBy = Program.LoginUser;
 						printerRecord.CreateTime = DateTime.Now;
