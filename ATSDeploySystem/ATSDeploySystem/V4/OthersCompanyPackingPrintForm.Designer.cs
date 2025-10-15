@@ -593,6 +593,7 @@
 			this.btnCartonPrinter2.Text = "列印箱號标签";
 			this.btnCartonPrinter2.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
 			this.btnCartonPrinter2.Visible = false;
+			this.btnCartonPrinter2.Click += new System.EventHandler(this.btnCartonPrinter2_Click);
 			// 
 			// uiRichTextBox2
 			// 
@@ -717,7 +718,7 @@
 			this.tabPage3.Controls.Add(this.labCartonOrBox);
 			this.tabPage3.Location = new System.Drawing.Point(0, 40);
 			this.tabPage3.Name = "tabPage3";
-			this.tabPage3.Size = new System.Drawing.Size(571, 457);
+			this.tabPage3.Size = new System.Drawing.Size(200, 60);
 			this.tabPage3.TabIndex = 2;
 			this.tabPage3.Text = "關閉箱盒";
 			this.tabPage3.UseVisualStyleBackColor = true;

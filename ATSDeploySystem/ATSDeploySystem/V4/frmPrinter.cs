@@ -1,6 +1,7 @@
 ﻿using Dapper;
 using LabelManager2;
 using MySql.Data.MySqlClient;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.DateTime;
 using Sunny.UI;
 using System;
 using System.Collections.Generic;
@@ -164,7 +165,20 @@ namespace ATSDeploySystem.V4
 
 		private void txtLabParam_ButtonClick(object sender, EventArgs e)
 		{
-			this.ShowInfoTip("多個參數請已逗號隔開。");
+			string fileName = "";
+			if (FileEx.OpenDialog(ref fileName, "打印目標|*.Lab"))
+			{
+				labApp = new ApplicationClass();
+				labApp.Documents.Open(fileName, false);
+				var doc = labApp.ActiveDocument;
+				List<string> Variables = new List<string>();
+				for (int i = 1; i <= doc.Variables.FormVariables.Count; i++)
+				{
+					var varName = doc.Variables.FormVariables.Item(i).Name;
+					Variables.Add(varName);
+				}
+				txtLabParam.Text = string.Join(",", Variables);
+			}
 		}
 
 		private void InitTab3()

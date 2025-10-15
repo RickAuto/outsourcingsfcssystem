@@ -71,6 +71,12 @@
 			this.btnSave = new Sunny.UI.UIButton();
 			this.uiGroupBox1 = new Sunny.UI.UIGroupBox();
 			this.uiDataGridView1 = new Sunny.UI.UIDataGridView();
+			this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.PN = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.LabName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.LabParam = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.PrinterType3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Import = new System.Windows.Forms.DataGridViewButtonColumn();
 			this.group3 = new Sunny.UI.UIGroupBox();
 			this.txtId = new Sunny.UI.UITextBox();
 			this.uiLabel8 = new Sunny.UI.UILabel();
@@ -82,12 +88,6 @@
 			this.uiLabel5 = new Sunny.UI.UILabel();
 			this.cobPn = new Sunny.UI.UIComboBox();
 			this.uiLabel4 = new Sunny.UI.UILabel();
-			this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.PN = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.LabName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.LabParam = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.PrinterType3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.Import = new System.Windows.Forms.DataGridViewButtonColumn();
 			this.uiTabControl1.SuspendLayout();
 			this.tabPage1.SuspendLayout();
 			this.uiPanel1.SuspendLayout();
@@ -339,7 +339,7 @@
 			this.tabPage2.Controls.Add(this.uiLabel2);
 			this.tabPage2.Location = new System.Drawing.Point(0, 40);
 			this.tabPage2.Name = "tabPage2";
-			this.tabPage2.Size = new System.Drawing.Size(200, 60);
+			this.tabPage2.Size = new System.Drawing.Size(845, 375);
 			this.tabPage2.TabIndex = 1;
 			this.tabPage2.Text = "打印機維護";
 			this.tabPage2.UseVisualStyleBackColor = true;
@@ -632,6 +632,50 @@
 			this.uiDataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.uiDataGridView1_CellContentClick);
 			this.uiDataGridView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.uiDataGridView1_CellDoubleClick);
 			// 
+			// Id
+			// 
+			this.Id.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.Id.DataPropertyName = "Id";
+			this.Id.HeaderText = "識別碼";
+			this.Id.Name = "Id";
+			// 
+			// PN
+			// 
+			this.PN.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.PN.DataPropertyName = "Pn";
+			this.PN.HeaderText = "料號";
+			this.PN.Name = "PN";
+			// 
+			// LabName
+			// 
+			this.LabName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.LabName.DataPropertyName = "LabName";
+			this.LabName.HeaderText = "模板";
+			this.LabName.Name = "LabName";
+			// 
+			// LabParam
+			// 
+			this.LabParam.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.LabParam.DataPropertyName = "LabParam";
+			this.LabParam.HeaderText = "參數";
+			this.LabParam.Name = "LabParam";
+			// 
+			// PrinterType3
+			// 
+			this.PrinterType3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.PrinterType3.DataPropertyName = "PrinterType";
+			this.PrinterType3.HeaderText = "類別";
+			this.PrinterType3.Name = "PrinterType3";
+			// 
+			// Import
+			// 
+			this.Import.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.Import.HeaderText = "上傳";
+			this.Import.Name = "Import";
+			this.Import.Text = "上傳模板";
+			this.Import.ToolTipText = "上傳";
+			this.Import.UseColumnTextForButtonValue = true;
+			// 
 			// group3
 			// 
 			this.group3.Controls.Add(this.txtId);
@@ -796,50 +840,6 @@
 			this.uiLabel4.Size = new System.Drawing.Size(60, 23);
 			this.uiLabel4.TabIndex = 0;
 			this.uiLabel4.Text = "料號：";
-			// 
-			// Id
-			// 
-			this.Id.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.Id.DataPropertyName = "Id";
-			this.Id.HeaderText = "識別碼";
-			this.Id.Name = "Id";
-			// 
-			// PN
-			// 
-			this.PN.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.PN.DataPropertyName = "Pn";
-			this.PN.HeaderText = "料號";
-			this.PN.Name = "PN";
-			// 
-			// LabName
-			// 
-			this.LabName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.LabName.DataPropertyName = "LabName";
-			this.LabName.HeaderText = "模板";
-			this.LabName.Name = "LabName";
-			// 
-			// LabParam
-			// 
-			this.LabParam.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.LabParam.DataPropertyName = "LabParam";
-			this.LabParam.HeaderText = "參數";
-			this.LabParam.Name = "LabParam";
-			// 
-			// PrinterType3
-			// 
-			this.PrinterType3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.PrinterType3.DataPropertyName = "PrinterType";
-			this.PrinterType3.HeaderText = "類別";
-			this.PrinterType3.Name = "PrinterType3";
-			// 
-			// Import
-			// 
-			this.Import.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.Import.HeaderText = "上傳";
-			this.Import.Name = "Import";
-			this.Import.Text = "上傳模板";
-			this.Import.ToolTipText = "上傳";
-			this.Import.UseColumnTextForButtonValue = true;
 			// 
 			// frmPrinter
 			// 

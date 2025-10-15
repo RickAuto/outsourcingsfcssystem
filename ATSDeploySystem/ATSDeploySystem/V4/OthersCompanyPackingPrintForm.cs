@@ -29,6 +29,9 @@ namespace ATSDeploySystem
 		private static string BoxId = string.Empty;
 		private static string Po = string.Empty;
 		private static bool Lock = false;
+		private static List<otherscompany_printer_setting> listCartonPrintInfo = null;
+		private static List<otherscompany_printer_setting> listBoxPrintInfo = null;
+
 		private IniFile ini = new IniFile(Program.SettingIni);
 		public OthersCompanyPackingPrintForm()
 		{
@@ -61,8 +64,8 @@ namespace ATSDeploySystem
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
-					string SearchString = "select StationNo,StationStyle,StationName from otherscompanypnrouting where model=@model and PN=@PN and TerminalStatus='Approved'";
-					var Searchtable = connection.Query<otherscompanypnrouting>(SearchString, new { model = SearchModel, PN = SearchPN }).ToList();
+					string SearchString = "select distinct StationNo,StationStyle,StationName from otherscompanypnrouting where model=@model and PN=@PN and TerminalStatus=@TerminalStatus";
+					var Searchtable = connection.Query<otherscompanypnrouting>(SearchString, new { model = SearchModel, PN = SearchPN, TerminalStatus= "Approved" }).ToList();
 					for (int i = 0; i < Searchtable.Count; i++)
 					{
 						cobStationNo.Items.Add(Searchtable[i].StationNo);
@@ -134,6 +137,24 @@ namespace ATSDeploySystem
 					var pnString = connection.Query<string>(ReadSqlString).FirstOrDefault() ?? "";
 					if (pnString.Contains(SearchPN))
 					{
+						string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Carton%'";
+						listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = SearchPN }).ToList();
+						if (listCartonPrintInfo.Count() == 0)
+						{
+							this.ShowErrorTip("未配置當前料號的箱子的打印機，请确认");
+							uiPanel2.Visible = false;
+							return;
+						}
+
+						sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Box%'";
+						listBoxPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = SearchPN }).ToList();
+						if (listBoxPrintInfo.Count() == 0)
+						{
+							this.ShowErrorTip("未配置當前料號的盒子的打印機，请确认");
+							uiPanel2.Visible = false;
+							return;
+						}
+
 						if (uiTabControl1.TabPages.Contains(tabPage2))
 						{
 							uiTabControl1.TabPages.Remove(tabPage2);
@@ -148,20 +169,32 @@ namespace ATSDeploySystem
 						}
 						uiRichTextBox1.AppendText("机种料号设定成功开始包装 \r\n");
 					}
-					ReadSqlString = "select WarningValueSet from warningdetailssettingtable where FormControl='CartonPn'";
-					var cartonString = connection.Query<string>(ReadSqlString).FirstOrDefault() ?? "";
-					if (cartonString.Contains(SearchPN))
+					else
 					{
-						if (uiTabControl1.TabPages.Contains(tabPage1))
+						string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Carton%'";
+						listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = SearchPN }).ToList();
+						if (listCartonPrintInfo.Count() == 0)
 						{
-							uiTabControl1.TabPages.Remove(tabPage1);
+							this.ShowErrorTip("未配置當前料號的箱子的打印機，请确认");
+							uiPanel2.Visible = false;
+							return;
 						}
-						else if (!uiTabControl1.TabPages.Contains(tabPage2))
+
+						ReadSqlString = "select WarningValueSet from warningdetailssettingtable where FormControl='CartonPn'";
+						var cartonString = connection.Query<string>(ReadSqlString).FirstOrDefault() ?? "";
+						if (cartonString.Contains(SearchPN))
 						{
-							uiTabControl1.TabPages.Remove(tabPage2);
+							if (uiTabControl1.TabPages.Contains(tabPage1))
+							{
+								uiTabControl1.TabPages.Remove(tabPage1);
+							}
+							else if (!uiTabControl1.TabPages.Contains(tabPage2))
+							{
+								uiTabControl1.TabPages.Remove(tabPage2);
+							}
+							InitPackingPanel2("Carton");
+							uiRichTextBox2.AppendText("机种料号设定成功开始包装 \r\n");
 						}
-						InitPackingPanel2("Carton");
-						uiRichTextBox2.AppendText("机种料号设定成功开始包装 \r\n");
 					}
 				}
 
@@ -482,23 +515,23 @@ namespace ATSDeploySystem
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
-					string sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InBoxQty and UseIp=@UseIp and Pn=@Pn and Model=@Model";
+					string sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InQty and UseIp=@UseIp and Pn=@Pn and Model=@Model";
 					var cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { UseIp = ToolHelper.DisplayLocalIP(), Pn = cobPn.Text.Trim(), Model = cobModel.Text.Trim() }).FirstOrDefault();
 					if (cartonidtracking != null)
 					{
 						txtCartonId2.Text = cartonidtracking.CartonID;
 						txtFullQty2.Text = cartonidtracking.FullQty.ToString();
-						labPacked2.Text = "已包装：" + cartonidtracking.InBoxQty.ToString();
-						labNoPack2.Text = "待包装：" + (cartonidtracking.FullQty - cartonidtracking.InBoxQty);
+						labPacked2.Text = "已包装：" + cartonidtracking.InQty.ToString();
+						labNoPack2.Text = "待包装：" + (cartonidtracking.FullQty - cartonidtracking.InQty);
 					}
 					else
 					{
-						sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InBoxQty and UseIp is null and Pn=@Pn and Model=@Model and Mo!='' and Mo is not null";
+						sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InQty and (UseIp is null or UseIp = '') and Pn=@Pn and Model=@Model and Mo!='' and Mo is not null";
 						cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { Pn = cobPn.Text.Trim(), Model = cobModel.Text.Trim() }).FirstOrDefault();
 						txtCartonId2.Text = cartonidtracking.CartonID;
 						txtFullQty2.Text = cartonidtracking.FullQty.ToString();
-						labPacked2.Text = "已包装：" + cartonidtracking.InBoxQty.ToString();
-						labNoPack2.Text = "待包装：" + (cartonidtracking.FullQty - cartonidtracking.InBoxQty);
+						labPacked2.Text = "已包装：" + cartonidtracking.InQty.ToString();
+						labNoPack2.Text = "待包装：" + (cartonidtracking.FullQty - cartonidtracking.InQty);
 
 						string sqlUpdate = "update otherscompanycartonidtracking set UseIp=@UseIp where No=@No";
 						connection.Execute(sqlUpdate, new { UseIp = ToolHelper.DisplayLocalIP(), No = cartonidtracking.No });
@@ -558,19 +591,32 @@ namespace ATSDeploySystem
 				}
 				ReadSqlString = "select OutCompanyCode,MO, Model,PN,StationID,StationName from otherscompanyatstestdetails where SN=@SN and TestResult='PASS' order by TestTime desc";
 				var ReadData = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(ReadSqlString, new { SN = txtSN2.Text.Trim() });
-				if (ReadData == null)
+				if (stationNo > 1)
 				{
-					uiRichTextBox2.AppendText("流程错误:包裝流程错误，请确认！！！");
-					uiRichTextBox2.BackColor = Color.Red;
-					Reset2();
-					return;
+					if (ReadData == null)
+					{
+						uiRichTextBox2.AppendText("流程错误:包裝流程错误，请确认！！！");
+						uiRichTextBox2.BackColor = Color.Red;
+						Reset2();
+						return;
+					}
+					if (stationNo != ReadData.StationID.ToInt() + 1)
+					{
+						uiRichTextBox2.AppendText("流程错误:包裝流程错误，请确认！！！");
+						uiRichTextBox2.BackColor = Color.Red;
+						Reset2();
+						return;
+					}
 				}
-				if (stationNo != ReadData.StationID.ToInt() + 1)
+				else
 				{
-					uiRichTextBox2.AppendText("流程错误:包裝流程错误，请确认！！！");
-					uiRichTextBox2.BackColor = Color.Red;
-					Reset2();
-					return;
+					if (ReadData != null && stationNo != ReadData.StationID.ToInt() + 1)
+					{
+						uiRichTextBox2.AppendText("流程错误:包裝流程错误，请确认！！！");
+						uiRichTextBox2.BackColor = Color.Red;
+						Reset2();
+						return;
+					}
 				}
 
 				ReadSqlString = "select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
@@ -594,7 +640,7 @@ namespace ATSDeploySystem
 				#endregion
 
 				#region 开始包装
-				string sqlUpdate = "update otherscompanycartonidtracking set InBoxQty=InBoxQty+1 where CartonID=@CartonID";
+				string sqlUpdate = "update otherscompanycartonidtracking set InQty=InQty+1 where CartonID=@CartonID";
 				connection.Execute(sqlUpdate, new { CartonID = cartonId });
 				if (NoPack == 1)
 				{
@@ -602,6 +648,8 @@ namespace ATSDeploySystem
 					sqlUpdate = "update otherscompanycartonidtracking set IsClosed=1 where CartonID=@CartonID";
 					connection.Execute(sqlUpdate, new { CartonID = cartonId });
 					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonId }), "update");
+
+					btnCartonPrinter2_Click(null, null);
 				}
 				else
 				{
@@ -720,10 +768,7 @@ namespace ATSDeploySystem
 					this.ShowErrorDialog2("請先選擇料號！");
 					return;
 				}
-
-				string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Carton%'";
-				var printerInfos = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = Pn }).ToList();
-				foreach (var printerInfo in printerInfos)
+				foreach (var printerInfo in listCartonPrintInfo)
 				{
 					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
 					labApp = new ApplicationClass();
@@ -789,6 +834,63 @@ namespace ATSDeploySystem
 					string sqlSearch = "select distinct BoxNo from otherscompanyatstestdetails where CartonID=@CartonID and TestResult='PASS'";
 					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { CartonID = CartonId }).ToList();
 					return string.Join(",", cartonInfo.Select(p => p.BoxNo));
+				}
+			}
+			else if (key == "[[PO_NO]]1")
+			{
+				if (string.IsNullOrEmpty(Po))
+				{
+					return "";
+				}
+				return Po;
+			}
+			else if (key == "[[QTY]]1")
+			{
+				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+				{
+					connection.Open();
+					string sqlSearch = "select * from otherscompanycartonidtracking where CartonID=@CartonID";
+					var cartonInfo = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { CartonID = CartonId }).FirstOrDefault();
+					return cartonInfo.InQty;
+				}
+			}
+			else
+			{
+				return "";
+			}
+		}
+
+		private object BindCartonPrinterValue2(string key)
+		{
+			if (key == "[[CARTONID]]1")
+			{
+				return CartonId;
+			}
+			else if (key.Contains("VPAF_SN"))
+			{
+				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+				{
+					connection.Open();
+					string sqlSearch = "select * from otherscompanyatstestdetails where CartonId=@CartonId and TestResult='PASS'";
+					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { CartonId = CartonId }).OrderBy(p => p.No).ToList();
+					if (key.Replace("[[VPAF_SN]]", "").ToInt() - 1 >= cartonInfo.Count())
+					{
+						return "";
+					}
+					else
+					{
+						return cartonInfo[key.Replace("[[VPAF_SN]]", "").ToInt() - 1].SN;
+					}
+				}
+			}
+			else if (key == "[[VPAF_SN_GROUP]]1")
+			{
+				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+				{
+					connection.Open();
+					string sqlSearch = "select distinct BoxNo from otherscompanyatstestdetails where CartonID=@CartonID and TestResult='PASS'";
+					var cartonInfo = connection.Query<otherscompanyatstestdetails>(sqlSearch, new { CartonID = CartonId }).ToList();
+					return string.Join(",", cartonInfo.Select(p => p.SN));
 				}
 			}
 			else if (key == "[[PO_NO]]1")
@@ -885,6 +987,54 @@ namespace ATSDeploySystem
 						otherscompany_printer_record printerRecord = new otherscompany_printer_record();
 						printerRecord.Id = SnowFlakeId.Instance().Next();
 						printerRecord.No = BoxId;
+						printerRecord.Num = 1;
+						printerRecord.CreateBy = Program.LoginUser;
+						printerRecord.CreateTime = DateTime.Now;
+						printerRecord.PrinterType = printerInfo.PrinterType;
+						printerRecord.PrinterTemplate = printerInfo.LabName;
+						printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
+						printerRecord.OutCompany = Program.CompanyCode;
+						connection.Execute(sqlInsert, printerRecord);
+
+						Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
+					}
+				}
+			}
+		}
+
+		private void btnCartonPrinter2_Click(object sender, EventArgs e)
+		{
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				var Pn = cobPn.SelectedItem.ToString();
+				if (Pn == null)
+				{
+					this.ShowErrorDialog2("請先選擇料號！");
+					return;
+				}
+				foreach (var printerInfo in listCartonPrintInfo)
+				{
+					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
+					labApp = new ApplicationClass();
+					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
+					labApp.Documents.Open(strDocName);
+					Document activeDocument = labApp.ActiveDocument;
+					activeDocument.Printer.SwitchTo(Printer);
+					var jsonArr = printerInfo.LabParam.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+					Dictionary<string, object> PrinterParameterDict = new Dictionary<string, object>();
+					foreach (var key in jsonArr)
+					{
+						activeDocument.Variables.FormVariables.Item(key).Value = BindCartonPrinterValue2(key).ToString();
+						PrinterParameterDict.Add(key, activeDocument.Variables.FormVariables.Item(key).Value);
+					}
+					var r = activeDocument.PrintDocument(1);
+					if (r > 0)
+					{
+						string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
+						otherscompany_printer_record printerRecord = new otherscompany_printer_record();
+						printerRecord.Id = SnowFlakeId.Instance().Next();
+						printerRecord.No = CartonId;
 						printerRecord.Num = 1;
 						printerRecord.CreateBy = Program.LoginUser;
 						printerRecord.CreateTime = DateTime.Now;

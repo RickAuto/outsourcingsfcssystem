@@ -210,9 +210,16 @@ namespace ATSDeploySystem
                 string sqlSetting = "select * from warningdetailssettingtable where FormControl='BoxPn'";
 				var itemBoxPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
                 string[] boxPnArr = new string[] { };
-				if (itemBoxPn != null)
+				string[] cartonPnArr = new string[] { };
+                if (boxPnArr.Count() > 0)
                 {
                     boxPnArr = itemBoxPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                }
+                else
+                {
+                    sqlSetting = "select * from warningdetailssettingtable where FormControl='CartonPn'";
+                    var itemCartonPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
+                    cartonPnArr = itemCartonPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                 }
 				string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
                 var Searchtable =  TempConn.Query<pnroutingdetails>(SerchString).ToList();
@@ -239,12 +246,74 @@ namespace ATSDeploySystem
                     }
 					List<otherscompanycartonidtracking> allCartonidtracking = new List<otherscompanycartonidtracking>();
 					List<otherscompany_cartonbox> allCartonbox = new List<otherscompany_cartonbox>();
-					if (boxPnArr.Contains(UpdatePN))
-					{
+                    if (boxPnArr.Contains(UpdatePN))
+                    {
                         SFCSService.CSFCSService service = new SFCSService.CSFCSService();
+                        var data = service.TxGetPackingLoadInfoInq(new SFCSService.CTGetPackingLoadInfoReqInParm
+                        {
+                            Spn = woString.Substring(0, 4),
+                            ReqCode = new SFCSService.ReqCode()
+                            {
+                                AppName = "ATS",
+                                LangType = SFCSService.LangType.zh_Hant,
+                                UserID = "TE",
+                                UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
+                            }
+                        });
+                        var packingStandard = data.PackingStandardInfo;
+                        int fullQty = packingStandard.PerCartonQty.Value;
+                        int fullBoxQty = packingStandard.PerBoxQty.Value;
+                        if (fullBoxQty == 0)
+                        {
+                            fullBoxQty = 2;
+                        }
+                        var cartonQty = Math.Ceiling(woLot / fullQty);
+                        var boxQty = Math.Ceiling((decimal)fullQty / (decimal)fullBoxQty);
+                        TempConn.Execute(sqlDelete1, new { Mo = SearchMO });
+                        TempConn.Execute(sqlDelete2, new { Mo = SearchMO });
+                        for (int i = 0; i < cartonQty; i++)
+                        {
+                            otherscompanycartonidtracking cartonidtracking = new otherscompanycartonidtracking();
+                            cartonidtracking.No = SnowFlakeId.Instance().Next();
+                            cartonidtracking.CartonID = GetNewCarton(woString);
+                            cartonidtracking.Model = UpdateModel;
+                            cartonidtracking.PN = UpdatePN;
+                            cartonidtracking.FullQty = fullBoxQty * (int)boxQty;
+                            cartonidtracking.InBoxQty = 0;
+                            cartonidtracking.FullBoxQty = (int)boxQty;
+                            cartonidtracking.InQty = 0;
+                            cartonidtracking.SN1Checked = 0;
+                            cartonidtracking.SN2Checked = 0;
+                            cartonidtracking.IsSync = false;
+                            cartonidtracking.OutCompany = OutdoorCompanyCode;
+                            cartonidtracking.Mo = SearchMO;
+                            cartonidtracking.CreateDate = DateTime.Now;
+                            TempConn.Execute(sqlInsert1, cartonidtracking);
+                            List<otherscompany_cartonbox> cartonboxList = new List<otherscompany_cartonbox>();
+                            for (int j = 0; j < boxQty; j++)
+                            {
+                                otherscompany_cartonbox cartonbox = new otherscompany_cartonbox();
+                                cartonbox.Id = SnowFlakeId.Instance().Next();
+                                cartonbox.CartonId = cartonidtracking.CartonID;
+                                cartonbox.BoxNo = GetNewBox(woString);
+                                cartonbox.CreateDate = DateTime.Now;
+                                cartonbox.FullQty = fullBoxQty;
+                                cartonbox.InBoxQty = 0;
+                                cartonbox.OutCompany = OutdoorCompanyCode;
+                                cartonbox.Mo = SearchMO;
+                                cartonboxList.Add(cartonbox);
+                            }
+                            TempConn.Execute(sqlInsert2, cartonboxList);
+                            allCartonidtracking.Add(cartonidtracking);
+                            allCartonbox.AddRange(cartonboxList);
+                        }
+                    }
+                    else if (cartonPnArr.Contains(UpdatePN))
+                    {
+						SFCSService.CSFCSService service = new SFCSService.CSFCSService();
 						var data = service.TxGetPackingLoadInfoInq(new SFCSService.CTGetPackingLoadInfoReqInParm
 						{
-							Spn = woString.Substring(0,4),
+							Spn = woString.Substring(0, 4),
 							ReqCode = new SFCSService.ReqCode()
 							{
 								AppName = "ATS",
@@ -253,17 +322,16 @@ namespace ATSDeploySystem
 								UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
 							}
 						});
-                        var packingStandard = data.PackingStandardInfo;
+						var packingStandard = data.PackingStandardInfo;
 						int fullQty = packingStandard.PerCartonQty.Value;
-                        int fullBoxQty = packingStandard.PerBoxQty.Value;
-                        if (fullBoxQty == 0)
-                        {
-                            fullBoxQty = 2;
-						}
+						int fullBoxQty = packingStandard.PerBoxQty.Value;
 						var cartonQty = Math.Ceiling(woLot / fullQty);
-						var boxQty = Math.Ceiling((decimal)fullQty / (decimal)fullBoxQty);
+                        decimal boxQty = 0;
+						if (fullBoxQty> 0)
+                        {
+							boxQty = Math.Ceiling((decimal)fullQty / (decimal)fullBoxQty);
+						}
 						TempConn.Execute(sqlDelete1, new { Mo = SearchMO });
-						TempConn.Execute(sqlDelete2, new { Mo = SearchMO });
 						for (int i = 0; i < cartonQty; i++)
 						{
 							otherscompanycartonidtracking cartonidtracking = new otherscompanycartonidtracking();
@@ -271,9 +339,9 @@ namespace ATSDeploySystem
 							cartonidtracking.CartonID = GetNewCarton(woString);
 							cartonidtracking.Model = UpdateModel;
 							cartonidtracking.PN = UpdatePN;
-                            cartonidtracking.FullQty = fullBoxQty * (int)boxQty;
+                            cartonidtracking.FullQty = fullQty;
 							cartonidtracking.InBoxQty = 0;
-                            cartonidtracking.FullBoxQty = (int)boxQty;
+							cartonidtracking.FullBoxQty = 0;
 							cartonidtracking.InQty = 0;
 							cartonidtracking.SN1Checked = 0;
 							cartonidtracking.SN2Checked = 0;
@@ -282,23 +350,7 @@ namespace ATSDeploySystem
 							cartonidtracking.Mo = SearchMO;
 							cartonidtracking.CreateDate = DateTime.Now;
 							TempConn.Execute(sqlInsert1, cartonidtracking);
-							List<otherscompany_cartonbox> cartonboxList = new List<otherscompany_cartonbox>();
-							for (int j = 0; j < boxQty; j++)
-							{
-								otherscompany_cartonbox cartonbox = new otherscompany_cartonbox();
-								cartonbox.Id = SnowFlakeId.Instance().Next();
-								cartonbox.CartonId = cartonidtracking.CartonID;
-								cartonbox.BoxNo = GetNewBox(woString);
-								cartonbox.CreateDate = DateTime.Now;
-								cartonbox.FullQty = fullBoxQty;
-								cartonbox.InBoxQty = 0;
-								cartonbox.OutCompany = OutdoorCompanyCode;
-                                cartonbox.Mo = SearchMO;
-								cartonboxList.Add(cartonbox);
-							}
-							TempConn.Execute(sqlInsert2, cartonboxList);
 							allCartonidtracking.Add(cartonidtracking);
-							allCartonbox.AddRange(cartonboxList);
 						}
 					}
                     using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
@@ -321,8 +373,10 @@ namespace ATSDeploySystem
                             }
                             connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
 
+                            connection.Execute(sqlDelete1, new { Mo = SearchMO }, tran);
+							connection.Execute(sqlDelete2, new { Mo = SearchMO }, tran);
 
-                            for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
+							for (int i = 0; i < dg_PPIDDetails.Rows.Count; i++)
                             {
                                 otherscompanysfcssorting otherscompanysfcssorting = new otherscompanysfcssorting();
                                 otherscompanysfcssorting.No = SnowFlakeId.Instance().Next();
@@ -351,13 +405,17 @@ namespace ATSDeploySystem
                                     this.SetWaitFormDescription("工單正在上傳中,請稍後...100%");
                                 }
 							}
-							//網絡延遲會卡
-							//connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings, tran);
-                            if (allCartonidtracking.Count > 0)
+                            //網絡延遲會卡
+                            //connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings, tran);
+                            if (allCartonbox.Count > 0)
                             {
                                 connection.Execute(sqlInsert1, allCartonidtracking, tran);
                                 connection.Execute(sqlInsert2, allCartonbox, tran);
                             }
+                            else if (allCartonidtracking.Count > 0) 
+                            {
+								connection.Execute(sqlInsert1, allCartonidtracking, tran);
+							}
                             tran.Commit();
                         }
                         catch (Exception ex)
