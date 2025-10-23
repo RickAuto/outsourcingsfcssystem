@@ -339,7 +339,7 @@
 			this.tabPage2.Controls.Add(this.uiLabel2);
 			this.tabPage2.Location = new System.Drawing.Point(0, 40);
 			this.tabPage2.Name = "tabPage2";
-			this.tabPage2.Size = new System.Drawing.Size(845, 375);
+			this.tabPage2.Size = new System.Drawing.Size(200, 60);
 			this.tabPage2.TabIndex = 1;
 			this.tabPage2.Text = "打印機維護";
 			this.tabPage2.UseVisualStyleBackColor = true;
@@ -731,14 +731,14 @@
 			// 
 			this.txtLabParam.Cursor = System.Windows.Forms.Cursors.IBeam;
 			this.txtLabParam.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-			this.txtLabParam.Location = new System.Drawing.Point(127, 88);
+			this.txtLabParam.Location = new System.Drawing.Point(340, 37);
 			this.txtLabParam.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.txtLabParam.MinimumSize = new System.Drawing.Size(1, 16);
 			this.txtLabParam.Name = "txtLabParam";
 			this.txtLabParam.Padding = new System.Windows.Forms.Padding(5);
 			this.txtLabParam.ShowButton = true;
 			this.txtLabParam.ShowText = false;
-			this.txtLabParam.Size = new System.Drawing.Size(397, 29);
+			this.txtLabParam.Size = new System.Drawing.Size(444, 29);
 			this.txtLabParam.TabIndex = 53;
 			this.txtLabParam.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.txtLabParam.Watermark = "";
@@ -748,7 +748,7 @@
 			// 
 			this.uiLabel7.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.uiLabel7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			this.uiLabel7.Location = new System.Drawing.Point(34, 94);
+			this.uiLabel7.Location = new System.Drawing.Point(243, 37);
 			this.uiLabel7.Name = "uiLabel7";
 			this.uiLabel7.Size = new System.Drawing.Size(100, 23);
 			this.uiLabel7.TabIndex = 6;
@@ -766,12 +766,12 @@
             "CartonPrinter2",
             "BoxPrinter"});
 			this.cobPrinterType3.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-			this.cobPrinterType3.Location = new System.Drawing.Point(634, 37);
+			this.cobPrinterType3.Location = new System.Drawing.Point(340, 82);
 			this.cobPrinterType3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.cobPrinterType3.MinimumSize = new System.Drawing.Size(63, 0);
 			this.cobPrinterType3.Name = "cobPrinterType3";
 			this.cobPrinterType3.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
-			this.cobPrinterType3.Size = new System.Drawing.Size(150, 29);
+			this.cobPrinterType3.Size = new System.Drawing.Size(180, 29);
 			this.cobPrinterType3.SymbolSize = 24;
 			this.cobPrinterType3.TabIndex = 5;
 			this.cobPrinterType3.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
@@ -781,7 +781,7 @@
 			// 
 			this.uiLabel6.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.uiLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			this.uiLabel6.Location = new System.Drawing.Point(546, 40);
+			this.uiLabel6.Location = new System.Drawing.Point(243, 82);
 			this.uiLabel6.Name = "uiLabel6";
 			this.uiLabel6.Size = new System.Drawing.Size(100, 23);
 			this.uiLabel6.TabIndex = 4;
@@ -791,7 +791,7 @@
 			// 
 			this.txtLabName.Cursor = System.Windows.Forms.Cursors.IBeam;
 			this.txtLabName.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.txtLabName.Location = new System.Drawing.Point(374, 37);
+			this.txtLabName.Location = new System.Drawing.Point(86, 82);
 			this.txtLabName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.txtLabName.MinimumSize = new System.Drawing.Size(1, 16);
 			this.txtLabName.Name = "txtLabName";
@@ -806,9 +806,9 @@
 			// 
 			this.uiLabel5.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.uiLabel5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-			this.uiLabel5.Location = new System.Drawing.Point(277, 37);
+			this.uiLabel5.Location = new System.Drawing.Point(3, 88);
 			this.uiLabel5.Name = "uiLabel5";
-			this.uiLabel5.Size = new System.Drawing.Size(100, 23);
+			this.uiLabel5.Size = new System.Drawing.Size(91, 23);
 			this.uiLabel5.TabIndex = 2;
 			this.uiLabel5.Text = "模板名稱：";
 			this.uiLabel5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;

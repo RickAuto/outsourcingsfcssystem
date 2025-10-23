@@ -228,14 +228,21 @@ namespace ATSDeploySystem
                     MessageBox.Show("查询无此料号信息，请联系IE确认Routing是否建立", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
-                if (dg_PPIDDetails.Rows.Count != UpdateMOQty)
+                SerchString = "select * from otherscompany_printer_setting where PN=@PN";
+				var listSetting= TempConn.Query<otherscompany_printer_setting>(SerchString,new { PN= UpdatePN }).ToList();
+                if (listSetting.Count() == 0)
+                {
+					MessageBox.Show("查询无此料号的打印資料沒有維護，請檢查", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					return;
+				}
+
+				if (dg_PPIDDetails.Rows.Count != UpdateMOQty)
                 {
                     MessageBox.Show("当前查询工单PPID与工单数量不相等，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 else
                 {
-					this.ShowWaitForm("工單數據開始準備上傳");
 					warningdetailssettingtable dbSetting = null;
 					List<otherscompanysfcssorting> otherscompanysfcssortings = new List<otherscompanysfcssorting>();
 					string UpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
@@ -246,6 +253,18 @@ namespace ATSDeploySystem
                     }
 					List<otherscompanycartonidtracking> allCartonidtracking = new List<otherscompanycartonidtracking>();
 					List<otherscompany_cartonbox> allCartonbox = new List<otherscompany_cartonbox>();
+                    if(!boxPnArr.Contains(UpdatePN) && !cartonPnArr.Contains(UpdatePN))
+                    {
+						if (this.ShowAskDialog2("當前包裝將執行默認包裝（包裝廠牌將在廠內列印好）", true))
+						{
+
+						}
+                        else
+                        {
+                            this.ShowInfoDialog2("取消上傳成功!");
+                            return;
+                        }
+					}
                     if (boxPnArr.Contains(UpdatePN))
                     {
                         SFCSService.CSFCSService service = new SFCSService.CSFCSService();
@@ -353,7 +372,8 @@ namespace ATSDeploySystem
 							allCartonidtracking.Add(cartonidtracking);
 						}
 					}
-                    using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
+					this.ShowWaitForm("工單數據開始準備上傳");
+					using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
                     {
                         connection.Open();
                         var tran = connection.BeginTransaction();
@@ -620,7 +640,7 @@ namespace ATSDeploySystem
 				ReqCode = new SFCSService.ReqCode()
 				{
 					AppName = "ATS",
-					LangType = SFCSService.LangType.zh_Hant,
+					LangType = Program.langType,
 					UserID = "TE",
 					UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
 				}
@@ -641,7 +661,7 @@ namespace ATSDeploySystem
 				ReqCode = new SFCSService.ReqCode()
 				{
 					AppName = "ATS",
-					LangType = SFCSService.LangType.zh_Hant,
+					LangType = Program.langType,
 					UserID = "TE",
 					UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
 				}

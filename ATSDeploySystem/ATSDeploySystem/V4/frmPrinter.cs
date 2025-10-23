@@ -178,6 +178,16 @@ namespace ATSDeploySystem.V4
 					Variables.Add(varName);
 				}
 				txtLabParam.Text = string.Join(",", Variables);
+				txtLabName.Text=Path.GetFileName(fileName);
+
+				var selectedItems = cbgOutCompany.SelectedItems;
+				string msg = string.Empty;
+				foreach (var item in selectedItems)
+				{
+					var oneItem = listFtpSetting.Find(x => x.WarningItem == item.ToString());
+					FtpHelper ftp = new FtpHelper(oneItem.WarningValueSet, @"Program/Client/Lab", Program.FTPLoginUser, Program.FTPLoginPasswd);
+					ftp.Upload(fileName);
+				}
 			}
 		}
 
@@ -241,6 +251,10 @@ namespace ATSDeploySystem.V4
 						printerSetting.PrinterType = cobPrinterType3.Text;
 						printerSetting.CreateBy = Program.LoginUser;
 						printerSetting.CreateTime = System.DateTime.Now;
+
+						string sqlUpdate = "update otherscompany_printer_setting set Status='N' where Pn=@Pn and Status='Y'";
+						connection.Execute(sqlUpdate, new { Pn = cobPn.Text });
+
 						connection.Execute(sqlInsert, printerSetting);
 					}
 				}

@@ -126,7 +126,19 @@ namespace ATSDeploySystem.V4
 
 		private void btnEdit_Click(object sender, EventArgs e)
 		{
-			this.ShowWarningTip("不支持編輯，你可以刪除該數據，重新添加");
+			var selectedItems = uiCbkG.SelectedItems;
+			foreach (var setting in listsettings.FindAll(p=> selectedItems.Contains(p.WarningItem)))
+			{
+				using (var connection = new MySqlConnection(setting.WarningValueSet))
+				{
+					connection.Open();
+					string sql = $"update warningdetailssettingtable set FormControl=@FormControl,WarningItem=@WarningItem,WarningValueSet=@WarningValueSet where NO=@NO";
+					var rowsAffected = connection.Execute(sql,new { FormControl =txtFormControl.Text.Trim(), WarningItem =txtWarningItem.Text.Trim(), WarningValueSet =txtWarningValueSet.Text.Trim(), NO =txtId.Text.Trim()});
+					Reset();
+					this.ShowSuccessTip("編輯成功");
+					RefreshDataGrid();
+				}
+			}
 		}
 
 		private void uiButton1_Click(object sender, EventArgs e)
@@ -135,23 +147,15 @@ namespace ATSDeploySystem.V4
 
 			if (this.ShowAskDialog("确认删除", "确定要删除这个數據吗？"))
 			{
+				var selectedItems = uiCbkG.SelectedItems;
 				var selectedData = (warningdetailssettingtable)uiDataGridView1.CurrentRow.DataBoundItem;
-				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-				{
-					connection.Open();
-					var sql = $"delete from warningdetailssettingtable where NO='{selectedData.NO}'";
-					var rowsAffected = connection.Execute(sql);
-					connection.Close();
-				}
-				foreach (var setting in listsettings)
+				foreach (var setting in listsettings.FindAll(p => selectedItems.Contains(p.WarningItem)))
 				{
 					using (var connection = new MySqlConnection(setting.WarningValueSet))
 					{
 						connection.Open();
 						string sql = $"delete from warningdetailssettingtable where NO='{selectedData.NO}'";
 						var rowsAffected = connection.Execute(sql);
-						connection.Close();
-						connection.Dispose();
 					}
 				}
 				Reset();
@@ -167,22 +171,6 @@ namespace ATSDeploySystem.V4
 			txtFormControl.Text = "";
 			txtWarningItem.Text = "";
 			txtWarningValueSet.Text = "";
-		}
-
-		private void UserManager_Load(object sender, EventArgs e)
-		{
-			this.Text = "設置資料(" + outCompany + ")";
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-			{
-				string sql = "select * from warningdetailssettingtable where FormControl='DbConnection'";
-				listsettings = connection.Query<warningdetailssettingtable>(sql).ToList();
-
-			    sql = "select WarningValueSet from warningdetailssettingtable where FormControl='LoginForm' and WarningItem='OutCompany'";
-				var outCompanyString = connection.Query<string>(sql).FirstOrDefault();
-
-				uiCbkG.Items.AddRange(outCompanyString.Split(','));
-			}
-
 		}
 
 		private void uiButton2_Click(object sender, EventArgs e)
@@ -221,6 +209,45 @@ namespace ATSDeploySystem.V4
 			}
 
 
+		}
+
+		private void uiDataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+		{
+			if (uiDataGridView1.CurrentRow == null) return;
+			var selectedData = (warningdetailssettingtable)uiDataGridView1.CurrentRow.DataBoundItem;
+
+			txtId.Text = selectedData.NO.ToString();
+			txtFormControl.Text = selectedData.FormControl;
+			txtWarningItem.Text = selectedData.WarningItem;
+			txtWarningValueSet.Text = selectedData.WarningValueSet;
+		}
+
+		private void uiCbkG_ValueChanged(object sender, CheckBoxGroupEventArgs e)
+		{
+			var selectedItems = uiCbkG.SelectedItems;
+			if (!selectedItems.Contains("NYC"))
+			{
+				this.ShowErrorTip("NYC選項不能取消！");
+				var arr = e.SelectedIndexes.ToList();
+				arr.Add(e.Index);
+				uiCbkG.SelectedIndexes = arr;
+			}
+		}
+
+		private void frmSetting_Load(object sender, EventArgs e)
+		{
+			this.Text = "設置資料(" + outCompany + ")";
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				string sql = "select * from warningdetailssettingtable where FormControl='DbConnection'";
+				listsettings = connection.Query<warningdetailssettingtable>(sql).ToList();
+
+				sql = "select WarningValueSet from warningdetailssettingtable where FormControl='LoginForm' and WarningItem='OutCompany'";
+				var outCompanyString = connection.Query<string>(sql).FirstOrDefault();
+
+				uiCbkG.Items.AddRange(outCompanyString.Split(','));
+				uiCbkG.SelectAll();
+			}
 		}
 	}
 }

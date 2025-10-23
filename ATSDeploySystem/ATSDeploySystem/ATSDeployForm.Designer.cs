@@ -31,6 +31,7 @@
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ATSDeployForm));
 			this.tabControl1 = new System.Windows.Forms.TabControl();
 			this.自动部署 = new System.Windows.Forms.TabPage();
+			this.uiPanel1 = new Sunny.UI.UIPanel();
 			this.btnSync = new Sunny.UI.UIButton();
 			this.button4 = new System.Windows.Forms.Button();
 			this.button3 = new System.Windows.Forms.Button();
@@ -75,7 +76,7 @@
 			this.button6 = new System.Windows.Forms.Button();
 			this.label9 = new System.Windows.Forms.Label();
 			this.txt_Name = new System.Windows.Forms.TextBox();
-			this.uiPanel1 = new Sunny.UI.UIPanel();
+			this.cobOutCompany = new Sunny.UI.UIComboBox();
 			this.tabControl1.SuspendLayout();
 			this.自动部署.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dg_StationShow)).BeginInit();
@@ -101,6 +102,7 @@
 			// 自动部署
 			// 
 			this.自动部署.BackColor = System.Drawing.SystemColors.Control;
+			this.自动部署.Controls.Add(this.cobOutCompany);
 			this.自动部署.Controls.Add(this.uiPanel1);
 			this.自动部署.Controls.Add(this.btnSync);
 			this.自动部署.Controls.Add(this.button4);
@@ -125,11 +127,24 @@
 			this.自动部署.TabIndex = 0;
 			this.自动部署.Text = "自动部署";
 			// 
+			// uiPanel1
+			// 
+			this.uiPanel1.AutoSize = true;
+			this.uiPanel1.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.uiPanel1.Location = new System.Drawing.Point(143, 208);
+			this.uiPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.uiPanel1.MinimumSize = new System.Drawing.Size(1, 1);
+			this.uiPanel1.Name = "uiPanel1";
+			this.uiPanel1.Size = new System.Drawing.Size(724, 91);
+			this.uiPanel1.TabIndex = 16;
+			this.uiPanel1.Text = null;
+			this.uiPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+			// 
 			// btnSync
 			// 
 			this.btnSync.Cursor = System.Windows.Forms.Cursors.Hand;
 			this.btnSync.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.btnSync.Location = new System.Drawing.Point(24, 238);
+			this.btnSync.Location = new System.Drawing.Point(24, 205);
 			this.btnSync.MinimumSize = new System.Drawing.Size(1, 1);
 			this.btnSync.Name = "btnSync";
 			this.btnSync.Size = new System.Drawing.Size(100, 35);
@@ -578,16 +593,23 @@
 			this.txt_Name.Size = new System.Drawing.Size(154, 30);
 			this.txt_Name.TabIndex = 101;
 			// 
-			// uiPanel1
+			// cobOutCompany
 			// 
-			this.uiPanel1.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.uiPanel1.Location = new System.Drawing.Point(143, 205);
-			this.uiPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.uiPanel1.MinimumSize = new System.Drawing.Size(1, 1);
-			this.uiPanel1.Name = "uiPanel1";
-			this.uiPanel1.Size = new System.Drawing.Size(724, 96);
-			this.uiPanel1.TabIndex = 16;
-			this.uiPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+			this.cobOutCompany.DataSource = null;
+			this.cobOutCompany.FillColor = System.Drawing.Color.White;
+			this.cobOutCompany.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.cobOutCompany.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+			this.cobOutCompany.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+			this.cobOutCompany.Location = new System.Drawing.Point(24, 248);
+			this.cobOutCompany.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.cobOutCompany.MinimumSize = new System.Drawing.Size(63, 0);
+			this.cobOutCompany.Name = "cobOutCompany";
+			this.cobOutCompany.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+			this.cobOutCompany.Size = new System.Drawing.Size(100, 29);
+			this.cobOutCompany.SymbolSize = 24;
+			this.cobOutCompany.TabIndex = 0;
+			this.cobOutCompany.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.cobOutCompany.Watermark = "";
 			// 
 			// ATSDeployForm
 			// 
@@ -661,6 +683,7 @@
         private System.Windows.Forms.Panel panel1;
 		private Sunny.UI.UIButton btnSync;
 		private Sunny.UI.UIPanel uiPanel1;
+		private Sunny.UI.UIComboBox cobOutCompany;
 	}
 }
 

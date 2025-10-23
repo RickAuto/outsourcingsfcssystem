@@ -1,4 +1,5 @@
-﻿using Dapper;
+﻿using ATSDeploySystem.SFCSService;
+using Dapper;
 using MySql.Data.MySqlClient;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
 using Sunny.UI;
@@ -26,7 +27,6 @@ namespace ATSDeploySystem
 
         public static string LoginUser = "";
 		public static string Permission = "";
-		public static bool IsWaiBao = false;
         public static long workId = 0;
 
         public static string SettingIni = "D:\\SFCSSortingSystemIni\\Setting.ini";
@@ -40,6 +40,7 @@ namespace ATSDeploySystem
 		public static string DatabaseName = "otherscompanyatsdeploy";
         public static string Area = "KS";
         public static string UserForm = string.Empty;
+        public static LangType langType = LangType.zh_Hant;
 
 		/// <summary>
 		/// 應用程式的主要進入點。
@@ -57,7 +58,9 @@ namespace ATSDeploySystem
 				Properties.Settings.Default["ATSDeploySystem_SFCSService_CSFCSService"] = "http://v2haproxy_vip.wneweb.com.tw:9999/Services/SFCSService.svc/SFCS";
 				Properties.Settings.Default["ATSDeploySystem_SpnService_SPN"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/SPN.asmx";
 				Properties.Settings.Default.Save();
-            }
+                langType = LangType.vi;
+
+			}
 			//初始化所有SQL表格信息
 			SQLTableList.SQLTableUserPermission = "UserPermission";
             SQLTableList.TableVersionCheck = "versioncheck";
@@ -74,7 +77,6 @@ namespace ATSDeploySystem
             //廠內 讀取app.config文件
             if (SafeMonitorBaseBLL.TestConnection(Program.ServerName, 3306, 1000)) 
             {
-				IsWaiBao = false;
 				ExternalLogin externalLogin = new ExternalLogin();
                 externalLogin.ShowDialog();
                 if (externalLogin.DialogResult == DialogResult.OK)
@@ -88,7 +90,6 @@ namespace ATSDeploySystem
             }
 			else  //是外包商 讀取Setting文件
 			{
-                IsWaiBao = true;
                 SafeMonitorBaseBLL.InitConfig();  //從配置文件中初始化參數
                 ExternalLogin externalLogin = new ExternalLogin();
                 externalLogin.ShowDialog();
@@ -120,6 +121,24 @@ namespace ATSDeploySystem
                 string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
                 connection.Execute(todoSql, todo);
             }
+		}
+
+		public static void InsertErrorLog(string Keyword, string Control, string ErrorMsg)
+		{
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+			{
+				connection.Open();
+				//sys_task_todo todo = new sys_task_todo();
+				//todo.Id = SnowFlakeId.Instance().Next();
+				//todo.SqlText = Sql;
+				//todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(SqlParm);
+				//todo.Type = Type;
+				//todo.OutCompany = Program.CompanyCode;
+				//todo.CreateBy = Program.LoginUser;
+				//todo.CreateTime = DateTime.Now;
+				//string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+				//connection.Execute(todoSql, todo);
+			}
 		}
 	}
 }

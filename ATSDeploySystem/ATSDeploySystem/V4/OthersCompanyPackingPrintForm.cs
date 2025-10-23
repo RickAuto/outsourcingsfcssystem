@@ -784,24 +784,25 @@ namespace ATSDeploySystem
 						activeDocument.Variables.FormVariables.Item(key).Value = BindCartonPrinterValue(key).ToString();
 						PrinterParameterDict.Add(key, activeDocument.Variables.FormVariables.Item(key).Value);
 					}
-					var r = activeDocument.PrintDocument(1);
-					if (r > 0)
-					{
-						string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
-						otherscompany_printer_record printerRecord = new otherscompany_printer_record();
-						printerRecord.Id = SnowFlakeId.Instance().Next();
-						printerRecord.No = CartonId;
-						printerRecord.Num = 1;
-						printerRecord.CreateBy = Program.LoginUser;
-						printerRecord.CreateTime = DateTime.Now;
-						printerRecord.PrinterType = printerInfo.PrinterType;
-						printerRecord.PrinterTemplate = printerInfo.LabName;
-						printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
-						printerRecord.OutCompany = Program.CompanyCode;
-						connection.Execute(sqlInsert, printerRecord);
+					#region 打印記錄
+					string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
+					otherscompany_printer_record printerRecord = new otherscompany_printer_record();
+					printerRecord.Id = SnowFlakeId.Instance().Next();
+					printerRecord.No = CartonId;
+					printerRecord.Num = 1;
+					printerRecord.CreateBy = Program.LoginUser;
+					printerRecord.CreateTime = DateTime.Now;
+					printerRecord.PrinterType = printerInfo.PrinterType;
+					printerRecord.PrinterTemplate = printerInfo.LabName;
+					printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
+					printerRecord.OutCompany = Program.CompanyCode;
+					connection.Execute(sqlInsert, printerRecord);
 
-						Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
-					}
+					Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
+					#endregion
+
+
+					var r = activeDocument.PrintDocument(1);
 				}
 			}
 		}
@@ -980,24 +981,23 @@ namespace ATSDeploySystem
 						activeDocument.Variables.FormVariables.Item(key).Value = BindBoxPrinterValue(key).ToString();
 						PrinterParameterDict.Add(key, activeDocument.Variables.FormVariables.Item(key).Value);
 					}
-					var r = activeDocument.PrintDocument(1);
-					if (r > 0)
-					{
-						string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
-						otherscompany_printer_record printerRecord = new otherscompany_printer_record();
-						printerRecord.Id = SnowFlakeId.Instance().Next();
-						printerRecord.No = BoxId;
-						printerRecord.Num = 1;
-						printerRecord.CreateBy = Program.LoginUser;
-						printerRecord.CreateTime = DateTime.Now;
-						printerRecord.PrinterType = printerInfo.PrinterType;
-						printerRecord.PrinterTemplate = printerInfo.LabName;
-						printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
-						printerRecord.OutCompany = Program.CompanyCode;
-						connection.Execute(sqlInsert, printerRecord);
+					#region 打印記錄
+					string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
+					otherscompany_printer_record printerRecord = new otherscompany_printer_record();
+					printerRecord.Id = SnowFlakeId.Instance().Next();
+					printerRecord.No = BoxId;
+					printerRecord.Num = 1;
+					printerRecord.CreateBy = Program.LoginUser;
+					printerRecord.CreateTime = DateTime.Now;
+					printerRecord.PrinterType = printerInfo.PrinterType;
+					printerRecord.PrinterTemplate = printerInfo.LabName;
+					printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
+					printerRecord.OutCompany = Program.CompanyCode;
+					connection.Execute(sqlInsert, printerRecord);
 
-						Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
-					}
+					Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
+					#endregion
+					var r = activeDocument.PrintDocument(1);
 				}
 			}
 		}
@@ -1013,7 +1013,7 @@ namespace ATSDeploySystem
 					return;
 				}
 				foreach (var printerInfo in listCartonPrintInfo)
-				{
+				{									
 					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
 					labApp = new ApplicationClass();
 					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
@@ -1028,24 +1028,24 @@ namespace ATSDeploySystem
 						activeDocument.Variables.FormVariables.Item(key).Value = BindCartonPrinterValue2(key).ToString();
 						PrinterParameterDict.Add(key, activeDocument.Variables.FormVariables.Item(key).Value);
 					}
-					var r = activeDocument.PrintDocument(1);
-					if (r > 0)
-					{
-						string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
-						otherscompany_printer_record printerRecord = new otherscompany_printer_record();
-						printerRecord.Id = SnowFlakeId.Instance().Next();
-						printerRecord.No = CartonId;
-						printerRecord.Num = 1;
-						printerRecord.CreateBy = Program.LoginUser;
-						printerRecord.CreateTime = DateTime.Now;
-						printerRecord.PrinterType = printerInfo.PrinterType;
-						printerRecord.PrinterTemplate = printerInfo.LabName;
-						printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
-						printerRecord.OutCompany = Program.CompanyCode;
-						connection.Execute(sqlInsert, printerRecord);
 
-						Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
-					}
+					#region 打印記錄
+					string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
+					otherscompany_printer_record printerRecord = new otherscompany_printer_record();
+					printerRecord.Id = SnowFlakeId.Instance().Next();
+					printerRecord.No = CartonId;
+					printerRecord.Num = 1;
+					printerRecord.CreateBy = Program.LoginUser;
+					printerRecord.CreateTime = DateTime.Now;
+					printerRecord.PrinterType = printerInfo.PrinterType;
+					printerRecord.PrinterTemplate = printerInfo.LabName;
+					printerRecord.PrinterParameter = Newtonsoft.Json.JsonConvert.SerializeObject(PrinterParameterDict);
+					printerRecord.OutCompany = Program.CompanyCode;
+					connection.Execute(sqlInsert, printerRecord);
+					Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
+					#endregion
+
+					var r = activeDocument.PrintDocument(1);
 				}
 			}
 		}

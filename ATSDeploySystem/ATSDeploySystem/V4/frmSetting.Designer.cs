@@ -42,8 +42,9 @@
 			this.btnEdit = new Sunny.UI.UIButton();
 			this.btnAdd = new Sunny.UI.UIButton();
 			this.uiPanel2 = new Sunny.UI.UIPanel();
-			this.uiCbkG = new Sunny.UI.UICheckBoxGroup();
 			this.txtSearch = new Sunny.UI.UIButton();
+			this.txtId = new Sunny.UI.UITextBox();
+			this.uiCbkG = new Sunny.UI.UICheckBoxGroup();
 			this.txtWarningValueSet = new Sunny.UI.UITextBox();
 			this.uiLabel3 = new Sunny.UI.UILabel();
 			this.txtWarningItem = new Sunny.UI.UITextBox();
@@ -74,7 +75,7 @@
 			this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 56F));
 			this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			this.uiTableLayoutPanel1.Size = new System.Drawing.Size(439, 516);
+			this.uiTableLayoutPanel1.Size = new System.Drawing.Size(523, 516);
 			this.uiTableLayoutPanel1.TabIndex = 0;
 			this.uiTableLayoutPanel1.TagString = null;
 			// 
@@ -125,9 +126,10 @@
 			this.uiDataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle5;
 			this.uiDataGridView1.RowTemplate.Height = 24;
 			this.uiDataGridView1.SelectedIndex = -1;
-			this.uiDataGridView1.Size = new System.Drawing.Size(433, 217);
+			this.uiDataGridView1.Size = new System.Drawing.Size(517, 217);
 			this.uiDataGridView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
 			this.uiDataGridView1.TabIndex = 0;
+			this.uiDataGridView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.uiDataGridView1_CellDoubleClick);
 			// 
 			// uiPanel1
 			// 
@@ -141,7 +143,7 @@
 			this.uiPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.uiPanel1.MinimumSize = new System.Drawing.Size(1, 1);
 			this.uiPanel1.Name = "uiPanel1";
-			this.uiPanel1.Size = new System.Drawing.Size(431, 46);
+			this.uiPanel1.Size = new System.Drawing.Size(515, 46);
 			this.uiPanel1.TabIndex = 1;
 			this.uiPanel1.Text = null;
 			this.uiPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -235,8 +237,9 @@
 			// 
 			// uiPanel2
 			// 
-			this.uiPanel2.Controls.Add(this.uiCbkG);
 			this.uiPanel2.Controls.Add(this.txtSearch);
+			this.uiPanel2.Controls.Add(this.txtId);
+			this.uiPanel2.Controls.Add(this.uiCbkG);
 			this.uiPanel2.Controls.Add(this.txtWarningValueSet);
 			this.uiPanel2.Controls.Add(this.uiLabel3);
 			this.uiPanel2.Controls.Add(this.txtWarningItem);
@@ -249,10 +252,39 @@
 			this.uiPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.uiPanel2.MinimumSize = new System.Drawing.Size(1, 1);
 			this.uiPanel2.Name = "uiPanel2";
-			this.uiPanel2.Size = new System.Drawing.Size(431, 227);
+			this.uiPanel2.Size = new System.Drawing.Size(515, 227);
 			this.uiPanel2.TabIndex = 2;
 			this.uiPanel2.Text = null;
 			this.uiPanel2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+			// 
+			// txtSearch
+			// 
+			this.txtSearch.Cursor = System.Windows.Forms.Cursors.Hand;
+			this.txtSearch.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.txtSearch.Location = new System.Drawing.Point(436, 89);
+			this.txtSearch.MinimumSize = new System.Drawing.Size(1, 1);
+			this.txtSearch.Name = "txtSearch";
+			this.txtSearch.Size = new System.Drawing.Size(58, 28);
+			this.txtSearch.TabIndex = 6;
+			this.txtSearch.Text = "查詢";
+			this.txtSearch.TipsFont = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.txtSearch.Click += new System.EventHandler(this.txtSearch_Click);
+			// 
+			// txtId
+			// 
+			this.txtId.Cursor = System.Windows.Forms.Cursors.IBeam;
+			this.txtId.Enabled = false;
+			this.txtId.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.txtId.Location = new System.Drawing.Point(436, 6);
+			this.txtId.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.txtId.MinimumSize = new System.Drawing.Size(1, 16);
+			this.txtId.Name = "txtId";
+			this.txtId.Padding = new System.Windows.Forms.Padding(5);
+			this.txtId.ShowText = false;
+			this.txtId.Size = new System.Drawing.Size(75, 29);
+			this.txtId.TabIndex = 9;
+			this.txtId.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.txtId.Watermark = "";
 			// 
 			// uiCbkG
 			// 
@@ -262,30 +294,18 @@
 			this.uiCbkG.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.uiCbkG.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(236)))), ((int)(((byte)(255)))));
 			this.uiCbkG.ItemSize = new System.Drawing.Size(120, 29);
-			this.uiCbkG.Location = new System.Drawing.Point(47, 117);
+			this.uiCbkG.Location = new System.Drawing.Point(47, 132);
 			this.uiCbkG.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.uiCbkG.MinimumSize = new System.Drawing.Size(1, 1);
 			this.uiCbkG.Name = "uiCbkG";
 			this.uiCbkG.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
 			this.uiCbkG.SelectedIndexes = ((System.Collections.Generic.List<int>)(resources.GetObject("uiCbkG.SelectedIndexes")));
-			this.uiCbkG.Size = new System.Drawing.Size(366, 92);
+			this.uiCbkG.Size = new System.Drawing.Size(447, 92);
 			this.uiCbkG.TabIndex = 8;
 			this.uiCbkG.Text = "廠別代碼";
 			this.uiCbkG.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.uiCbkG.TitleInterval = 5;
-			// 
-			// txtSearch
-			// 
-			this.txtSearch.Cursor = System.Windows.Forms.Cursors.Hand;
-			this.txtSearch.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.txtSearch.Location = new System.Drawing.Point(313, 83);
-			this.txtSearch.MinimumSize = new System.Drawing.Size(1, 1);
-			this.txtSearch.Name = "txtSearch";
-			this.txtSearch.Size = new System.Drawing.Size(58, 28);
-			this.txtSearch.TabIndex = 6;
-			this.txtSearch.Text = "查詢";
-			this.txtSearch.TipsFont = new System.Drawing.Font("新細明體", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.txtSearch.Click += new System.EventHandler(this.txtSearch_Click);
+			this.uiCbkG.ValueChanged += new Sunny.UI.UICheckBoxGroup.OnValueChanged(this.uiCbkG_ValueChanged);
 			// 
 			// txtWarningValueSet
 			// 
@@ -294,10 +314,11 @@
 			this.txtWarningValueSet.Location = new System.Drawing.Point(109, 83);
 			this.txtWarningValueSet.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.txtWarningValueSet.MinimumSize = new System.Drawing.Size(1, 16);
+			this.txtWarningValueSet.Multiline = true;
 			this.txtWarningValueSet.Name = "txtWarningValueSet";
 			this.txtWarningValueSet.Padding = new System.Windows.Forms.Padding(5);
 			this.txtWarningValueSet.ShowText = false;
-			this.txtWarningValueSet.Size = new System.Drawing.Size(178, 29);
+			this.txtWarningValueSet.Size = new System.Drawing.Size(304, 49);
 			this.txtWarningValueSet.TabIndex = 5;
 			this.txtWarningValueSet.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.txtWarningValueSet.Watermark = "";
@@ -322,7 +343,7 @@
 			this.txtWarningItem.Name = "txtWarningItem";
 			this.txtWarningItem.Padding = new System.Windows.Forms.Padding(5);
 			this.txtWarningItem.ShowText = false;
-			this.txtWarningItem.Size = new System.Drawing.Size(178, 29);
+			this.txtWarningItem.Size = new System.Drawing.Size(304, 29);
 			this.txtWarningItem.TabIndex = 3;
 			this.txtWarningItem.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.txtWarningItem.Watermark = "";
@@ -357,7 +378,7 @@
 			this.txtFormControl.Name = "txtFormControl";
 			this.txtFormControl.Padding = new System.Windows.Forms.Padding(5);
 			this.txtFormControl.ShowText = false;
-			this.txtFormControl.Size = new System.Drawing.Size(178, 29);
+			this.txtFormControl.Size = new System.Drawing.Size(304, 29);
 			this.txtFormControl.TabIndex = 0;
 			this.txtFormControl.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.txtFormControl.Watermark = "";
@@ -378,20 +399,20 @@
 			// 
 			// Passwd
 			// 
+			this.Passwd.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
 			this.Passwd.DataPropertyName = "WarningValueSet";
 			this.Passwd.HeaderText = "設定值";
 			this.Passwd.Name = "Passwd";
-			this.Passwd.Width = 120;
 			// 
 			// frmSetting
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.ClientSize = new System.Drawing.Size(439, 551);
+			this.ClientSize = new System.Drawing.Size(523, 551);
 			this.Controls.Add(this.uiTableLayoutPanel1);
 			this.Name = "frmSetting";
 			this.Text = "設定管理";
 			this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 800, 450);
-			this.Load += new System.EventHandler(this.UserManager_Load);
+			this.Load += new System.EventHandler(this.frmSetting_Load);
 			this.uiTableLayoutPanel1.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.uiDataGridView1)).EndInit();
 			this.uiPanel1.ResumeLayout(false);
@@ -418,6 +439,7 @@
 		private Sunny.UI.UIButton txtSearch;
 		private Sunny.UI.UIButton uiButton2;
 		private Sunny.UI.UICheckBoxGroup uiCbkG;
+		private Sunny.UI.UITextBox txtId;
 		private System.Windows.Forms.DataGridViewTextBoxColumn ID;
 		private System.Windows.Forms.DataGridViewTextBoxColumn UserName;
 		private System.Windows.Forms.DataGridViewTextBoxColumn Passwd;

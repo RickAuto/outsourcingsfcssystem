@@ -394,15 +394,9 @@
     <EmbeddedResource Include="V4\UserManager.resx">
       <DependentUpon>UserManager.cs</DependentUpon>
     </EmbeddedResource>
-    <None Include="Lab\81VPAF15.G05-BOX_EF.Lab">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="Lab\81VPAF15.G05-CARTON2_EF.Lab">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="Lab\81VPAF15.G05-CARTON1_EF.Lab">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <None Include="Lab\81VPAF15.G05-BOX_EF.Lab" />
+    <None Include="Lab\81VPAF15.G05-CARTON2_EF.Lab" />
+    <None Include="Lab\81VPAF15.G05-CARTON1_EF.Lab" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

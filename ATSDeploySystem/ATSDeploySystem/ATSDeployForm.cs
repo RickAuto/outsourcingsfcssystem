@@ -90,7 +90,8 @@ namespace ATSDeploySystem
                 localftpsettings = listsettings.Find(x => x.WarningItem == "NYC");
 			}
             int i = 1;
-            foreach (var db in listsettings)
+            cobOutCompany.Items.Add("All");
+			foreach (var db in listsettings)
             {
                 if (i <= 3)
                 {
@@ -104,8 +105,10 @@ namespace ATSDeploySystem
 				{
 					AddProgressBar(db.WarningItem, 100, (i - 6), 7, 180 * (i - 7));
 				}
+                cobOutCompany.Items.Add(db.WarningItem);
 				i++;
             }
+            cobOutCompany.SelectedIndex = 0;
 		}
 
         private void setTag(Control cons)
@@ -255,7 +258,7 @@ namespace ATSDeploySystem
                                 foreach (var localFile in files)
                                 {
                                     i++;
-									string localFileName = localFile.Substring(localFile.IndexOf(TempUpdatePNDetails.ver) + TempUpdatePNDetails.ver.Length + 1);
+                                    string localFileName = localFile.Substring(DirectionShow.Length + 1);
 									var remoteFile = Path.Combine(ATSDeploySaveLocation, localFileName);
 									client.UploadFile(localFile, remoteFile, FtpRemoteExists.Overwrite, true);
 									this.Invoke((MethodInvoker)delegate { 
@@ -273,7 +276,8 @@ namespace ATSDeploySystem
 
                             using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
                             {
-                                string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
+                                connection.Open();
+								string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
                                 connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.stationno, StationName = TempUpdatePNDetails.stationname, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
                             }
                             this.Invoke((MethodInvoker)delegate { label2.Text = "上傳成功"; });
@@ -430,7 +434,9 @@ namespace ATSDeploySystem
 
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
-                    string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
+                    connection.Open();
+
+					string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
                     connection.Execute(UpdateString, new { model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName });
 
                     UpdateString = "update atspndetails set status='Approved',ApproveAccount=@ApproveAccount,ApproveTime=@ApproveTime where  model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName  and ver=@ver";
@@ -442,7 +448,9 @@ namespace ATSDeploySystem
                     {
                         using (var connection = new MySqlConnection(settingDb.WarningValueSet))
                         {
-                            string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
+                            connection.Open();
+
+							string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
                             connection.Execute(UpdateString, new { model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName });
 
                             UpdateString = "update atspndetails set status='Approved',ApproveAccount=@ApproveAccount,ApproveTime=@ApproveTime where  model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName  and ver=@ver";

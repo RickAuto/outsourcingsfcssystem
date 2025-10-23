@@ -194,6 +194,7 @@
 			// btnSetting
 			// 
 			this.btnSetting.BackColor = System.Drawing.Color.Transparent;
+			this.btnSetting.Enabled = false;
 			this.btnSetting.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
 			this.btnSetting.Font = new System.Drawing.Font("新細明體", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.btnSetting.Location = new System.Drawing.Point(675, 148);

@@ -176,6 +176,10 @@ namespace ATSDeploySystem
 			{
 				button1.Enabled = true;
 			}
+			if (Program.UserForm.Contains("設定資料"))
+			{
+				btnSetting.Enabled = true;
+			}
 		}
 
 		private void btnPrinter_Click(object sender, EventArgs e)
