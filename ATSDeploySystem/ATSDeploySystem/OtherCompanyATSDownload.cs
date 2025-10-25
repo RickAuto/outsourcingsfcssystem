@@ -215,10 +215,10 @@ namespace ATSDeploySystem
 
                         string TestProgramSaveDirectory = "D:\\SFCSSortingSystem\\TestProgram";
                         if (!Directory.Exists(TestProgramSaveDirectory))
-					            Directory.CreateDirectory(TestProgramSaveDirectory);
+                            Directory.CreateDirectory(TestProgramSaveDirectory);
 
 
-						string workFtpFile = $"ATSDeploySystem/{SearchModel}/{SearchPN}/{SearchStationNo}_{SearchStationName}/";
+                        string workFtpFile = $"ATSDeploySystem/{SearchModel}/{SearchPN}/{SearchStationNo}_{SearchStationName}/";
 
                         string sql = "SELECT * FROM atspndetails WHERE pn =@pn AND model = @model AND StationNo = @StationNo AND StationName = @StationName AND status = 'Approved'";
                         var atspndetailItem = connection.Query<atspndetails>(sql, new { pn = SearchPN, model = SearchModel, StationNo = SearchStationNo, StationName = SearchStationName }).FirstOrDefault();
@@ -227,8 +227,21 @@ namespace ATSDeploySystem
                             ReadRichBox(rth_LogShow, "自动部署未发现此程序，请联系NYC确认ATS是否有自动部署！！！", true);
                             return;
                         }
-                        FtpHelper ftp = new FtpHelper(ftpItem.WarningValueSet, workFtpFile + atspndetailItem.ver, Program.FTPLoginUser, Program.FTPLoginPasswd);
-                        ftp.DownloadDirectory(TestProgramSaveDirectory, workFtpFile + atspndetailItem.ver);
+
+                        //如果已經存在當前版本的測試程式，就不去ftp那邊下載了
+                        if (!File.Exists(TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver + "\\Application.exe"))
+                        {
+                            string outDirectory = TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver;
+
+							FtpHelper ftp = new FtpHelper(ftpItem.WarningValueSet, workFtpFile + atspndetailItem.ver, Program.FTPLoginUser, Program.FTPLoginPasswd);
+                            ftp.DownloadDirectory(TestProgramSaveDirectory, workFtpFile + atspndetailItem.ver);
+                            var allFile= Directory.GetFiles(outDirectory);
+                            if (allFile.Length == 1)
+                            {
+                                ToolHelper.ExtractZipFile(allFile[0], outDirectory);
+                                File.Delete(allFile[0]);
+                            }
+						}
                         #region #. 开启ATS
                         Directory.SetCurrentDirectory(TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver);
                         System.Diagnostics.ProcessStartInfo info = new ProcessStartInfo(TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver + "//Application.exe");

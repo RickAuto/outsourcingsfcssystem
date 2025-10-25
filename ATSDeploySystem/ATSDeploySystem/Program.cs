@@ -105,6 +105,12 @@ namespace ATSDeploySystem
 
         }
 
+        /// <summary>
+        /// sql履歷
+        /// </summary>
+        /// <param name="Sql"></param>
+        /// <param name="SqlParm"></param>
+        /// <param name="Type"></param>
         public static void InsertTaskTodo(string Sql, object SqlParm,string Type)
 		{
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())

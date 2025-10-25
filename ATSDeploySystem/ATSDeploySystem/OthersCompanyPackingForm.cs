@@ -591,18 +591,6 @@ namespace ATSDeploySystem
                 #endregion
 
                 #region #. 写入箱号串接信息、SFCS Bakk 上传文件
-                string TotalTestItem = "";
-                TotalTestItem = AddTestItem(TotalTestItem, ReadATSDeployStationName + "," + ReadATSDeployStationName + ",Pass,-1,1,0");
-                string FirstLine = _sInputMAC;
-                if (ch_SN1.Checked)
-                {
-                    FirstLine = FirstLine + "," + _sInputSN1;
-                }
-                if (ch_SN2.Checked)
-                {
-                    FirstLine = FirstLine + "," + _sInputSN2;
-                }
-                WriteIntoSFCS(_sInputMAC, FirstLine, TotalTestItem, CheckSFCSOutCompanyCode, CartonID);
                 InsertIntoSQL(CheckSFCSOutCompanyCode, CheckSFCSTestMoNumber, ReadATSDeployModel, ReadATSDeployPN, _sInputMAC, _sInputSN1, _sInputSN2, CartonID, ReadATSDeployStationNo, ReadATSDeployStationName, true);
 
                 #region#. 更新箱号数据，检查是否满箱，若满箱报错
@@ -634,13 +622,15 @@ namespace ATSDeploySystem
                 txt_PSN.Focus();
                 if (ReadCartonIDFullQty == ReadCartonIDInBoxQty)
                 {
-                    MessageBox.Show("当前箱号已满箱，请更换箱号", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ReadSqlString = "update otherscompanycartonidtracking set IsClosed=1 where CartonID=@CartonID";
+                    connection.Execute(ReadSqlString, new { CartonID = CartonID });
+                    Program.InsertTaskTodo(ReadSqlString, new { CartonID = CartonID }, "update");
+					MessageBox.Show("当前箱号已满箱，请更换箱号", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 #endregion
             }
 
         }
-
 
 
         private void InsertIntoSQL(string OutCompanyCode, string TestMO, string TestModel, string TestPN, string TestSN, string TestSN1, string TestSN2, string CartonID, string TestStationNo, string TestStationName, bool TestResult)

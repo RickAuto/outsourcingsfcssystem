@@ -211,16 +211,11 @@ namespace ATSDeploySystem
 				var itemBoxPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
                 string[] boxPnArr = new string[] { };
 				string[] cartonPnArr = new string[] { };
-                if (boxPnArr.Count() > 0)
-                {
-                    boxPnArr = itemBoxPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                }
-                else
-                {
-                    sqlSetting = "select * from warningdetailssettingtable where FormControl='CartonPn'";
-                    var itemCartonPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
-                    cartonPnArr = itemCartonPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                }
+                boxPnArr = itemBoxPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                sqlSetting = "select * from warningdetailssettingtable where FormControl='CartonPn'";
+                var itemCartonPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
+                cartonPnArr = itemCartonPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+
 				string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
                 var Searchtable =  TempConn.Query<pnroutingdetails>(SerchString).ToList();
                 if (Searchtable.Count() == 0)
