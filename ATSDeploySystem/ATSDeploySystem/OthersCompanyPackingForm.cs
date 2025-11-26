@@ -55,8 +55,8 @@ namespace ATSDeploySystem
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
                 connection.Open();
-                string searchstring = string.Format("select  DISTINCT  Model,PN from {0}", SQLTableList.TableOthersCompanyPNRouting);
-                var DRTemp = connection.Query<otherscompanypnrouting>(searchstring).ToList();
+                string searchstring = string.Format("select  DISTINCT  Model,PN from {0}", SQLTableList.TablePNRoutingDetails);
+                var DRTemp = connection.Query<pnroutingdetails>(searchstring).ToList();
                 foreach (var dr in DRTemp)
                 {
                     if (!cmb_SearchModel.Items.Contains(dr.Model))
@@ -150,7 +150,7 @@ namespace ATSDeploySystem
             else
             {
                 MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                string SerchString = string.Format("select StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TableOthersCompanyPNRouting, SearchModel, SearchPN, "Approved");
+                string SerchString = string.Format("select StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, SearchModel, SearchPN, "Approved");
                 SQLCommunicationFunction.OpenSqlConn(TempConn);
                 DataTable Searchtable = SQLCommunicationFunction.GetTables(TempConn, SerchString);
                 SQLCommunicationFunction.CloseSqlConn(TempConn);

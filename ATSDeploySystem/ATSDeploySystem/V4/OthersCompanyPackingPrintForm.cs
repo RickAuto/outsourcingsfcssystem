@@ -64,8 +64,8 @@ namespace ATSDeploySystem
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
-					string SearchString = "select distinct StationNo,StationStyle,StationName from otherscompanypnrouting where model=@model and PN=@PN and TerminalStatus=@TerminalStatus";
-					var Searchtable = connection.Query<otherscompanypnrouting>(SearchString, new { model = SearchModel, PN = SearchPN, TerminalStatus= "Approved" }).ToList();
+					string SearchString = "select distinct StationNo,StationStyle,StationName from pnroutingdetails where model=@model and PN=@PN and TerminalStatus=@TerminalStatus";
+					var Searchtable = connection.Query<pnroutingdetails>(SearchString, new { model = SearchModel, PN = SearchPN, TerminalStatus= "Approved" }).ToList();
 					for (int i = 0; i < Searchtable.Count; i++)
 					{
 						cobStationNo.Items.Add(Searchtable[i].StationNo);
@@ -240,8 +240,8 @@ namespace ATSDeploySystem
 			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				connection.Open();
-				string searchstring = "select  DISTINCT  Model,PN from otherscompanypnrouting";
-				var DRTemp = connection.Query<otherscompanypnrouting>(searchstring).ToList();
+				string searchstring = "select  DISTINCT  Model,PN from pnroutingdetails";
+				var DRTemp = connection.Query<pnroutingdetails>(searchstring).ToList();
 				foreach (var dr in DRTemp)
 				{
 					if (!cobModel.Items.Contains(dr.Model))
@@ -770,19 +770,11 @@ namespace ATSDeploySystem
 				}
 				foreach (var printerInfo in listCartonPrintInfo)
 				{
-					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
-					labApp = new ApplicationClass();
-					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
-					labApp.Documents.Open(strDocName);
-					Document activeDocument = labApp.ActiveDocument;
-					activeDocument.Printer.SwitchTo(Printer);
-					var jsonArr = printerInfo.LabParam.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
 					Dictionary<string, object> PrinterParameterDict = new Dictionary<string, object>();
+					var jsonArr = printerInfo.LabParam.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
 					foreach (var key in jsonArr)
 					{
-						activeDocument.Variables.FormVariables.Item(key).Value = BindCartonPrinterValue(key).ToString();
-						PrinterParameterDict.Add(key, activeDocument.Variables.FormVariables.Item(key).Value);
+						PrinterParameterDict.Add(key, BindCartonPrinterValue(key).ToString());
 					}
 					#region 打印記錄
 					string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
@@ -801,6 +793,18 @@ namespace ATSDeploySystem
 					Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
 					#endregion
 
+					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
+					labApp = new ApplicationClass();
+					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
+					labApp.Documents.Open(strDocName);
+					Document activeDocument = labApp.ActiveDocument;
+					activeDocument.Printer.SwitchTo(Printer);
+
+					foreach (var key in jsonArr)
+					{
+						activeDocument.Variables.FormVariables.Item(key).Value = PrinterParameterDict[key].ToString();
+					}
 
 					var r = activeDocument.PrintDocument(1);
 				}
@@ -967,19 +971,11 @@ namespace ATSDeploySystem
 				var printerInfos = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = Pn }).ToList();
 				foreach (var printerInfo in printerInfos)
 				{
-					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
-					labApp = new ApplicationClass();
-					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
-					labApp.Documents.Open(strDocName);
-					Document activeDocument = labApp.ActiveDocument;
-					activeDocument.Printer.SwitchTo(Printer);
 					var jsonArr = printerInfo.LabParam.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
 					Dictionary<string, object> PrinterParameterDict = new Dictionary<string, object>();
 					foreach (var key in jsonArr)
 					{
-						activeDocument.Variables.FormVariables.Item(key).Value = BindBoxPrinterValue(key).ToString();
-						PrinterParameterDict.Add(key, activeDocument.Variables.FormVariables.Item(key).Value);
+						PrinterParameterDict.Add(key, BindBoxPrinterValue(key).ToString());
 					}
 					#region 打印記錄
 					string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
@@ -997,6 +993,19 @@ namespace ATSDeploySystem
 
 					Program.InsertTaskTodo(sqlInsert, printerRecord, OperEnum.insert.ToString());
 					#endregion
+
+					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
+					labApp = new ApplicationClass();
+					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
+					labApp.Documents.Open(strDocName);
+					Document activeDocument = labApp.ActiveDocument;
+					activeDocument.Printer.SwitchTo(Printer);
+					foreach (var key in jsonArr)
+					{
+						activeDocument.Variables.FormVariables.Item(key).Value = PrinterParameterDict[key].ToString();
+					}
+
 					var r = activeDocument.PrintDocument(1);
 				}
 			}

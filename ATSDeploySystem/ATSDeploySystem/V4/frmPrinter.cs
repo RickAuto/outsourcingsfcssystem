@@ -197,7 +197,7 @@ namespace ATSDeploySystem.V4
 			{
 				connection.Open();
 
-				string sqlSearch = "select distinct pn from otherscompanypnrouting";
+				string sqlSearch = "select distinct pn from pnroutingdetails";
 				var listPn = connection.Query<string>(sqlSearch).ToList();
 				listPn.Insert(0, "");
 				cobPn.DataSource= listPn;

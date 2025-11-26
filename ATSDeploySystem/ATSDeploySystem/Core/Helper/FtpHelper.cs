@@ -467,6 +467,19 @@ public class FtpHelper
 		}
 	}
 
+	public void UploadFile(string localFile, string remoteDir)
+	{
+		using (var client = new FluentFTP.FtpClient(ftpServerIP, ftpUserID, ftpPassword)
+		{
+			ConnectTimeout = 300000,
+			ReadTimeout = 300000,
+		})
+		{
+			var remoteFile = Path.Combine(remoteDir, Path.GetFileName(localFile));
+			client.UploadFile(localFile, remoteFile);
+		}
+	}
+
 	public void UploadDirectory(string localDir, string remoteDir,Control control)
 	{
 		using (var client = new FluentFTP.FtpClient(ftpServerIP, ftpUserID, ftpPassword)

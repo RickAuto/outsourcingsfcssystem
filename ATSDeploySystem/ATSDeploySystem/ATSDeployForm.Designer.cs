@@ -31,6 +31,7 @@
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ATSDeployForm));
 			this.tabControl1 = new System.Windows.Forms.TabControl();
 			this.自动部署 = new System.Windows.Forms.TabPage();
+			this.cobOutCompany = new Sunny.UI.UIComboBox();
 			this.uiPanel1 = new Sunny.UI.UIPanel();
 			this.btnSync = new Sunny.UI.UIButton();
 			this.button4 = new System.Windows.Forms.Button();
@@ -76,7 +77,6 @@
 			this.button6 = new System.Windows.Forms.Button();
 			this.label9 = new System.Windows.Forms.Label();
 			this.txt_Name = new System.Windows.Forms.TextBox();
-			this.cobOutCompany = new Sunny.UI.UIComboBox();
 			this.tabControl1.SuspendLayout();
 			this.自动部署.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.dg_StationShow)).BeginInit();
@@ -126,6 +126,25 @@
 			this.自动部署.Size = new System.Drawing.Size(870, 535);
 			this.自动部署.TabIndex = 0;
 			this.自动部署.Text = "自动部署";
+			// 
+			// cobOutCompany
+			// 
+			this.cobOutCompany.DataSource = null;
+			this.cobOutCompany.Enabled = false;
+			this.cobOutCompany.FillColor = System.Drawing.Color.White;
+			this.cobOutCompany.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+			this.cobOutCompany.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+			this.cobOutCompany.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+			this.cobOutCompany.Location = new System.Drawing.Point(24, 248);
+			this.cobOutCompany.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+			this.cobOutCompany.MinimumSize = new System.Drawing.Size(63, 0);
+			this.cobOutCompany.Name = "cobOutCompany";
+			this.cobOutCompany.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+			this.cobOutCompany.Size = new System.Drawing.Size(100, 29);
+			this.cobOutCompany.SymbolSize = 24;
+			this.cobOutCompany.TabIndex = 0;
+			this.cobOutCompany.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+			this.cobOutCompany.Watermark = "";
 			// 
 			// uiPanel1
 			// 
@@ -592,24 +611,6 @@
 			this.txt_Name.Name = "txt_Name";
 			this.txt_Name.Size = new System.Drawing.Size(154, 30);
 			this.txt_Name.TabIndex = 101;
-			// 
-			// cobOutCompany
-			// 
-			this.cobOutCompany.DataSource = null;
-			this.cobOutCompany.FillColor = System.Drawing.Color.White;
-			this.cobOutCompany.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-			this.cobOutCompany.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
-			this.cobOutCompany.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
-			this.cobOutCompany.Location = new System.Drawing.Point(24, 248);
-			this.cobOutCompany.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cobOutCompany.MinimumSize = new System.Drawing.Size(63, 0);
-			this.cobOutCompany.Name = "cobOutCompany";
-			this.cobOutCompany.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
-			this.cobOutCompany.Size = new System.Drawing.Size(100, 29);
-			this.cobOutCompany.SymbolSize = 24;
-			this.cobOutCompany.TabIndex = 0;
-			this.cobOutCompany.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-			this.cobOutCompany.Watermark = "";
 			// 
 			// ATSDeployForm
 			// 

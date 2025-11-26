@@ -220,35 +220,39 @@ namespace ATSDeploySystem.V4
 
 							sql = "update otherscompanyatstestdetails set TestResult='Cancel' where SN=@SN and StationId>=@StationID";
 							connection.Execute(sql, new { SN = hold_Record.Sn, StationID = hold_Record.ToStation }, tran);
-							InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { SN = hold_Record.Sn, StationID = hold_Record.ToStation }), "update", tran);
+							InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { SN = hold_Record.Sn, StationID = hold_Record.ToStation }), "update", tran, connection);
 							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName.ToUpper() == "PACKING")&& detail!=null)
 							{
 								sql = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
 								var cartonboxInfo = connection.Query<otherscompany_cartonbox>(sql, new { BoxNo = detail.BoxNo }, tran).FirstOrDefault();
-								if (cartonboxInfo.InBoxQty == 1)
-								{
-									sql = "update otherscompanycartonidtracking set InQty=InQty-1,InBoxQty=InBoxQty-1 where CartonID=@CartonID";
-									connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
-								}
-								else
+								if (cartonboxInfo == null)
 								{
 									sql = "update otherscompanycartonidtracking set InQty=InQty-1 where CartonID=@CartonID";
 									connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
 								}
-								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = detail.CartonID }), "update", tran);
-
-								sql = "update otherscompany_cartonbox set InBoxQty=InBoxQty-1 where BoxNo=@BoxNo";
-								connection.Execute(sql, new { BoxNo = detail.BoxNo }, tran);
-								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = detail.BoxNo }), "update", tran);
-
-								sql = "select * from otherscompanycartonidtracking where CartonID=@CartonID";
-								var cartonInfo = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(sql, new { CartonID = detail.CartonID }, tran);
-								if (cartonInfo.InQty == 0)
+								else
 								{
-									sql = $"update otherscompanycartonidtracking set IsClosed=0 where CartonID=@CartonID";
-									connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
-									InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = detail.CartonID }), "update", tran);
+									if (cartonboxInfo.InBoxQty == 1)
+									{
+										sql = "update otherscompanycartonidtracking set InQty=InQty-1,InBoxQty=InBoxQty-1 where CartonID=@CartonID";
+										connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+									}
+									else
+									{
+										sql = "update otherscompanycartonidtracking set InQty=InQty-1 where CartonID=@CartonID";
+										connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+									}
+									InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = detail.CartonID }), "update", tran, connection);
+
+									sql = "update otherscompany_cartonbox set InBoxQty=InBoxQty-1 where BoxNo=@BoxNo";
+									connection.Execute(sql, new { BoxNo = detail.BoxNo }, tran);
+									InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = detail.BoxNo }), "update", tran, connection);
 								}
+
+								sql = $"update otherscompanycartonidtracking set IsClosed=0 where CartonID=@CartonID";
+								connection.Execute(sql, new { CartonID = detail.CartonID }, tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = detail.CartonID }), "update", tran, connection);
+
 							}
 						}
 						else if (uiComboBox2.Text == "盒號")
@@ -302,23 +306,23 @@ namespace ATSDeploySystem.V4
 								connection.Execute(todoSql, todo, tran);
 							}
 
-							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName == "Packing"))
+							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName == "PACKING"))
 							{
 								sql = "select * from otherscompany_cartonbox where BoxNo=@BoxNo";
 								var cartonBoxInfo = connection.QueryFirstOrDefault<otherscompany_cartonbox>(sql, new { BoxNo = hold_Record.Sn }, tran);
 								sql = $"update otherscompanycartonidtracking set InBoxQty=InBoxQty-1, InQty=InQty - {cartonBoxInfo.InBoxQty} where CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
-								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran, connection);
 								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null,IsClosed=0 where  BoxNo=@BoxNo";
 								connection.Execute(sql, new { BoxNo = hold_Record.Sn }, tran);
-								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = hold_Record.Sn }), "update", tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { BoxNo = hold_Record.Sn }), "update", tran, connection);
 								sql= "select * from otherscompanycartonidtracking where CartonID=@CartonID";
 								var cartonInfo = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
 								if (cartonInfo.InQty == 0)
 								{
 									sql = $"update otherscompanycartonidtracking set IsClosed=0 where CartonID=@CartonID";
 									connection.Execute(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
-									InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran);
+									InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran, connection);
 								}
 
 							}
@@ -378,10 +382,10 @@ namespace ATSDeploySystem.V4
 							{
 								sql = "update otherscompanycartonidtracking set InQty=0, InBoxQty=0,UseIp=null,IsClosed=0 where  CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
-								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update",tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update",tran, connection);
 								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null,IsClosed=0 where  CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
-								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update", tran);
+								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update", tran, connection);
 							}
 						}
 						tran.Commit();
@@ -442,7 +446,7 @@ namespace ATSDeploySystem.V4
 				{
 					if (uiComboBox2.Text == "SN")
 					{
-						string sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join otherscompanypnrouting B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID  and B.TerminalStatus='Approved'";
+						string sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join pnroutingdetails B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID  and B.TerminalStatus='Approved'";
 						var StationList = connection.Query<StationDto>(sql, new { PPID = txtSn2.Text.Trim() }).ToList();
 						if (StationList.Count() == 0)
 						{
@@ -458,7 +462,7 @@ namespace ATSDeploySystem.V4
 					{
 						string sql = $"select * from otherscompanyatstestdetails where BoxNo=@BoxNo limit 1";
 						var firstModel = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, new { BoxNo = txtSn2.Text.Trim() });
-						sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join otherscompanypnrouting B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID and B.TerminalStatus='Approved'";
+						sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join pnroutingdetails B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID and B.TerminalStatus='Approved'";
 						var StationList = connection.Query<StationDto>(sql, new { PPID = firstModel.SN }).ToList();
 						if (StationList.Count() == 0)
 						{
@@ -473,7 +477,7 @@ namespace ATSDeploySystem.V4
 					{
                         string sql = $"select * from otherscompanyatstestdetails where CartonID=@CartonID limit 1";
 						var firstModel = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, new { CartonID = txtSn2.Text.Trim() });
-                        sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join otherscompanypnrouting B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID and B.TerminalStatus='Approved'";
+                        sql = $"select B.StationName,B.StationNo as StationId from otherscompanysfcssorting A inner join pnroutingdetails B on A.Model=B.Model and A.PN=B.PN where PPID=@PPID and B.TerminalStatus='Approved'";
 						var StationList = connection.Query<StationDto>(sql, new { PPID = firstModel.SN }).ToList();
 						if (StationList.Count() == 0)
 						{
@@ -499,21 +503,19 @@ namespace ATSDeploySystem.V4
 		}
 
 
-		private void InsertTask(string sql, string param, string type, MySqlTransaction tran)
+		private void InsertTask(string sql, string param, string type, MySqlTransaction tran, MySqlConnection connection)
 		{
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-			{
-				sys_task_todo todo = new sys_task_todo();
-				todo.Id = SnowFlakeId.Instance().Next();
-				todo.SqlText = sql;
-				todo.SqlParm = param;
-				todo.Type = type;
-				todo.OutCompany = Program.CompanyCode;
-				todo.CreateBy = Program.LoginUser;
-				todo.CreateTime = DateTime.Now;
-				string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
-				connection.Execute(todoSql, todo, tran);
-			}
+			sys_task_todo todo = new sys_task_todo();
+			todo.Id = SnowFlakeId.Instance().Next();
+			todo.SqlText = sql;
+			todo.SqlParm = param;
+			todo.Type = type;
+			todo.OutCompany = Program.CompanyCode;
+			todo.CreateBy = Program.LoginUser;
+			todo.CreateTime = DateTime.Now;
+			string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+			connection.Execute(todoSql, todo, tran);
+
 		}
 	}
 }

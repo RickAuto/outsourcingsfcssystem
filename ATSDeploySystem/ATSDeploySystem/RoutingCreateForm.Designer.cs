@@ -85,6 +85,7 @@
 			this.txt_ID = new System.Windows.Forms.TextBox();
 			this.txt_Name = new System.Windows.Forms.TextBox();
 			this.label3 = new System.Windows.Forms.Label();
+			this.tabPage3 = new System.Windows.Forms.TabPage();
 			this.tabControl1.SuspendLayout();
 			this.tabPage1.SuspendLayout();
 			this.panel2.SuspendLayout();
@@ -104,6 +105,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
 			this.tabControl1.Controls.Add(this.tabPage1);
 			this.tabControl1.Controls.Add(this.tabPage2);
+			this.tabControl1.Controls.Add(this.tabPage3);
 			this.tabControl1.Location = new System.Drawing.Point(2, 35);
 			this.tabControl1.Name = "tabControl1";
 			this.tabControl1.SelectedIndex = 0;
@@ -713,6 +715,16 @@
 			this.label3.TabIndex = 100;
 			this.label3.Text = "姓名";
 			// 
+			// tabPage3
+			// 
+			this.tabPage3.Location = new System.Drawing.Point(4, 26);
+			this.tabPage3.Name = "tabPage3";
+			this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+			this.tabPage3.Size = new System.Drawing.Size(979, 508);
+			this.tabPage3.TabIndex = 2;
+			this.tabPage3.Text = "工單Routing";
+			this.tabPage3.UseVisualStyleBackColor = true;
+			// 
 			// RoutingCreateForm
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -798,5 +810,6 @@
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Panel panel3;
 		private Sunny.UI.UIButton btnSyncCompany;
+		private System.Windows.Forms.TabPage tabPage3;
 	}
 }

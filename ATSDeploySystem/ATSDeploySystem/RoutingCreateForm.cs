@@ -378,22 +378,6 @@ namespace ATSDeploySystem
 					string SerchString = "select * from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo";
 					var Searchtable = connection.Query<pnroutingdetails>(SerchString,new { Model= SerachModel, PN= SerachPN, TerminalNo= SerachVer }).ToList();
 
-                    List<otherscompanypnrouting> listCompanypnrouting = new List<otherscompanypnrouting>();
-					foreach (var row in Searchtable)
-					{
-                        otherscompanypnrouting pnrouting = new otherscompanypnrouting();
-                        pnrouting.No = SnowFlakeId.Instance().Next();
-                        pnrouting.TerminalNo = SerachVer;
-                        pnrouting.TerminalStatus = "Approved";
-                        pnrouting.Model = SerachModel;
-						pnrouting.PN = SerachPN;
-						pnrouting.StationNo = row.StationNo;
-						pnrouting.StationName = row.StationName;
-                        pnrouting.StationStyle = row.StationStyle;
-                        listCompanypnrouting.Add(pnrouting);
-					}
-					string insertSql = "insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle)";
-					connection.Execute(insertSql, listCompanypnrouting);
 					string errMsg = string.Empty;
 					foreach (var item in listsettings)
 					{
@@ -412,10 +396,8 @@ namespace ATSDeploySystem
                                     sql = "update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
 									connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
 
-									sql = "update otherscompanypnrouting set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
-									connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
-
-									connectionSetting.Execute(insertSql, listCompanypnrouting);
+									UpdateString = string.Format("update {0} set TerminalStatus='Approved',ApproveAccount='{1}',ApproveTime='{2}' where model='{3}' and PN='{4}' and TerminalNo='{5}'", SQLTableList.TablePNRoutingDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SerachModel, SerachPN, SerachVer);
+									connection.Execute(UpdateString);
 								}
 							}
                         }
@@ -576,9 +558,6 @@ namespace ATSDeploySystem
 
 				string SerchString = "select * from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo";
 				var Searchtable = connection.Query<pnroutingdetails>(SerchString, new { Model = SerachModel, PN = SerachPN, TerminalNo = SerachVer }).ToList();
-
-                SerchString = "select * from otherscompanypnrouting  where Model=@Model and PN=@PN and TerminalStatus='Approved'";
-				var pnRoutingList = connection.Query<otherscompanypnrouting>(SerchString, new { Model = SerachModel, PN = SerachPN }).ToList();
 				foreach (var item in listsettings)
 				{
 					try
@@ -596,23 +575,9 @@ namespace ATSDeploySystem
 								sql = "update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
 								connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
 
-								sql = "update otherscompanypnrouting set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
-								connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
+								sql = string.Format("update {0} set TerminalStatus='Approved',ApproveAccount='{1}',ApproveTime='{2}' where model='{3}' and PN='{4}' and TerminalNo='{5}'", SQLTableList.TablePNRoutingDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SerachModel, SerachPN, SerachVer);
+								connectionSetting.Execute(sql);
 
-                                if (pnRoutingList.Count() > 0)
-                                {
-									sql = "insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle)";
-									connectionSetting.Execute(sql, pnRoutingList);
-
-								}
-								else
-                                {
-                                    foreach (var row in Searchtable)
-                                    {
-                                        sql = "insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle)";
-                                        connectionSetting.Execute(sql, new { No = SnowFlakeId.Instance().Next(), TerminalNo = SerachVer, TerminalStatus = "Approved", Model = SerachModel, PN = SerachPN, StationNo = row.StationNo, StationName = row.StationName, StationStyle = row.StationStyle });
-                                    }
-                                }
 							}
 						}
 					}

@@ -36,6 +36,9 @@
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSetting));
 			this.uiTableLayoutPanel1 = new Sunny.UI.UITableLayoutPanel();
 			this.uiDataGridView1 = new Sunny.UI.UIDataGridView();
+			this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.UserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.Passwd = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.uiPanel1 = new Sunny.UI.UIPanel();
 			this.uiButton2 = new Sunny.UI.UIButton();
 			this.uiButton1 = new Sunny.UI.UIButton();
@@ -51,9 +54,6 @@
 			this.uiLabel2 = new Sunny.UI.UILabel();
 			this.labFormControl = new Sunny.UI.UILabel();
 			this.txtFormControl = new Sunny.UI.UITextBox();
-			this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.UserName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.Passwd = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			this.uiTableLayoutPanel1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.uiDataGridView1)).BeginInit();
 			this.uiPanel1.SuspendLayout();
@@ -75,7 +75,7 @@
 			this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 56F));
 			this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
 			this.uiTableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-			this.uiTableLayoutPanel1.Size = new System.Drawing.Size(523, 516);
+			this.uiTableLayoutPanel1.Size = new System.Drawing.Size(598, 516);
 			this.uiTableLayoutPanel1.TabIndex = 0;
 			this.uiTableLayoutPanel1.TagString = null;
 			// 
@@ -126,10 +126,31 @@
 			this.uiDataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle5;
 			this.uiDataGridView1.RowTemplate.Height = 24;
 			this.uiDataGridView1.SelectedIndex = -1;
-			this.uiDataGridView1.Size = new System.Drawing.Size(517, 217);
+			this.uiDataGridView1.Size = new System.Drawing.Size(592, 217);
 			this.uiDataGridView1.StripeOddColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
 			this.uiDataGridView1.TabIndex = 0;
 			this.uiDataGridView1.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.uiDataGridView1_CellDoubleClick);
+			// 
+			// ID
+			// 
+			this.ID.DataPropertyName = "FormControl";
+			this.ID.HeaderText = "類型";
+			this.ID.Name = "ID";
+			this.ID.Width = 150;
+			// 
+			// UserName
+			// 
+			this.UserName.DataPropertyName = "WarningItem";
+			this.UserName.HeaderText = "設定項";
+			this.UserName.Name = "UserName";
+			this.UserName.Width = 120;
+			// 
+			// Passwd
+			// 
+			this.Passwd.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+			this.Passwd.DataPropertyName = "WarningValueSet";
+			this.Passwd.HeaderText = "設定值";
+			this.Passwd.Name = "Passwd";
 			// 
 			// uiPanel1
 			// 
@@ -143,7 +164,7 @@
 			this.uiPanel1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.uiPanel1.MinimumSize = new System.Drawing.Size(1, 1);
 			this.uiPanel1.Name = "uiPanel1";
-			this.uiPanel1.Size = new System.Drawing.Size(515, 46);
+			this.uiPanel1.Size = new System.Drawing.Size(590, 46);
 			this.uiPanel1.TabIndex = 1;
 			this.uiPanel1.Text = null;
 			this.uiPanel1.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -252,7 +273,7 @@
 			this.uiPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.uiPanel2.MinimumSize = new System.Drawing.Size(1, 1);
 			this.uiPanel2.Name = "uiPanel2";
-			this.uiPanel2.Size = new System.Drawing.Size(515, 227);
+			this.uiPanel2.Size = new System.Drawing.Size(590, 227);
 			this.uiPanel2.TabIndex = 2;
 			this.uiPanel2.Text = null;
 			this.uiPanel2.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
@@ -289,7 +310,7 @@
 			// uiCbkG
 			// 
 			this.uiCbkG.CheckBoxSize = 15;
-			this.uiCbkG.ColumnCount = 3;
+			this.uiCbkG.ColumnCount = 4;
 			this.uiCbkG.ColumnInterval = 0;
 			this.uiCbkG.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
 			this.uiCbkG.HoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(236)))), ((int)(((byte)(255)))));
@@ -300,7 +321,7 @@
 			this.uiCbkG.Name = "uiCbkG";
 			this.uiCbkG.Padding = new System.Windows.Forms.Padding(0, 32, 0, 0);
 			this.uiCbkG.SelectedIndexes = ((System.Collections.Generic.List<int>)(resources.GetObject("uiCbkG.SelectedIndexes")));
-			this.uiCbkG.Size = new System.Drawing.Size(447, 92);
+			this.uiCbkG.Size = new System.Drawing.Size(518, 92);
 			this.uiCbkG.TabIndex = 8;
 			this.uiCbkG.Text = "廠別代碼";
 			this.uiCbkG.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
@@ -383,31 +404,10 @@
 			this.txtFormControl.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
 			this.txtFormControl.Watermark = "";
 			// 
-			// ID
-			// 
-			this.ID.DataPropertyName = "FormControl";
-			this.ID.HeaderText = "類型";
-			this.ID.Name = "ID";
-			this.ID.Width = 150;
-			// 
-			// UserName
-			// 
-			this.UserName.DataPropertyName = "WarningItem";
-			this.UserName.HeaderText = "設定項";
-			this.UserName.Name = "UserName";
-			this.UserName.Width = 120;
-			// 
-			// Passwd
-			// 
-			this.Passwd.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-			this.Passwd.DataPropertyName = "WarningValueSet";
-			this.Passwd.HeaderText = "設定值";
-			this.Passwd.Name = "Passwd";
-			// 
 			// frmSetting
 			// 
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-			this.ClientSize = new System.Drawing.Size(523, 551);
+			this.ClientSize = new System.Drawing.Size(598, 551);
 			this.Controls.Add(this.uiTableLayoutPanel1);
 			this.Name = "frmSetting";
 			this.Text = "設定管理";

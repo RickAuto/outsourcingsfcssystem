@@ -57,7 +57,7 @@ namespace ATSDeploySystem
             cmb_SerachPN.Items.Clear();
             MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
             SQLCommunicationFunction.OpenSqlConn(PublicConn);
-            string searchstring = string.Format("select  DISTINCT  Model,PN from {0}", SQLTableList.TableOthersCompanyPNRouting);
+            string searchstring = string.Format("select  DISTINCT  Model,PN from {0}", SQLTableList.TablePNRoutingDetails);
             MySqlCommand CMDTemp = new MySqlCommand(searchstring, PublicConn);
             MySqlDataReader DRTemp = CMDTemp.ExecuteReader();
             while (DRTemp.Read())
@@ -138,26 +138,27 @@ namespace ATSDeploySystem
             }
             else
             {
-                MySqlConnection TempConn = SQLCommunicationFunction.BuildQueryConnection();
-                string SerchString = string.Format("select StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TableOthersCompanyPNRouting, SearchModel, SearchPN, "Approved");
-                SQLCommunicationFunction.OpenSqlConn(TempConn);
-                DataTable Searchtable = SQLCommunicationFunction.GetTables(TempConn, SerchString);
-                SQLCommunicationFunction.CloseSqlConn(TempConn);
-                for (int i = 0; i < Searchtable.Rows.Count; i++)
+                using (var TempConn = SQLCommunicationFunction.BuildQueryConnection())
                 {
-                    cmb_SerchStationNo.Items.Add(Searchtable.Rows[i][0].ToString());
-                    cmb_SearchStationName.Items.Add(Searchtable.Rows[i][2].ToString());
-                }
-                if (cmb_SerchStationNo.Items.Count < 1)
-                {
-                    ReadRichBox(rth_LogShow, "查询无此料号信息，请联系NYC IE确认Routing是否建立", true);
-                    return;
-                }
-                else
-                {
-                    ReadRichBox(rth_LogShow, "料号信息确认OK，请输入站别序号下载ATS", false);
-                    btn_Download.Enabled = true;
-                    return;
+                    string SerchString = string.Format("select StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, SearchModel, SearchPN, "Approved");
+                    SQLCommunicationFunction.OpenSqlConn(TempConn);
+                    var Searchtable = TempConn.Query<pnroutingdetails>(SerchString).ToList();
+                    for (int i = 0; i < Searchtable.Count; i++)
+                    {
+                        cmb_SerchStationNo.Items.Add(Searchtable[i].StationNo);
+                        cmb_SearchStationName.Items.Add(Searchtable[i].StationName);
+                    }
+                    if (cmb_SerchStationNo.Items.Count < 1)
+                    {
+                        ReadRichBox(rth_LogShow, "查询无此料号信息，请联系NYC IE确认Routing是否建立", true);
+                        return;
+                    }
+                    else
+                    {
+                        ReadRichBox(rth_LogShow, "料号信息确认OK，请输入站别序号下载ATS", false);
+                        btn_Download.Enabled = true;
+                        return;
+                    }
                 }
             }
         }
@@ -193,10 +194,12 @@ namespace ATSDeploySystem
             }
             else
             {
-                try
+                string outDirectory = string.Empty;
+
+				try
                 {
                     #region #. 检查制程是否异常
-                    string CheckStationExit = string.Format("select count(1) as count from {0} where Model='{1}' and PN='{2}' and StationNo='{3}' and StationName='{4}'", SQLTableList.TableOthersCompanyPNRouting, SearchModel, SearchPN, SearchStationNo, SearchStationName);
+                    string CheckStationExit = string.Format("select count(1) as count from {0} where Model='{1}' and PN='{2}' and StationNo='{3}' and StationName='{4}'", SQLTableList.TablePNRoutingDetails, SearchModel, SearchPN, SearchStationNo, SearchStationName);
                     if (!SQLCommunicationFunction.CheckTableExit(CheckStationExit))//存在
                     {
                         ReadRichBox(rth_LogShow, "请确认机种料号输入是否有误！！！", true);
@@ -231,7 +234,7 @@ namespace ATSDeploySystem
                         //如果已經存在當前版本的測試程式，就不去ftp那邊下載了
                         if (!File.Exists(TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver + "\\Application.exe"))
                         {
-                            string outDirectory = TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver;
+							outDirectory = TestProgramSaveDirectory + "\\" + workFtpFile + atspndetailItem.ver;
 
 							FtpHelper ftp = new FtpHelper(ftpItem.WarningValueSet, workFtpFile + atspndetailItem.ver, Program.FTPLoginUser, Program.FTPLoginPasswd);
                             ftp.DownloadDirectory(TestProgramSaveDirectory, workFtpFile + atspndetailItem.ver);
@@ -266,6 +269,8 @@ namespace ATSDeploySystem
                 }
                 catch (Exception Ex)
                 {
+					DirectoryInfo dir = new DirectoryInfo(outDirectory);
+					dir.Delete(true);
                     ReadRichBox(rth_LogShow, "ATS下载异常：" + Ex.ToString(), true);
                     return;
                 }

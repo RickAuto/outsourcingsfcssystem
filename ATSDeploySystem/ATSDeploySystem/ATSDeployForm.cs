@@ -202,26 +202,8 @@ namespace ATSDeploySystem
             string releaseremarks = txt_releaseremarks.Text.Trim();
 
             string DirectionShow = "";
-            FolderBrowserDialog dialog = new FolderBrowserDialog();
-            dialog.Description = "请选择需要上传的ATS文件夹";
-            DialogResult result = dialog.ShowDialog();
-            if (result == System.Windows.Forms.DialogResult.Cancel)
-            {
-                return;
-            }
-            DirectionShow = dialog.SelectedPath.Trim();
-            //所有文件路径
-            string[] AllFileLocationSaveArray = Directory.GetFiles(@DirectionShow);
-            string[] AllFileNameSaveArray = new string[AllFileLocationSaveArray.Length];
-            for (int i = 0; i < AllFileLocationSaveArray.Length; i++)
-            {
-                AllFileNameSaveArray[i] = AllFileLocationSaveArray[i].Split(new string[] { "\\" }, StringSplitOptions.None)[AllFileLocationSaveArray[i].Split(new string[] { "\\" }, StringSplitOptions.None).Length - 1];
-            }
-            //所有文件夹路径
-            string[] AllFolderSaveArray = Directory.GetDirectories(DirectionShow);
-            List<string> AllFolderNameSaveArray = AllFolderSaveArray.Select(d => d.Substring(d.LastIndexOf("\\") + 1)).ToList();
-
-            if (AllFileNameSaveArray.Contains("Application.exe") && AllFileNameSaveArray.Contains("Setting.ini") && AllFileNameSaveArray.Contains("spec.dat"))
+			string fileName = "";
+            if (FileEx.OpenDialog(ref fileName, "壓縮程式檔|*.zip"))
             {
                 ATSDeployUpdateSQLDetails TempUpdatePNDetails = new ATSDeployUpdateSQLDetails { };
                 TempUpdatePNDetails.model = SerachModel;
@@ -236,69 +218,75 @@ namespace ATSDeploySystem
                 TempUpdatePNDetails.approvetime = "";
                 long Id = SnowFlakeId.Instance().Next();
                 var arrTask = new Task[listsettings.Count()];
-                int n = 0;
-                foreach (var setting in listsettings)
+                List<warningdetailssettingtable> outCompanyList = listsettings;
+                if (cobOutCompany.Text != "All")
                 {
-                    arrTask[n] = Task.Run(() =>
+                    outCompanyList = outCompanyList.FindAll(p => p.WarningItem == cobOutCompany.Text);
+                }
+
+                for (int i = 0; i < outCompanyList.Count; i++)
+                {
+					int n = i;
+					arrTask[n] = Task.Run(() =>
                     {
-						var progressBar = this.Controls.Find(setting.WarningItem, true).FirstOrDefault() as UIProcessBar;
-                        var label2 = this.Controls.Find("lab2" + setting.WarningItem, true).FirstOrDefault() as UILabel;
+                        var progressBar = this.Controls.Find(outCompanyList[n].WarningItem, true).FirstOrDefault() as UIProcessBar;
+                        var label2 = this.Controls.Find("lab2" + outCompanyList[n].WarningItem, true).FirstOrDefault() as UILabel;
+                        CompanyCode = outCompanyList[n].WarningItem;
                         try
                         {
-                            CompanyCode = setting.WarningItem;
                             var dbSetting = listsettingDb.FirstOrDefault(x => x.WarningItem == CompanyCode);
-                            FtpHelper ftp = new FtpHelper(setting.WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
+                            FtpHelper ftp = new FtpHelper(outCompanyList[n].WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
                             string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver;
                             ftp.MakeDir(ATSDeploySaveLocation);
-                            IEnumerable<string> files = Directory.EnumerateFiles(DirectionShow, "*.*", SearchOption.AllDirectories);
-                            int i = 0;
-                            using (var client = new FluentFTP.FtpClient(setting.WarningValueSet, Program.FTPLoginUser, Program.FTPLoginPasswd))
-                            {
-                                client.Connect();
-                                foreach (var localFile in files)
-                                {
-                                    i++;
-                                    string localFileName = localFile.Substring(DirectionShow.Length + 1);
-									var remoteFile = Path.Combine(ATSDeploySaveLocation, localFileName);
-									client.UploadFile(localFile, remoteFile, FtpRemoteExists.Overwrite, true);
-									this.Invoke((MethodInvoker)delegate { 
-                                        progressBar.Value = 100 * i / files.Count();
-										progressBar.Refresh();
-										if (100 * i / files.Count() != 100)
-                                        {
-											label2.Text = 100 * i / files.Count() + "%";
-                                            label2.Refresh();
-										}
-									});
-                                }
-                            }
-                            //ftp.UploadDirectory(DirectionShow, ATSDeploySaveLocation);
+                            ftp.UploadFile(fileName, ATSDeploySaveLocation);
+                            //                   IEnumerable<string> files = Directory.EnumerateFiles(DirectionShow, "*.*", SearchOption.AllDirectories);
+                            //                   int i = 0;
+                            //                   using (var client = new FluentFTP.FtpClient(setting.WarningValueSet, Program.FTPLoginUser, Program.FTPLoginPasswd))
+                            //                   {
+                            //                       client.Connect();
+                            //                       foreach (var localFile in files)
+                            //                       {
+                            //                           i++;
+                            //                           string localFileName = localFile.Substring(DirectionShow.Length + 1);
+                            //var remoteFile = Path.Combine(ATSDeploySaveLocation, localFileName);
+                            //client.UploadFile(localFile, remoteFile, FtpRemoteExists.Overwrite, true);
+                            //this.Invoke((MethodInvoker)delegate { 
+                            //                               progressBar.Value = 100 * i / files.Count();
+                            //	progressBar.Refresh();
+                            //	if (100 * i / files.Count() != 100)
+                            //                               {
+                            //		label2.Text = 100 * i / files.Count() + "%";
+                            //                                   label2.Refresh();
+                            //	}
+                            //});
+                            //                       }
+                            //                   }
 
                             using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
                             {
                                 connection.Open();
-								string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
+                                string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
                                 connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.stationno, StationName = TempUpdatePNDetails.stationname, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
                             }
                             this.Invoke((MethodInvoker)delegate { label2.Text = "上傳成功"; });
                         }
                         catch (Exception ex)
                         {
+                            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                            {
+                                connection.Open();
+                                string sql = "insert into sys_error_msg (OutCompany,Title,ErrorMsg,CreateDate) value (@OutCompany,@Title,@ErrorMsg,@CreateDate)";
+                                connection.Execute(sql, new { OutCompany = CompanyCode, Title = @"ATS自动部署", ErrorMsg = ex.ToString(), CreateDate = DateTime.Now });
+                            }
                             this.Invoke((MethodInvoker)delegate { progressBar.Value = 0; }); // 如果在非UI线程上更新UI，使用Invoke确保在UI线程上执行
                             this.Invoke((MethodInvoker)delegate { label2.Text = ex.Message; }); // 如果在非UI线程上更新UI，使用Invoke确保在UI线程上执行
-
                         }
                     });
-                    n++;
                 }
                 Task.WhenAll(arrTask).ContinueWith(t =>
                 {
-					this.Invoke((MethodInvoker)delegate { button4_Click(null, null); });
+                    this.Invoke((MethodInvoker)delegate { button4_Click(null, null); });
                 });
-            }
-            else
-            {
-                MessageBox.Show("当前文件夹中未包含ATS程序运行的必要文件，请确认！！！\n例如:\nApplication.exe\nSetting.ini\nspec.dat", "错误提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

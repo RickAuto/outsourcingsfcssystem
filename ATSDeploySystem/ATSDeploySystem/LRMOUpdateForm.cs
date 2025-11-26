@@ -174,13 +174,16 @@ namespace ATSDeploySystem
 
                             SpnService.SPN spn = new SpnService.SPN();
                             var ds2 = spn.getPOBySPN(woString.Substring(0, 4), ref errormessage);
-                            poString = ds2.Tables[0].Rows[0]["PO"].ToString();
-                            if (poString.IsNullOrEmpty())
+                            if (ds2.Tables[0].Rows.Count > 0)
                             {
-								MessageBox.Show("当前查询工单沒有維護PO，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                button2.Enabled = false;
-                                return;
-							}
+                                poString = ds2.Tables[0].Rows[0]["PO"].ToString();
+                                if (poString.IsNullOrEmpty())
+                                {
+                                    MessageBox.Show("当前查询工单沒有維護PO，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                    button2.Enabled = false;
+                                    return;
+                                }
+                            }
 						}
 					}
 				}
@@ -211,11 +214,16 @@ namespace ATSDeploySystem
 				var itemBoxPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
                 string[] boxPnArr = new string[] { };
 				string[] cartonPnArr = new string[] { };
-                boxPnArr = itemBoxPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (itemBoxPn != null)
+                {
+                    boxPnArr = itemBoxPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                }
                 sqlSetting = "select * from warningdetailssettingtable where FormControl='CartonPn'";
                 var itemCartonPn = TempConn.Query<warningdetailssettingtable>(sqlSetting).FirstOrDefault();
-                cartonPnArr = itemCartonPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-
+                if (itemCartonPn != null)
+                {
+                    cartonPnArr = itemCartonPn.WarningValueSet.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                }
 				string SerchString = string.Format("select Model,PN,StationNo,StationStyle,StationName from {0} where model='{1}' and PN='{2}' and TerminalStatus='{3}'", SQLTableList.TablePNRoutingDetails, UpdateModel, UpdatePN, "Approved");
                 var Searchtable =  TempConn.Query<pnroutingdetails>(SerchString).ToList();
                 if (Searchtable.Count() == 0)
@@ -223,13 +231,6 @@ namespace ATSDeploySystem
                     MessageBox.Show("查询无此料号信息，请联系IE确认Routing是否建立", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
-                SerchString = "select * from otherscompany_printer_setting where PN=@PN";
-				var listSetting= TempConn.Query<otherscompany_printer_setting>(SerchString,new { PN= UpdatePN }).ToList();
-                if (listSetting.Count() == 0)
-                {
-					MessageBox.Show("查询无此料号的打印資料沒有維護，請檢查", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
-					return;
-				}
 
 				if (dg_PPIDDetails.Rows.Count != UpdateMOQty)
                 {
@@ -260,7 +261,17 @@ namespace ATSDeploySystem
                             return;
                         }
 					}
-                    if (boxPnArr.Contains(UpdatePN))
+                    if (boxPnArr.Contains(UpdatePN) || cartonPnArr.Contains(UpdatePN))
+                    {
+                        SerchString = "select * from otherscompany_printer_setting where PN=@PN";
+                        var listSetting = TempConn.Query<otherscompany_printer_setting>(SerchString, new { PN = UpdatePN }).ToList();
+                        if (listSetting.Count() == 0)
+                        {
+                            MessageBox.Show("查询无此料号的打印資料沒有維護，請檢查", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            return;
+                        }
+                    }
+					if (boxPnArr.Contains(UpdatePN))
                     {
                         SFCSService.CSFCSService service = new SFCSService.CSFCSService();
                         var data = service.TxGetPackingLoadInfoInq(new SFCSService.CTGetPackingLoadInfoReqInParm
