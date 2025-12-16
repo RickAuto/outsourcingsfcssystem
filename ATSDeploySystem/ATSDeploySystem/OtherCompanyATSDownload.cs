@@ -269,9 +269,10 @@ namespace ATSDeploySystem
                 }
                 catch (Exception Ex)
                 {
+					ReadRichBox(rth_LogShow, "ATS下载异常：" + Ex.ToString(), true);
 					DirectoryInfo dir = new DirectoryInfo(outDirectory);
 					dir.Delete(true);
-                    ReadRichBox(rth_LogShow, "ATS下载异常：" + Ex.ToString(), true);
+
                     return;
                 }
             }

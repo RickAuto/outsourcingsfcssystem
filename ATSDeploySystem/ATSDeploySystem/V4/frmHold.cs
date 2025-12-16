@@ -67,6 +67,15 @@ namespace ATSDeploySystem.V4
 								return;
 							}
 
+
+							sql = "select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
+							int num = connection.ExecuteScalar<int>(sql, hold_Record, tran);
+							if (num > 0)
+							{
+								this.ShowErrorTip("当前SN已被Hold，不能重複Hold！！");
+								return;
+							}
+
 							sql = $"insert into otherscompany_hold_record (Id,Sn,Reason1,Status,CreateTime,CreateBy,HoldType,OutCompany) VALUES(@Id,@Sn,@Reason1,@Status,@CreateTime,@CreateBy,@HoldType,@OutCompany)";
 							var rowsAffected = connection.Execute(sql, hold_Record, tran);
 
@@ -442,6 +451,7 @@ namespace ATSDeploySystem.V4
 		{
 			if (e.KeyChar == (char)Keys.Enter)
 			{
+				cobStation.DataSource = null;
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
 					if (uiComboBox2.Text == "SN")

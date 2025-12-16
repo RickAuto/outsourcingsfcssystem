@@ -438,7 +438,7 @@ namespace ATSDeploySystem
 							cartonBox = connection.Query<otherscompany_cartonbox>(sqlSearch, new { CartonId = cartonidtracking.CartonID, UseIp = ToolHelper.DisplayLocalIP() }).FirstOrDefault();
 							txtBoxId.Text = cartonBox.BoxNo;
 							txtFullBoxQty.Text = cartonBox.FullQty.ToString();
-							labBoxQty.Text = "待装："+ cartonBox.FullQty;
+							labBoxQty.Text = "待装："+ (cartonBox.FullQty- cartonBox.InBoxQty);
 						}
 					}
 					else

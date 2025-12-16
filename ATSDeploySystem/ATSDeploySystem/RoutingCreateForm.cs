@@ -385,8 +385,8 @@ namespace ATSDeploySystem
 						{
 							using (var connectionSetting = new MySqlConnection(item.WarningValueSet))
                             {
-								string sql = "select count(1) as count from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo and TerminalStatus=@TerminalStatus";
-                                int ct = connectionSetting.ExecuteScalar<int>(sql,new {Model = SerachModel, PN= SerachPN, TerminalNo= SerachVer, TerminalStatus= "Approved" });
+								string sql = "select count(1) as count from pnroutingdetails where Model=@Model and PN=@PN and TerminalNo=@TerminalNo and TerminalStatus='Approved'";
+                                int ct = connectionSetting.ExecuteScalar<int>(sql,new {Model = SerachModel, PN= SerachPN, TerminalNo= SerachVer });
                                 if (ct > 0)
                                 {
                                     continue;
