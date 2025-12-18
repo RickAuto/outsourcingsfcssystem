@@ -189,7 +189,7 @@ namespace ATSDeploySystem
 					}
 
                     LabelService.Label label = new LabelService.Label();
-                    dateCodeString = Convert.ToDateTime(label.getDateCodeYYYYMMDD(errormessage)).ToString("yy/MM/dd");
+                    dateCodeString = Convert.ToDateTime(label.getDateCodeYYYYMMDD(errormessage)).ToString("yyyy/MM/dd");
 				}
             }
         }

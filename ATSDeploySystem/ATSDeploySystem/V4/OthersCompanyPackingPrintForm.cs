@@ -853,7 +853,7 @@ namespace ATSDeploySystem
 				}
 				return Po;
 			}
-			else if (key == "[[DATE_CODE]]")
+			else if (key == "[[DATE_CODE]]1")
 			{
 				if (string.IsNullOrEmpty(DateCode))
 				{
@@ -918,7 +918,7 @@ namespace ATSDeploySystem
 				}
 				return Po;
 			}
-			else if (key == "[[DATE_CODE]]")
+			else if (key == "[[DATE_CODE]]1")
 			{
 				if (string.IsNullOrEmpty(DateCode))
 				{
