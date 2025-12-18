@@ -22,6 +22,7 @@ namespace ATSDeploySystem
         public string LoginAccount = "";
         public string woString = string.Empty;
 		public string poString = string.Empty;
+		public string dateCodeString = string.Empty;
 		public decimal woLot = 0;
         private string sqlInsert1 = "insert into otherscompanycartonidtracking(No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,IsSync,OutCompany,Mo,CreateDate,InQty,FullBoxQty) values (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@IsSync,@OutCompany,@Mo,@CreateDate,@InQty,@FullBoxQty)";
 		private string sqlInsert2 = "insert into otherscompany_cartonbox(Id,CartonId,BoxNo,CreateDate,FullQty,InBoxQty,OutCompany,MO) values (@Id,@CartonId,@BoxNo,@CreateDate,@FullQty,@InBoxQty,@OutCompany,@Mo)";
@@ -186,6 +187,9 @@ namespace ATSDeploySystem
                             }
 						}
 					}
+
+                    LabelService.Label label = new LabelService.Label();
+                    dateCodeString = Convert.ToDateTime(label.getDateCodeYYYYMMDD(errormessage)).ToString("yy/MM/dd");
 				}
             }
         }
@@ -414,8 +418,9 @@ namespace ATSDeploySystem
                                 otherscompanysfcssorting.MOUpdateTime = UpdateTime;
                                 otherscompanysfcssorting.PPID = dg_PPIDDetails.Rows[i].Cells[0].Value.ToString();
                                 otherscompanysfcssorting.PO = poString;
+                                otherscompanysfcssorting.DateCode = dateCodeString;
 
-                                otherscompanysfcssortings.Add(otherscompanysfcssorting);
+								otherscompanysfcssortings.Add(otherscompanysfcssorting);
                             }
                             int pageSize = 200;
                             int pageTotal = otherscompanysfcssortings.Count / pageSize;

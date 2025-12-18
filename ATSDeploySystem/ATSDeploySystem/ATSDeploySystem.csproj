@@ -300,6 +300,11 @@
     <Compile Include="V4\UserManager.Designer.cs">
       <DependentUpon>UserManager.cs</DependentUpon>
     </Compile>
+    <Compile Include="Web References\LabelService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
     <Compile Include="Web References\PPIDMOTest\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -411,6 +416,11 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <None Include="System.Data.DataSet.datasource" />
+    <None Include="Web References\LabelService\Label.wsdl" />
+    <None Include="Web References\LabelService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <None Include="Web References\PPIDMOTest\ATS.wsdl" />
     <None Include="Web References\PPIDMOTest\IsStandardSampleOutput.datasource">
       <DependentUpon>Reference.map</DependentUpon>
@@ -2266,6 +2276,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="hotmail_live_msn_128px_4069_easyicon.net.ico" />
+    <None Include="Web References\LabelService\Label.disco" />
     <None Include="Web References\SpnService\SPN.disco" />
     <None Include="Web References\WoService\WO.disco" />
     <None Include="Web References\PPIDMOTest\ATS.disco" />
@@ -2310,6 +2321,17 @@
       </CachedDynamicPropName>
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>ATSDeploySystem_PPIDMOTest_ATS</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/Label.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\LabelService\</RelPath>
+      <UpdateFromURL>http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/Label.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>ATSDeploySystem_LabelService_Label</CachedSettingsPropName>
     </WebReferenceUrl>
     <WebReferenceUrl Include="http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/SPN.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>

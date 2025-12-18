@@ -72,5 +72,15 @@ namespace ATSDeploySystem.Properties {
                 return ((string)(this["ATSDeploySystem_SpnService_SPN"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://wnc-sfcs-ap.wnc.com.tw/sfcs_webservice/Label.asmx")]
+        public string ATSDeploySystem_LabelService_Label {
+            get {
+                return ((string)(this["ATSDeploySystem_LabelService_Label"]));
+            }
+        }
     }
 }

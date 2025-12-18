@@ -24,10 +24,11 @@ namespace ATSDeploySystem
 {
 	public partial class OthersCompanyPackingPrintForm : UIForm
 	{
-		private static ApplicationClass labApp = null;
+		private static ApplicationClass labApp = new ApplicationClass();
 		private static string CartonId = string.Empty;
 		private static string BoxId = string.Empty;
 		private static string Po = string.Empty;
+		private static string DateCode = string.Empty;
 		private static bool Lock = false;
 		private static List<otherscompany_printer_setting> listCartonPrintInfo = null;
 		private static List<otherscompany_printer_setting> listBoxPrintInfo = null;
@@ -275,6 +276,7 @@ namespace ATSDeploySystem
 				var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = sn });
 				string Mo = sfcssorting.MO;
 				Po = sfcssorting.PO;
+				DateCode = sfcssorting.DateCode;
 				if (sfcssorting == null)
 				{
 					uiRichTextBox1.AppendText("序号不存在:当前测试序号SFCS系统中不存在，请确认！！！");
@@ -564,17 +566,18 @@ namespace ATSDeploySystem
 			int stationNo = cobStationNo.Text.Trim().ToInt();
 			string model = cobModel.Text.Trim();
 			string pn = cobPn.Text.Trim();
-			string cartonId = txtCartonId2.Text.Trim();
+		    CartonId = txtCartonId2.Text.Trim();
 			int NoPack = labNoPack2.Text.Substring(4).ToInt();
 			int Packed = labPacked2.Text.Substring(4).ToInt();
 			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 			{
 				#region 检测资料是否符合要求
 
-				string ReadSqlString = "select OutCompanyCode,MO, Model,PN from otherscompanysfcssorting where PPID=@PPID";
+				string ReadSqlString = "select OutCompanyCode,MO, Model,PN,DateCode from otherscompanysfcssorting where PPID=@PPID";
 				var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = sn });
 				string Mo = sfcssorting.MO;
 				Po = sfcssorting.PO;
+				DateCode = sfcssorting.DateCode;
 				if (sfcssorting == null)
 				{
 					uiRichTextBox2.AppendText("序号不存在:当前测试序号SFCS系统中不存在，请确认！！！");
@@ -641,13 +644,13 @@ namespace ATSDeploySystem
 
 				#region 开始包装
 				string sqlUpdate = "update otherscompanycartonidtracking set InQty=InQty+1 where CartonID=@CartonID";
-				connection.Execute(sqlUpdate, new { CartonID = cartonId });
+				connection.Execute(sqlUpdate, new { CartonID = CartonId });
 				if (NoPack == 1)
 				{
 					InitPackingPanel2("Carton");
 					sqlUpdate = "update otherscompanycartonidtracking set IsClosed=1 where CartonID=@CartonID";
-					connection.Execute(sqlUpdate, new { CartonID = cartonId });
-					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonId }), "update");
+					connection.Execute(sqlUpdate, new { CartonID = CartonId });
+					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = CartonId }), "update");
 
 					btnCartonPrinter2_Click(null, null);
 				}
@@ -705,6 +708,7 @@ namespace ATSDeploySystem
 					sqlSearch = "select *from otherscompanysfcssorting where MO=@MO limit 1";
 					var sfcssorting = connection.Query<otherscompanysfcssorting>(sqlSearch, new { MO = model.Mo }).FirstOrDefault();
 					Po = sfcssorting.PO;
+					DateCode = sfcssorting.DateCode;
 					string sqlUpdate = "update otherscompanycartonidtracking set IsClosed=1 where CartonId=@CartonId";
 					connection.Execute(sqlUpdate, new { CartonId = strCartonOrBox });
 					InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonId = strCartonOrBox }), "update");
@@ -796,7 +800,7 @@ namespace ATSDeploySystem
 					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
 					labApp = new ApplicationClass();
 					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
+					string strDocName = $"{baseDirectory}Lab\\{printerInfo.LabName}";
 					labApp.Documents.Open(strDocName);
 					Document activeDocument = labApp.ActiveDocument;
 					activeDocument.Printer.SwitchTo(Printer);
@@ -848,6 +852,14 @@ namespace ATSDeploySystem
 					return "";
 				}
 				return Po;
+			}
+			else if (key == "[[DATE_CODE]]")
+			{
+				if (string.IsNullOrEmpty(DateCode))
+				{
+					return "";
+				}
+				return DateCode;
 			}
 			else if (key == "[[QTY]]1")
 			{
@@ -905,6 +917,14 @@ namespace ATSDeploySystem
 					return "";
 				}
 				return Po;
+			}
+			else if (key == "[[DATE_CODE]]")
+			{
+				if (string.IsNullOrEmpty(DateCode))
+				{
+					return "";
+				}
+				return DateCode;
 			}
 			else if (key == "[[QTY]]1")
 			{
@@ -997,7 +1017,7 @@ namespace ATSDeploySystem
 					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
 					labApp = new ApplicationClass();
 					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
+					string strDocName = $"{baseDirectory}Lab\\{printerInfo.LabName}";
 					labApp.Documents.Open(strDocName);
 					Document activeDocument = labApp.ActiveDocument;
 					activeDocument.Printer.SwitchTo(Printer);
@@ -1024,9 +1044,10 @@ namespace ATSDeploySystem
 				foreach (var printerInfo in listCartonPrintInfo)
 				{									
 					string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
-					labApp = new ApplicationClass();
+
 					string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-					string strDocName = $"{baseDirectory}\\Lab\\{printerInfo.LabName}";
+					string strDocName = $"{baseDirectory}Lab\\{printerInfo.LabName}";
+					//string strDocName = $"{baseDirectory}Lab\\81VPAF15.G06-BOX_EF.Lab";
 					labApp.Documents.Open(strDocName);
 					Document activeDocument = labApp.ActiveDocument;
 					activeDocument.Printer.SwitchTo(Printer);

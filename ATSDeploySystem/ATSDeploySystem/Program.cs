@@ -57,6 +57,7 @@ namespace ATSDeploySystem
                 Properties.Settings.Default["ATSDeploySystem_PPIDMOTest_ATS"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/ATS.asmx";
 				Properties.Settings.Default["ATSDeploySystem_SFCSService_CSFCSService"] = "http://v2haproxy_vip.wneweb.com.tw:9999/Services/SFCSService.svc/SFCS";
 				Properties.Settings.Default["ATSDeploySystem_SpnService_SPN"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/SPN.asmx";
+				Properties.Settings.Default["ATSDeploySystem_LabelService_Label"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/Label.asmx";
 				Properties.Settings.Default.Save();
                 langType = LangType.vi;
 

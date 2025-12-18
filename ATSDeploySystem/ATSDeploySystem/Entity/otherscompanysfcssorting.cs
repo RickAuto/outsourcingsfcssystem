@@ -78,5 +78,7 @@ namespace ATSDeploySystem
         public string PackingTime { get; set; }
 
         public string PO { get; set; }
-    }
+
+		public string DateCode { get; set; }
+	}
 }
