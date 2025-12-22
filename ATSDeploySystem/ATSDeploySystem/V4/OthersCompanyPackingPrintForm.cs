@@ -24,7 +24,7 @@ namespace ATSDeploySystem
 {
 	public partial class OthersCompanyPackingPrintForm : UIForm
 	{
-		private static ApplicationClass labApp = new ApplicationClass();
+		private static ApplicationClass labApp = null;
 		private static string CartonId = string.Empty;
 		private static string BoxId = string.Empty;
 		private static string Po = string.Empty;
@@ -37,7 +37,7 @@ namespace ATSDeploySystem
 		public OthersCompanyPackingPrintForm()
 		{
 			InitializeComponent();
-		}
+        }
 
 		private void btnSearchRoute_Click(object sender, EventArgs e)
 		{
@@ -232,7 +232,15 @@ namespace ATSDeploySystem
 		{
 			btnSearchRoute.Enabled = true;
 			InitialModelItems();
-		}
+			try
+			{
+				labApp = new ApplicationClass();
+			}
+			catch
+			{
+				this.ShowErrorDialog2("該功能必須安裝CodeSolft");
+			}
+        }
 
 		private void InitialModelItems()
 		{

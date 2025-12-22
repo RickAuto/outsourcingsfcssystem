@@ -189,7 +189,7 @@ namespace ATSDeploySystem
 					}
 
                     LabelService.Label label = new LabelService.Label();
-                    dateCodeString = Convert.ToDateTime(label.getDateCodeYYYYMMDD(errormessage)).ToString("yyyy/MM/dd");
+                    dateCodeString = DateTime.Now.ToString("yyyy/MM/dd");
 				}
             }
         }
@@ -428,7 +428,7 @@ namespace ATSDeploySystem
 							{
                                 var pageData = otherscompanysfcssortings.Skip(i * pageSize).Take(pageSize).ToList();
                                 if (pageData.Count > 0) {
-                                    connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", pageData, tran);
+                                    connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO,DateCode) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO,@DateCode)", pageData, tran);
                                     this.SetWaitFormDescription("工單正在上傳中,請稍後..." + ((i + 1) / (double)(pageTotal + 1)).ToString("0.0%"));
 								}
                                 else 
