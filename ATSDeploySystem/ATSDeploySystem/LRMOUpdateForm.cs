@@ -22,8 +22,8 @@ namespace ATSDeploySystem
         public string LoginAccount = "";
         public string woString = string.Empty;
 		public string poString = string.Empty;
-		public string dateCodeString = string.Empty;
-		public decimal woLot = 0;
+		public string dateCodeString = DateTime.Now.ToString("yyyy/MM/dd");
+        public decimal woLot = 0;
         private string sqlInsert1 = "insert into otherscompanycartonidtracking(No,CartonID,Model,PN,FullQty,InBoxQty,SN1Checked,SN2Checked,IsSync,OutCompany,Mo,CreateDate,InQty,FullBoxQty) values (@No,@CartonID,@Model,@PN,@FullQty,@InBoxQty,@SN1Checked,@SN2Checked,@IsSync,@OutCompany,@Mo,@CreateDate,@InQty,@FullBoxQty)";
 		private string sqlInsert2 = "insert into otherscompany_cartonbox(Id,CartonId,BoxNo,CreateDate,FullQty,InBoxQty,OutCompany,MO) values (@Id,@CartonId,@BoxNo,@CreateDate,@FullQty,@InBoxQty,@OutCompany,@Mo)";
 		private string sqlDelete1 = "delete from otherscompanycartonidtracking where Mo=@Mo";
@@ -187,9 +187,6 @@ namespace ATSDeploySystem
                             }
 						}
 					}
-
-                    LabelService.Label label = new LabelService.Label();
-                    dateCodeString = DateTime.Now.ToString("yyyy/MM/dd");
 				}
             }
         }
@@ -459,7 +456,7 @@ namespace ATSDeploySystem
                     using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                     {
 						connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
-						connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO)", otherscompanysfcssortings);
+						connection.Execute("insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO,DateCode) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO,@DateCode)", otherscompanysfcssortings);
 					}
 
                     TempConn.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode });

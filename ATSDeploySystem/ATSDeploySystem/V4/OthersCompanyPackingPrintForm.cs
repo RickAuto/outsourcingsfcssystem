@@ -653,7 +653,13 @@ namespace ATSDeploySystem
 				#region 开始包装
 				string sqlUpdate = "update otherscompanycartonidtracking set InQty=InQty+1 where CartonID=@CartonID";
 				connection.Execute(sqlUpdate, new { CartonID = CartonId });
-				if (NoPack == 1)
+                InsertTask(sqlUpdate, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = CartonId }), "update");
+
+                string sqlInsert = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
+                connection.Execute(sqlInsert, new { No = SnowFlakeId.Instance().Next(), OutCompanyCode = Program.CompanyCode, Mo = Mo, Model = model, PN = pn, SN = sn, SN1 = "", SN2 = "", CartonID = txtCartonId2.Text.Trim(), StationID = cobStationNo.Text, StationName = cobStationName.Text, TestTime = DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = Program.CompanyCode + "Line" });
+                InsertTask(sqlInsert, Newtonsoft.Json.JsonConvert.SerializeObject(new { No = SnowFlakeId.Instance().Next(), OutCompanyCode = Program.CompanyCode, Mo = Mo, Model = model, PN = pn, SN = sn, SN1 = "", SN2 = "", CartonID = txtCartonId2.Text.Trim(), StationID = cobStationNo.Text, StationName = cobStationName.Text, TestTime = DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = Program.CompanyCode + "Line" }), "insert");
+
+                if (NoPack == 1)
 				{
 					InitPackingPanel2("Carton");
 					sqlUpdate = "update otherscompanycartonidtracking set IsClosed=1 where CartonID=@CartonID";
@@ -666,8 +672,6 @@ namespace ATSDeploySystem
 				{
 					InitPackingPanel2("");
 				}
-				string sqlInsert = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
-				connection.Execute(sqlInsert, new { No = SnowFlakeId.Instance().Next(), OutCompanyCode = Program.CompanyCode, Mo = Mo, Model = model, PN = pn, SN = sn, SN1 = "", SN2 = "", CartonID = txtCartonId2.Text.Trim(), StationID = cobStationNo.Text, StationName = cobStationName.Text, TestTime = DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = Program.CompanyCode + "Line" });
 				uiRichTextBox2.AppendText(sn + "已包装完成 \r\n");
 				Reset2();
 				#endregion

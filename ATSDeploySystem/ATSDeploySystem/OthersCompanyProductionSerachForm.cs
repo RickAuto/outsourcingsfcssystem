@@ -80,8 +80,8 @@ namespace ATSDeploySystem
             SerchDetails(Serachstring, SearchCartonIDeColumnName);
         }
 
-        private string SearchPPIDTableString = "select No,Mo,Model,PN,SN,SN1,SN2,CartonID,BoxNo, StationID,StationName,TestTime, TestResult,CreateBy ";
-        private string[] SearchPPIDTableColumnName = { "序號", "工單", "機種", "料號", "PSN", "SN1", "SN2", "CartonID", "盒號", "站别序号", "站别名称", "测试时间", "测试结果","操作人" };
+        private string SearchPPIDTableString = "select No,Mo,Model,PN,SN,SN1,SN2,CartonID,BoxNo, StationID,StationName,TestTime, TestResult,CreateBy,OutCompanyCode ";
+        private string[] SearchPPIDTableColumnName = { "序號", "工單", "機種", "料號", "PSN", "SN1", "SN2", "CartonID", "盒號", "站别序号", "站别名称", "测试时间", "测试结果","操作人", "廠商" };
 
         private void by工單查詢ToolStripMenuItem_Click(object sender, EventArgs e)
         {

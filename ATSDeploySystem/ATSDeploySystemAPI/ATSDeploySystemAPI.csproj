@@ -208,6 +208,8 @@
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\AtsStationController.cs" />
+    <Compile Include="Core\Attribute\LogAttribute.cs" />
+    <Compile Include="Core\Enum\OperEnum.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
