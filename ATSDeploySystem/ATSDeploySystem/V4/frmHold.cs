@@ -19,6 +19,7 @@ namespace ATSDeploySystem.V4
 {
 	public partial class frmHold : UIEditForm
 	{
+		private static long groupId = 0;
 		public frmHold()
 		{
 			InitializeComponent();
@@ -39,7 +40,8 @@ namespace ATSDeploySystem.V4
 
 		private void AddHold()
 		{
-			if (CheckData1())
+            groupId = SnowFlakeId.Instance().Next();
+            if (CheckData1())
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
@@ -182,7 +184,9 @@ namespace ATSDeploySystem.V4
 
 		private void EditHold()
 		{
-			if (CheckData2())
+			groupId = SnowFlakeId.Instance().Next();
+
+            if (CheckData2())
 			{
 				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
 				{
@@ -329,7 +333,7 @@ namespace ATSDeploySystem.V4
 								var cartonInfo = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
 								if (cartonInfo.InQty == 0)
 								{
-									sql = $"update otherscompanycartonidtracking set IsClosed=0 where CartonID=@CartonID";
+									sql = $"update otherscompanycartonidtracking set IsClosed=0,SN1Checked=0,SN2Checked=0 where CartonID=@CartonID";
 									connection.Execute(sql, new { CartonID = cartonBoxInfo.CartonId }, tran);
 									InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = cartonBoxInfo.CartonId }), "update", tran, connection);
 								}
@@ -389,14 +393,18 @@ namespace ATSDeploySystem.V4
 							}
 							if (listStationDto.Any(x => x.StationId >= hold_Record.ToStation && x.StationName.ToUpper() == "PACKING"))
 							{
-								sql = "update otherscompanycartonidtracking set InQty=0, InBoxQty=0,UseIp=null,IsClosed=0 where  CartonID=@CartonID";
+								sql = "update otherscompanycartonidtracking set InQty=0, InBoxQty=0,UseIp=null,IsClosed=0,SN1Checked=0,SN2Checked=0 where  CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
 								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update",tran, connection);
 								sql = "update otherscompany_cartonbox set InBoxQty=0,UseIp=null,IsClosed=0 where  CartonID=@CartonID";
 								connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
 								InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update", tran, connection);
 							}
-						}
+
+							sql = "update otherscompany_carton_setting set IsActive=0 where CartonId=@CartonId and IsActive=1";
+                            connection.Execute(sql, new { CartonID = hold_Record.Sn }, tran);
+                            InsertTask(sql, Newtonsoft.Json.JsonConvert.SerializeObject(new { CartonID = hold_Record.Sn }), "update", tran, connection);
+                        }
 						tran.Commit();
 						Reset();
 						this.ShowSuccessTip("解HOLD成功！");
@@ -523,7 +531,8 @@ namespace ATSDeploySystem.V4
 			todo.OutCompany = Program.CompanyCode;
 			todo.CreateBy = Program.LoginUser;
 			todo.CreateTime = DateTime.Now;
-			string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+			todo.GroupId = groupId;
+            string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime,GroupId) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime,@GroupId)";
 			connection.Execute(todoSql, todo, tran);
 
 		}

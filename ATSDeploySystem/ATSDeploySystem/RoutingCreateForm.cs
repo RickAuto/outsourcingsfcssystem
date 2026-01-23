@@ -572,7 +572,18 @@ namespace ATSDeploySystem
 							}
 							else
 							{
-								sql = "update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
+                                sql = "select count(1) as count from pnroutingdetails where TerminalNo=@TerminalNo";
+                                ct = connectionSetting.ExecuteScalar<int>(sql, new { TerminalNo = SerachVer });
+                                if (ct == 0)
+                                {
+                                    string Instring = "insert into pnroutingdetails (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle,CreateAccount,CreateTime) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle,@CreateAccount,@CreateTime)";
+                                    foreach (var pbrounting in Searchtable)
+                                    {
+                                        connectionSetting.Execute(Instring, pbrounting);
+                                    }
+                                }
+
+                                sql = "update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN and TerminalStatus='Approved'";
 								connectionSetting.Execute(sql, new { Model = SerachModel, PN = SerachPN });
 
 								sql = string.Format("update {0} set TerminalStatus='Approved',ApproveAccount='{1}',ApproveTime='{2}' where model='{3}' and PN='{4}' and TerminalNo='{5}'", SQLTableList.TablePNRoutingDetails, LoginAccount, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), SerachModel, SerachPN, SerachVer);

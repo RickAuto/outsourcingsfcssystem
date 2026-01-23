@@ -166,6 +166,7 @@
     <Compile Include="Entity\otherscompanypnrouting.cs" />
     <Compile Include="Entity\otherscompanysfcssorting.cs" />
     <Compile Include="Entity\otherscompany_cartonbox.cs" />
+    <Compile Include="Entity\otherscompany_carton_setting.cs" />
     <Compile Include="Entity\otherscompany_hold_record.cs" />
     <Compile Include="Entity\otherscompany_mo.cs" />
     <Compile Include="Entity\otherscompany_printer_record.cs" />

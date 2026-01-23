@@ -104,15 +104,10 @@ namespace ATSDeploySystem.V4
 
 							using (var db = new MySqlConnection(dbSetting.WarningValueSet))
 							{
-								sql = "select max(time) from versioncheck";
-								string maxTime = db.Query<string>(sql).First();
-								if (db.ExecuteScalar<int>(sql, versioncheck) == 0)
-								{
-									sql = "update versioncheck set VersionStatus='Hold' where time !=@Time";
-									db.Execute(sql, new { Time = maxTime });
-									sql = "insert into versioncheck(VersionStatus,VersionNumber,Time,Marks)values(@VersionStatus,@VersionNumber,@Time,@Marks)";
-									db.Execute(sql, versioncheck);
-								}
+								sql = "update versioncheck set VersionStatus='Hold'";
+								db.Execute(sql);
+								sql = "insert into versioncheck(VersionStatus,VersionNumber,Time,Marks)values(@VersionStatus,@VersionNumber,@Time,@Marks)";
+								db.Execute(sql, versioncheck);
 							}
 							this.HideWaitForm();
 						}
@@ -121,12 +116,6 @@ namespace ATSDeploySystem.V4
 					{
 						continue;
 					}
-				}
-				string sqlQuery = "select count(1) from versioncheck where VersionNumber=@VersionNumber";
-				if (connection.ExecuteScalar<int>(sqlQuery, versioncheck) == 0)
-				{
-					string sqlInsert = "insert into versioncheck(VersionStatus,VersionNumber,Time,Marks)values(@VersionStatus,@VersionNumber,@Time,@Marks)";
-					connection.Execute(sqlInsert, versioncheck);
 				}
 				this.HideWaitForm();
 				this.ShowSuccessTip("上線成功!");

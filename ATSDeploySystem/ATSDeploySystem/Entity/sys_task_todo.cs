@@ -69,6 +69,6 @@ namespace ATSDeploySystem
         /// Nullable:False
         /// </summary>           
         public bool IsSync { get; set; } = false;
-
+        public long GroupId { get; set; }
     }
 }

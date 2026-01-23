@@ -112,8 +112,8 @@ namespace ATSDeploySystem
         /// <param name="Sql"></param>
         /// <param name="SqlParm"></param>
         /// <param name="Type"></param>
-        public static void InsertTaskTodo(string Sql, object SqlParm,string Type)
-		{
+        public static void InsertTaskTodo(string Sql, object SqlParm, string Type, long GroupId = 0)
+        {
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
                 connection.Open();
@@ -125,10 +125,11 @@ namespace ATSDeploySystem
                 todo.OutCompany = Program.CompanyCode;
                 todo.CreateBy = Program.LoginUser;
                 todo.CreateTime = DateTime.Now;
-                string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+                todo.GroupId = GroupId;
+                string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime,GroupId) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime,@GroupId)";
                 connection.Execute(todoSql, todo);
             }
-		}
+        }
 
 		public static void InsertErrorLog(string Keyword, string Control, string ErrorMsg)
 		{

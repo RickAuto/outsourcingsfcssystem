@@ -11,6 +11,7 @@ using System.IO;
 using System.Diagnostics;
 using MySql.Data.MySqlClient;
 using Dapper;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
 
 
 namespace ATSDeploySystem
@@ -305,7 +306,13 @@ namespace ATSDeploySystem
 
         private void cmb_SearchModel_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+            {
+                string SearchModel = cmb_SearchModel.Text.Trim();
+                string sql = "SELECT distinct Pn FROM atspndetails WHERE model = @model AND status = 'Approved'";
+                var listPn = connection.Query<string>(sql, new {model = SearchModel }).ToList();
+                cmb_SerachPN.DataSource = listPn;
+            }
         }
 
         private void label1_Click(object sender, EventArgs e)

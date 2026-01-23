@@ -17,11 +17,14 @@ using slnWncReq.Models.DB;
 using Sunny.UI;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
 using WNC.Equipment;
+using ATSDeploySystem.SFCSService;
+using static WNC.Equipment.DielectricAnalyer7430;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
 
 
 namespace ATSDeploySystem
 {
-    public partial class OthersCompanyPackingForm : Form
+    public partial class OthersCompanyPackingForm : UIForm
     {
 
         string SettingFileLocation = "D:\\SFCSSortingSystemIni\\Setting.ini";
@@ -76,46 +79,17 @@ namespace ATSDeploySystem
         private void ReadRichBox(RichTextBox rtb, string TextInfo, bool CheckWarning)
         {
             TextInfo = DateTime.Now.ToString("yyyyMMdd-HH:mm:ss   :") + TextInfo;
-            if (rtb.InvokeRequired)
+            rtb.AppendText(TextInfo + "\r\n");
+
+            if (CheckWarning)
             {
-                setRichBox srb = new setRichBox(ReadRichBox);
-                rtb.Invoke(srb, new object[] { rtb, TextInfo, CheckWarning });
+                rth_LogShow.BackColor = Color.Red;
             }
             else
             {
-                rtb.Clear();
-                rtb.HideSelection = false;
-                rtb.AppendText(TextInfo + "\r\n");
-                if (CheckWarning)
-                {
-                    rth_LogShow.BackColor = Color.Red;
-                }
-                else
-                {
-                    rth_LogShow.BackColor = SystemColors.Window;
-                }
+                rth_LogShow.BackColor = SystemColors.Window;
             }
-        }
-        private void ReadRichBox_2(RichTextBox rtb, string TextInfo, bool CheckWarning)
-        {
-            if (rtb.InvokeRequired)
-            {
-                setRichBox srb = new setRichBox(ReadRichBox);
-                rtb.Invoke(srb, new object[] { rtb, TextInfo, CheckWarning });
-            }
-            else
-            {
-                rtb.HideSelection = false;
-                rtb.AppendText(TextInfo + "\r\n");
-                if (CheckWarning)
-                {
-                    rth_LogShow.BackColor = Color.Red;
-                }
-                else
-                {
-                    rth_LogShow.BackColor = SystemColors.Window;
-                }
-            }
+            
         }
 
 
@@ -234,6 +208,15 @@ namespace ATSDeploySystem
                     string StationID = cmb_SerchStationNo.Text.Trim();
                     string StationName = cmb_SearchStationName.Text.Trim();
                     string CartonID = txt_CartonID.Text.ToUpper().Trim();
+
+                    string _sPSNLength = txtPSNLength.Text.Trim().ToUpper();
+                    string _sPSNFirstWord = txtPSNFirstWord.Text.Trim().ToUpper();
+                    string _sPSNLength1 = txtPSNLength1.Text.Trim().ToUpper();
+                    string _sPSNFirstWord1 = txtPSNFirstWord1.Text.Trim().ToUpper();
+                    string _sPSNLength2 = txtPSNLength2.Text.Trim().ToUpper();
+                    string _sPSNFirstWord2 = txtPSNFirstWord2.Text.Trim().ToUpper();
+
+                    long groupId = SnowFlakeId.Instance().Next();
                     int CartionIDQty = 0;
                     if (CartonID == "")
                     {
@@ -245,6 +228,30 @@ namespace ATSDeploySystem
                     {
                         ReadRichBox(rth_LogShow, "请输入当前箱号满箱数量", true);
                         txt_CartonIDQty.Focus();
+                        return;
+                    }
+                    else if (_sPSNLength=="")
+                    {
+                        ReadRichBox(rth_LogShow, "PSN長度需要設定", true);
+                        txt_CartonIDQty.Focus();
+                        return;
+                    }
+                    else if (_sPSNFirstWord == "")
+                    {
+                        ReadRichBox(rth_LogShow, "FirstWord需要設定", true);
+                        txt_CartonIDQty.Focus();
+                        return;
+                    }
+                    else if (ch_SN1.Checked&&( _sPSNLength1 == ""|| _sPSNFirstWord1 == ""))
+                    {
+                        ReadRichBox(rth_LogShow, "SN1長度和FirstWord1需要設定", true);
+                        txtPSNLength1.Focus();
+                        return;
+                    }
+                    else if (ch_SN2.Checked && (_sPSNLength2 == "" || _sPSNFirstWord2 == ""))
+                    {
+                        ReadRichBox(rth_LogShow, "SN2長度和FirstWord2需要設定", true);
+                        txtPSNLength2.Focus();
                         return;
                     }
                     else
@@ -273,6 +280,41 @@ namespace ATSDeploySystem
                             ReadCartonIDSN1Check = ReadData.SN1Checked.Value;
                             ReadCartonIDSN2Check = ReadData.SN2Checked.Value;
                         }
+
+                        ReadSqlString = "select * from otherscompany_carton_setting where CartonId=@CartonId and IsActive=1";
+                        otherscompany_carton_setting cartonSetting = connection.QueryFirstOrDefault<otherscompany_carton_setting>(ReadSqlString, new { CartonID = CartonID });
+                        if (cartonSetting == null)
+                        {
+                            ReadSqlString = "insert into otherscompany_carton_setting(Id,CartonId,Length,FirstWord,Length1,FirstWord1,Length2,FirstWord2,CreateBy,CreateDate) VALUES(@Id,@CartonId,@Length,@FirstWord,@Length1,@FirstWord1,@Length2,@FirstWord2,@CreateBy,@CreateDate)";
+                            cartonSetting = new otherscompany_carton_setting();
+                            cartonSetting.Id = SnowFlakeId.Instance().Next();
+                            cartonSetting.CartonId = CartonID;
+                            cartonSetting.Length = _sPSNLength.ToInt();
+                            cartonSetting.FirstWord = _sPSNFirstWord;
+                            if (ch_SN1.Checked)
+                            {
+                                cartonSetting.Length1 = _sPSNLength1.ToInt();
+                                cartonSetting.FirstWord1 = _sPSNFirstWord1;
+                            }
+                            if (ch_SN2.Checked)
+                            {
+                                cartonSetting.Length2 = _sPSNLength2.ToInt();
+                                cartonSetting.FirstWord2 = _sPSNFirstWord2;
+                            }
+                            cartonSetting.CreateBy = Program.LoginUser;
+                            cartonSetting.CreateDate = DateTime.Now;
+                            connection.Execute(ReadSqlString, cartonSetting);
+                            Program.InsertTaskTodo(ReadSqlString, cartonSetting, "insert", groupId);
+                        }
+                        else
+                        {
+                            txtPSNLength.Text = cartonSetting.Length.ToString();
+                            txtPSNLength1.Text = cartonSetting.Length1.ToString();
+                            txtPSNLength2.Text = cartonSetting.Length2.ToString();
+                            txtPSNFirstWord.Text = cartonSetting.FirstWord;
+                            txtPSNFirstWord1.Text = cartonSetting.FirstWord1;
+                            txtPSNFirstWord2.Text = cartonSetting.FirstWord2;
+                        }
                         #endregion
 
                         #region #. 自检CartonID信息 
@@ -281,10 +323,9 @@ namespace ATSDeploySystem
                         if (ReadCartonIDModel == "")//没有当前箱号信息，写入服务器
                         {
                             if (DialogResult.Yes == MessageBox.Show("请确认当前作业信息是否正确\n机种:" + Model + "\n料号:" + PN + "\n箱号:" + CartonID + "\n满箱数量:" + CartionIDQty + "\n串号SN1是否串号:" + (ch_SN1.Checked ? "是" : "否") + "\n串号SN2是否串号:" + (ch_SN2.Checked ? "是" : "否"), "提示框", MessageBoxButtons.YesNo, MessageBoxIcon.Information))
-
                             {
                                 string InsertString = "insert into otherscompanycartonidtracking (No,CartonID,Model,PN,FullQty,InQty,SN1Checked,SN2Checked,OutCompany) value (@No,@CartonID,@Model,@PN,@FullQty,@InQty,@SN1Checked,@SN2Checked,@OutCompany)";
-                                connection.Execute(InsertString, new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InQty = 0, SN1Checked = (ch_SN1.Checked ? 1 : 0), SN2Checked = (ch_SN1.Checked ? 1 : 0), OutCompany = Program.CompanyCode });
+                                connection.Execute(InsertString, new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InQty = 0, SN1Checked = (ch_SN1.Checked ? 1 : 0), SN2Checked = (ch_SN2.Checked ? 1 : 0), OutCompany = Program.CompanyCode });
 
 								sys_task_todo todo = new sys_task_todo();
 								todo.Id = SnowFlakeId.Instance().Next();
@@ -294,7 +335,9 @@ namespace ATSDeploySystem
 								todo.OutCompany = Program.CompanyCode;
 								todo.CreateBy = Program.LoginUser;
 								todo.CreateTime = DateTime.Now;
-								string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+                                todo.GroupId = groupId;
+
+                                string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime,GroupId) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime,@GroupId)";
 								connection.Execute(todoSql, todo);
 
 								ReadCartonIDFullQty = CartionIDQty;
@@ -339,7 +382,7 @@ namespace ATSDeploySystem
                         #endregion
 
                         #region #.信息检查OK，设置界面
-                        btn_SetCartonID.Text = "重新设定";
+                        btn_SetCartonID.Text = "重新/r/n设定";
                         txt_CartonID.Enabled = false;
                         txt_CartonIDQty.Enabled = false;
                         txt_PSN.Clear();
@@ -366,6 +409,12 @@ namespace ATSDeploySystem
                         }
                         label10.Text = ReadCartonIDInBoxQty.ToString();
                         label11.Text = (ReadCartonIDFullQty - ReadCartonIDInBoxQty).ToString();
+                        txtPSNLength.Enabled = false;
+                        txtPSNFirstWord.Enabled = false;
+                        txtPSNLength1.Enabled = false;
+                        txtPSNLength2.Enabled = false;
+                        txtPSNFirstWord1.Enabled = false;
+                        txtPSNFirstWord2.Enabled = false;
                         #endregion
 
                     }
@@ -383,10 +432,29 @@ namespace ATSDeploySystem
                     ch_SN1.CheckState = CheckState.Unchecked;
                     txt_SN1.Clear();
                     txt_SN1.Enabled = true;
+                    txtPSNFirstWord1.Clear();
+                    txtPSNLength1.Clear();
+                    txtPSNFirstWord1.Enabled = true;
+                    txtPSNLength1.Enabled = true;
 
                     ch_SN2.CheckState = CheckState.Unchecked;
                     txt_SN2.Clear();
                     txt_SN2.Enabled = true;
+                    txtPSNFirstWord2.Clear();
+                    txtPSNLength2.Clear();
+                    txtPSNFirstWord2.Enabled = true;
+                    txtPSNLength2.Enabled = true;
+
+                    txtPSNLength.Enabled = true;
+                    txtPSNFirstWord.Enabled = true;
+
+                    rth_LogShow.Clear();
+                    ReadCartonIDModel = "";
+                    ReadCartonIDPN = "";
+                    ReadCartonIDFullQty = 0;
+                    ReadCartonIDInBoxQty = 0;
+                    ReadCartonIDSN1Check = 0;
+                    ReadCartonIDSN2Check = 0;
                     #endregion
                 }
             }
@@ -397,6 +465,22 @@ namespace ATSDeploySystem
             {
                 txt_PSN.Text = txt_PSN.Text.Trim().ToUpper();
                 string _sImputMAC = txt_PSN.Text;
+                int len = txtPSNLength.Text.ToInt();
+                string firstWord = txtPSNFirstWord.Text;
+                if (_sImputMAC.Length!= len)
+                {
+                    ReadRichBox(rth_LogShow, "輸入的PSN長度與設定的長度不一致！！！", true);
+                    txt_PSN.Focus();
+                    return;
+                }
+
+                if (!_sImputMAC.StartsWith(firstWord))
+                {
+                    ReadRichBox(rth_LogShow, "輸入的PSN開始碼與設定的開始碼不一致！！！", true);
+                    txt_PSN.Focus();
+                    return;
+                }
+
                 if (ch_SN1.Checked)
                 {
                     txt_SN1.Focus();
@@ -414,6 +498,23 @@ namespace ATSDeploySystem
             if (e.KeyChar == (char)13)
             {
                 txt_SN1.Text = txt_SN1.Text.Trim().ToUpper();
+
+                int len = txtPSNLength1.Text.ToInt();
+                string firstWord = txtPSNFirstWord1.Text;
+                if (txt_SN1.Text.Length != len)
+                {
+                    ReadRichBox(rth_LogShow, "輸入的SN1長度與設定的長度不一致！！！", true);
+                    txt_SN1.Focus();
+                    return;
+                }
+
+                if (!txt_SN1.Text.StartsWith(firstWord))
+                {
+                    ReadRichBox(rth_LogShow, "輸入的SN1開始碼與設定的開始碼不一致！！！", true);
+                    txt_SN1.Focus();
+                    return;
+                }
+
                 if (ch_SN2.Checked)
                 {
                     txt_SN2.Focus();
@@ -431,6 +532,21 @@ namespace ATSDeploySystem
             if (e.KeyChar == (char)13)
             {
                 txt_SN2.Text = txt_SN2.Text.Trim().ToUpper();
+                int len = txtPSNLength2.Text.ToInt();
+                string firstWord = txtPSNFirstWord2.Text;
+                if (txt_SN2.Text.Length != len)
+                {
+                    ReadRichBox(rth_LogShow, "輸入的SN2長度與設定的長度不一致！！！", true);
+                    txt_SN2.Focus();
+                    return;
+                }
+
+                if (!txt_SN2.Text.StartsWith(firstWord))
+                {
+                    ReadRichBox(rth_LogShow, "輸入的SN2開始碼與設定的開始碼不一致！！！", true);
+                    txt_SN2.Focus();
+                    return;
+                }
                 MainFunction();
             }
         }
@@ -439,6 +555,8 @@ namespace ATSDeploySystem
         {
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
+                long groupId = SnowFlakeId.Instance().Next();
+
                 string CartonID = txt_CartonID.Text.Trim();
                 string _sInputMAC = txt_PSN.Text.Trim().ToUpper();
                 string _sInputSN1 = txt_SN1.Text.Trim().ToUpper();
@@ -470,17 +588,23 @@ namespace ATSDeploySystem
                     txt_PSN.Focus();
                     return;
                 }
-                else if (ch_SN1.Checked && _sInputSN1 == "")
+                else if (ch_SN1.Checked)
                 {
-                    ReadRichBox(rth_LogShow, "请输入SN1！！！", true);
-                    ch_SN1.Focus();
-                    return;
+                    if (_sInputSN1 == "")
+                    {
+                        ReadRichBox(rth_LogShow, "请输入SN1！！！", true);
+                        ch_SN1.Focus();
+                        return;
+                    }
                 }
-                else if (ch_SN2.Checked && _sInputSN2 == "")
+                else if (ch_SN2.Checked)
                 {
-                    ReadRichBox(rth_LogShow, "请输入SN2！！！", true);
-                    ch_SN2.Focus();
-                    return;
+                    if (_sInputSN2 == "")
+                    {
+                        ReadRichBox(rth_LogShow, "请输入SN2！！！", true);
+                        ch_SN2.Focus();
+                        return;
+                    }
                 }
                 else
                 {
@@ -591,13 +715,17 @@ namespace ATSDeploySystem
                 #endregion
 
                 #region #. 写入箱号串接信息、SFCS Bakk 上传文件
-                InsertIntoSQL(CheckSFCSOutCompanyCode, CheckSFCSTestMoNumber, ReadATSDeployModel, ReadATSDeployPN, _sInputMAC, _sInputSN1, _sInputSN2, CartonID, ReadATSDeployStationNo, ReadATSDeployStationName, true);
 
+                string DateTimeNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                ReadSqlString = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
+                connection.Execute(ReadSqlString, new { No = SnowFlakeId.Instance().Next(), OutCompanyCode = CheckSFCSOutCompanyCode, Mo = CheckSFCSTestMoNumber, Model = ReadATSDeployModel, PN = ReadATSDeployPN, SN = _sInputMAC, SN1 = _sInputSN1, SN2 = _sInputSN2, CartonID = CartonID, StationID = ReadATSDeployStationNo, StationName = ReadATSDeployStationName, TestTime = System.DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = CheckSFCSOutCompanyCode + "Line" });
+                Program.InsertTaskTodo(ReadSqlString, new { CartonID = CartonID }, "update", groupId);
+                
                 #region#. 更新箱号数据，检查是否满箱，若满箱报错
                 ReadSqlString = string.Format("update {0} set InQty=InQty+1 where CartonID='{1}' and  InQty<FullQty", SQLTableList.TableOthersCompanyCartonIDTracking, CartonID);
                 int CheckResult = connection.Execute(ReadSqlString);
 
-				sys_task_todo todo = new sys_task_todo();
+                sys_task_todo todo = new sys_task_todo();
 				todo.Id = SnowFlakeId.Instance().Next();
 				todo.SqlText = ReadSqlString;
                 todo.SqlParm = "";
@@ -605,43 +733,30 @@ namespace ATSDeploySystem
 				todo.OutCompany = Program.CompanyCode;
 				todo.CreateBy = Program.LoginUser;
 				todo.CreateTime = DateTime.Now;
-				string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
+                todo.GroupId = groupId;
+                string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime,GroupId) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime,@GroupId)";
 				connection.Execute(todoSql, todo);
 
+                #endregion
 
-				#endregion
-
-				ReadRichBox(rth_LogShow, _sInputMAC + "包装成功", false);
-                ReadRichBox_2(richTextBox1, _sInputMAC, false);
+                ReadRichBox(rth_LogShow, _sInputMAC + "包装成功", false);
                 ReadCartonIDInBoxQty = ReadCartonIDInBoxQty + 1;
                 label10.Text = ReadCartonIDInBoxQty.ToString();
                 label11.Text = (ReadCartonIDFullQty - ReadCartonIDInBoxQty).ToString();
                 txt_PSN.Clear();
-                txt_SN1.Clear();
                 txt_SN2.Clear();
+                txt_SN1.Clear();
                 txt_PSN.Focus();
                 if (ReadCartonIDFullQty == ReadCartonIDInBoxQty)
                 {
                     ReadSqlString = "update otherscompanycartonidtracking set IsClosed=1 where CartonID=@CartonID";
                     connection.Execute(ReadSqlString, new { CartonID = CartonID });
-                    Program.InsertTaskTodo(ReadSqlString, new { CartonID = CartonID }, "update");
+                    Program.InsertTaskTodo(ReadSqlString, new { CartonID = CartonID }, "update", groupId);
 					MessageBox.Show("当前箱号已满箱，请更换箱号", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 #endregion
             }
 
-        }
-
-
-        private void InsertIntoSQL(string OutCompanyCode, string TestMO, string TestModel, string TestPN, string TestSN, string TestSN1, string TestSN2, string CartonID, string TestStationNo, string TestStationName, bool TestResult)
-        {
-            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-            {
-                connection.Open();
-                string DateTimeNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                string ReadSqlString = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
-                connection.Execute(ReadSqlString, new { No = SnowFlakeId.Instance().Next(), OutCompanyCode = OutCompanyCode, Mo = TestMO, Model = TestModel, PN = TestPN, SN = TestSN, SN1 = TestSN1, SN2 = TestSN2, CartonID = CartonID, StationID = TestStationNo, StationName = TestStationName, TestTime = DateTime.Now, TestResult = TestResult ? "PASS" : "NG", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = OutCompanyCode + "Line" });
-            }
         }
 
 
@@ -831,6 +946,79 @@ namespace ATSDeploySystem
                     string SendDebugMessage = "服務器更新報表數據異常,異常信息:" + Ex.ToString();
                     FunctionPublicUse.WriteDailyLog("ServerWarninng", SendDebugMessage);
                     return;
+                }
+            }
+        }
+
+        private void ch_SN1_CheckedChanged(object sender, EventArgs e)
+        {
+            if (ch_SN1.Checked)
+            {
+                txtPSNFirstWord1.Enabled = true;
+                txtPSNLength1.Enabled = true;
+            }
+            else
+            {
+                txtPSNFirstWord1.Enabled = false;
+                txtPSNLength1.Enabled = false;
+                txtPSNFirstWord1.Clear();
+                txtPSNLength1.Clear();
+            }
+        }
+
+        private void ch_SN2_CheckedChanged(object sender, EventArgs e)
+        {
+            if (ch_SN2.Checked)
+            {
+                txtPSNFirstWord2.Enabled = true;
+                txtPSNLength2.Enabled = true;
+            }
+            else
+            {
+                txtPSNFirstWord2.Enabled = false;
+                txtPSNLength2.Enabled = false;
+                txtPSNFirstWord2.Clear();
+                txtPSNLength2.Clear();
+            }
+        }
+
+        private void txt_CartonID_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == (char)13)
+            {
+                string CartonID = txt_CartonID.Text.ToUpper().Trim();
+                if (CartonID != "")
+                {
+                    using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                    {
+                        string ReadSqlString = string.Format("select * from {0} where CartonID='{1}'", SQLTableList.TableOthersCompanyCartonIDTracking, CartonID);
+                        var ReadData = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(ReadSqlString);
+                        if (ReadData != null)
+                        {
+                            txt_CartonIDQty.Text = ReadData.FullQty.ToString();
+                            ch_SN1.Checked = ReadData.SN1Checked == 1;
+                            ch_SN2.Checked = ReadData.SN2Checked == 1;
+
+                            ReadSqlString = "select * from otherscompany_carton_setting where CartonId=@CartonId and IsActive=1";
+                            otherscompany_carton_setting cartonSetting = connection.QueryFirstOrDefault<otherscompany_carton_setting>(ReadSqlString, new { CartonID = CartonID });
+                            if (cartonSetting != null)
+                            {
+                                txtPSNLength.Text = cartonSetting.Length.ToString();
+                                txtPSNFirstWord.Text = cartonSetting.FirstWord.ToString();
+                                if (ch_SN1.Checked)
+                                {
+                                    txtPSNLength1.Text = cartonSetting.Length1.ToString();
+                                    txtPSNFirstWord1.Text = cartonSetting.FirstWord1.ToString();
+                                }
+                                if (ch_SN2.Checked)
+                                {
+                                    txtPSNLength2.Text = cartonSetting.Length2.ToString();
+                                    txtPSNFirstWord2.Text = cartonSetting.FirstWord2.ToString();
+                                }
+                            }
+                        }
+                    }
+                    btn_SetCartonID_Click(null, null);
                 }
             }
         }

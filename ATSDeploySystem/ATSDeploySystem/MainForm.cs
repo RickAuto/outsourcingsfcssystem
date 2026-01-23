@@ -164,22 +164,34 @@ namespace ATSDeploySystem
 
         private void InitPermission()
         {
-            if (Program.UserForm.Contains("Routing创建"))
+            button4.Enabled = false;
+            button2.Enabled = false;
+            button1.Enabled = false;
+            btnUpdate.Enabled = false;
+            btnSetting.Enabled = false;
+            if (Program.CompanyCode == "NYC")
             {
-                button4.Enabled = true;
+                if (Program.UserForm.Contains("Routing创建"))
+                {
+                    button4.Enabled = true;
+                }
+                if (Program.UserForm.Contains("LR工单上传"))
+                {
+                    button2.Enabled = true;
+                }
+                if (Program.UserForm.Contains("ATS自动部署"))
+                {
+                    button1.Enabled = true;
+                }
+                if (Program.UserForm.Contains("程式更新"))
+                {
+                    btnUpdate.Enabled = true;
+                }
+                if (Program.UserForm.Contains("設定資料"))
+                {
+                    btnSetting.Enabled = true;
+                }
             }
-            if (Program.UserForm.Contains("LR工单上传"))
-            {
-				button2.Enabled = true;
-			}
-			if (Program.UserForm.Contains("ATS自动部署"))
-			{
-				button1.Enabled = true;
-			}
-			if (Program.UserForm.Contains("設定資料"))
-			{
-				btnSetting.Enabled = true;
-			}
 		}
 
 		private void btnPrinter_Click(object sender, EventArgs e)
