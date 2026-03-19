@@ -396,5 +396,25 @@ namespace ATSDeploySystem.V4
 				}
 			}
 		}
-	}
+
+        private void uiLabel3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cobPrinterType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cobPrinter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void uiLabel2_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
 }

@@ -16,6 +16,7 @@ namespace ATSDeploySystemAPI
         Import = 6,
         ForcedOut = 7,
         GenerateCode = 8,
-        ClearData = 9
+        ClearData = 9,
+        Check = 10,
     }
 }

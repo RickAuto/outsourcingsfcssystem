@@ -1,6 +1,6 @@
 ﻿namespace ATSDeploySystem
 {
-	partial class ExternalLogin
+	partial class ExternalLoginOld
 	{
 		/// <summary>
 		/// Required designer variable.

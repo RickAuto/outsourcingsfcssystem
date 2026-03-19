@@ -15,6 +15,7 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -27,7 +28,6 @@
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
@@ -51,9 +51,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>hotmail_live_msn_128px_4069_easyicon.net.ico</ApplicationIcon>
+    <ApplicationIcon>favicon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AntdUI, Version=2.2.19.0, Culture=neutral, PublicKeyToken=0e24e5118ea3d6af, processorArchitecture=MSIL">
+      <HintPath>..\packages\AntdUI.2.2.19\lib\net40\AntdUI.dll</HintPath>
+    </Reference>
     <Reference Include="Costura, Version=5.7.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\..\..\..\..\..\..\..\NewNYC\sourcecode\NYCPMS Update明细\NYC-Solution\packages\Costura.Fody.5.7.0\lib\netstandard1.0\Costura.dll</HintPath>
     </Reference>
@@ -152,11 +155,118 @@
     <Compile Include="Component\ProgressForm.Designer.cs">
       <DependentUpon>ProgressForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="V4\SFCS\frmPacking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS\frmPacking.Designer.cs">
+      <DependentUpon>frmPacking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS\UserControl\PackingQuery.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS\UserControl\PackingQuery.Designer.cs">
+      <DependentUpon>PackingQuery.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmPrinterSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmPrinterSetting.Designer.cs">
+      <DependentUpon>frmPrinterSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmPublish.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmPublish.Designer.cs">
+      <DependentUpon>frmPublish.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\ConfigOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\ConfigOper.Designer.cs">
+      <DependentUpon>ConfigOper.cs</DependentUpon>
+    </Compile>
     <Compile Include="Core\Enum\OperEnum.cs" />
+    <Compile Include="Core\Extend\Ext.cs" />
     <Compile Include="Core\Helper\FtpHelper.cs" />
+    <Compile Include="Core\Helper\HttpHelper.cs" />
     <Compile Include="Core\Helper\ToolHelper.cs" />
     <Compile Include="Core\SafeMonitorBaseBLL.cs" />
     <Compile Include="Core\SnowflakeIDcreator.cs" />
+    <Compile Include="Entity\otherscompany_pn.cs" />
+    <Compile Include="Entity\otherscompany_sn_rule.cs" />
+    <Compile Include="Entity\sys_dictionary.cs" />
+    <Compile Include="V4\BasicSetting\frmConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmConfig.Designer.cs">
+      <DependentUpon>frmConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\Report\frmPrinterRecord.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\Report\frmPrinterRecord.Designer.cs">
+      <DependentUpon>frmPrinterRecord.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS\frmAtsDownLoad.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS\frmAtsDownLoad.Designer.cs">
+      <DependentUpon>frmAtsDownLoad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS\frmPackingPrinter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS\frmPackingPrinter.Designer.cs">
+      <DependentUpon>frmPackingPrinter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\UserControl\RouteOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\UserControl\RouteOper.Designer.cs">
+      <DependentUpon>RouteOper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\UserOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\UserOper.Designer.cs">
+      <DependentUpon>UserOper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmUserManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmUserManager.Designer.cs">
+      <DependentUpon>frmUserManager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS\UserControl\InputStationControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS\UserControl\InputStationControl.Designer.cs">
+      <DependentUpon>InputStationControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\PnOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\PnOper.Designer.cs">
+      <DependentUpon>PnOper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmPnSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmPnSetting.Designer.cs">
+      <DependentUpon>frmPnSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS_BACK\frmHold.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS_BACK\frmHold.Designer.cs">
+      <DependentUpon>frmHold.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\DictOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\UserControl\DictOper.Designer.cs">
+      <DependentUpon>DictOper.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dto\Enum\StatusEnum.cs" />
     <Compile Include="Dto\StationDto.cs" />
     <Compile Include="Dto\UserDto.cs" />
@@ -168,6 +278,7 @@
     <Compile Include="Entity\otherscompany_cartonbox.cs" />
     <Compile Include="Entity\otherscompany_carton_setting.cs" />
     <Compile Include="Entity\otherscompany_hold_record.cs" />
+    <Compile Include="Entity\otherscompany_menu_button.cs" />
     <Compile Include="Entity\otherscompany_mo.cs" />
     <Compile Include="Entity\otherscompany_printer_record.cs" />
     <Compile Include="Entity\otherscompany_printer_setting.cs" />
@@ -182,11 +293,17 @@
     <Compile Include="Core\FtpClient.cs" />
     <Compile Include="FunctionPublicUse.cs" />
     <Compile Include="IniProcess.cs" />
-    <Compile Include="LoginForm.cs">
+    <Compile Include="V4\frmMain.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LoginForm.designer.cs">
-      <DependentUpon>LoginForm.cs</DependentUpon>
+    <Compile Include="V4\frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\Login\ExternalLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\Login\ExternalLogin.designer.cs">
+      <DependentUpon>ExternalLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="LRMOUpdateForm.cs">
       <SubType>Form</SubType>
@@ -230,6 +347,18 @@
     <Compile Include="OthersCompanyProductionSerachForm.Designer.cs">
       <DependentUpon>OthersCompanyProductionSerachForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Public\WncForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Public\WncForm.Designer.cs">
+      <DependentUpon>WncForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS\frmInputStation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS\frmInputStation.Designer.cs">
+      <DependentUpon>frmInputStation.cs</DependentUpon>
+    </Compile>
     <Compile Include="V4\frmPrinter.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -259,17 +388,17 @@
     <Compile Include="sftpHelper.cs" />
     <Compile Include="SQLCommunicationFunction.cs" />
     <Compile Include="SQLTableList.cs" />
-    <Compile Include="V4\ExternalLogin.cs">
+    <Compile Include="V4\Login\ExternalLoginOld.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="V4\ExternalLogin.Designer.cs">
-      <DependentUpon>ExternalLogin.cs</DependentUpon>
+    <Compile Include="V4\Login\ExternalLoginOld.Designer.cs">
+      <DependentUpon>ExternalLoginOld.cs</DependentUpon>
     </Compile>
-    <Compile Include="V4\frmHold.cs">
+    <Compile Include="V4\SFCS_BACK\frmHoldOld.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="V4\frmHold.Designer.cs">
-      <DependentUpon>frmHold.cs</DependentUpon>
+    <Compile Include="V4\SFCS_BACK\frmHoldOld.Designer.cs">
+      <DependentUpon>frmHoldOld.cs</DependentUpon>
     </Compile>
     <Compile Include="V4\frmRepair.cs">
       <SubType>Form</SubType>
@@ -294,6 +423,30 @@
     </Compile>
     <Compile Include="V4\frmSetting.Designer.cs">
       <DependentUpon>frmSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmDict.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\BasicSetting\frmDict.Designer.cs">
+      <DependentUpon>frmDict.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\frmAtsAutoUpload.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\frmAtsAutoUpload.Designer.cs">
+      <DependentUpon>frmAtsAutoUpload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\frmMoUpload.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\frmMoUpload.Designer.cs">
+      <DependentUpon>frmMoUpload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\frmRoutingCreate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\frmRoutingCreate.Designer.cs">
+      <DependentUpon>frmRoutingCreate.cs</DependentUpon>
     </Compile>
     <Compile Include="V4\UserManager.cs">
       <SubType>Form</SubType>
@@ -337,8 +490,35 @@
     <EmbeddedResource Include="Component\ProgressForm.resx">
       <DependentUpon>ProgressForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LoginForm.resx">
-      <DependentUpon>LoginForm.cs</DependentUpon>
+    <EmbeddedResource Include="V4\BasicSetting\frmConfig.resx">
+      <DependentUpon>frmConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\frmPnSetting.resx">
+      <DependentUpon>frmPnSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\frmPrinterSetting.resx">
+      <DependentUpon>frmPrinterSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\frmPublish.resx">
+      <DependentUpon>frmPublish.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\frmUserManager.resx">
+      <DependentUpon>frmUserManager.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\UserControl\ConfigOper.resx">
+      <DependentUpon>ConfigOper.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\UserControl\PnOper.resx">
+      <DependentUpon>PnOper.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\UserControl\UserOper.resx">
+      <DependentUpon>UserOper.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\frmMain.resx">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\Login\ExternalLogin.resx">
+      <DependentUpon>ExternalLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LRMOUpdateForm.resx">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
@@ -361,6 +541,18 @@
     <EmbeddedResource Include="OthersCompanyProductionSerachForm.resx">
       <DependentUpon>OthersCompanyProductionSerachForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Public\WncForm.resx">
+      <DependentUpon>WncForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\Report\frmPrinterRecord.resx">
+      <DependentUpon>frmPrinterRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS\frmAtsDownLoad.resx">
+      <DependentUpon>frmAtsDownLoad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS\frmInputStation.resx">
+      <DependentUpon>frmInputStation.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="V4\frmPrinter.resx">
       <DependentUpon>frmPrinter.cs</DependentUpon>
     </EmbeddedResource>
@@ -375,6 +567,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <EmbeddedResource Include="RoutingCreateForm.resx">
       <DependentUpon>RoutingCreateForm.cs</DependentUpon>
@@ -382,11 +575,26 @@
     <EmbeddedResource Include="ServerIPSetting.resx">
       <DependentUpon>ServerIPSetting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="V4\ExternalLogin.resx">
-      <DependentUpon>ExternalLogin.cs</DependentUpon>
+    <EmbeddedResource Include="V4\Login\ExternalLoginOld.resx">
+      <DependentUpon>ExternalLoginOld.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="V4\frmHold.resx">
+    <EmbeddedResource Include="V4\SFCS\frmPacking.resx">
+      <DependentUpon>frmPacking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS\frmPackingPrinter.resx">
+      <DependentUpon>frmPackingPrinter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS\UserControl\InputStationControl.resx">
+      <DependentUpon>InputStationControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS\UserControl\PackingQuery.resx">
+      <DependentUpon>PackingQuery.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_BACK\frmHold.resx">
       <DependentUpon>frmHold.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_BACK\frmHoldOld.resx">
+      <DependentUpon>frmHoldOld.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V4\frmRepair.resx">
       <DependentUpon>frmRepair.cs</DependentUpon>
@@ -399,6 +607,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="V4\frmSetting.resx">
       <DependentUpon>frmSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\frmDict.resx">
+      <DependentUpon>frmDict.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_PRE\frmAtsAutoUpload.resx">
+      <DependentUpon>frmAtsAutoUpload.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_PRE\frmMoUpload.resx">
+      <DependentUpon>frmMoUpload.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\BasicSetting\UserControl\DictOper.resx">
+      <DependentUpon>DictOper.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_PRE\frmRoutingCreate.resx">
+      <DependentUpon>frmRoutingCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_PRE\UserControl\RouteOper.resx">
+      <DependentUpon>RouteOper.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V4\UserManager.resx">
       <DependentUpon>UserManager.cs</DependentUpon>
@@ -2276,7 +2502,15 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="favicon.ico" />
     <Content Include="hotmail_live_msn_128px_4069_easyicon.net.ico" />
+    <Content Include="Images\bg_top.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\favicon.ico" />
+    <Content Include="Images\wncLogoBlue.png" />
+    <None Include="Resources\bg_top.png" />
+    <None Include="Resources\Enterprise_Background_Globe.gif" />
     <None Include="Web References\LabelService\Label.disco" />
     <None Include="Web References\SpnService\SPN.disco" />
     <None Include="Web References\WoService\WO.disco" />
@@ -2393,6 +2627,7 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\..\..\..\..\..\..\..\..\NewNYC\sourcecode\NYCPMS Update明细\NYC-Solution\packages\Fody.6.5.5\build\Fody.targets" Condition="Exists('..\..\..\..\..\..\..\..\..\NewNYC\sourcecode\NYCPMS Update明细\NYC-Solution\packages\Fody.6.5.5\build\Fody.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -40,16 +40,6 @@ namespace ATSDeploySystem
         {
 			btn_SearchRouting.Enabled = true;
             InitialModelItems();
-
-            #region #. 上传本地log文档至SFTP
-            //System.Windows.Forms.Timer getValueTimer = null;
-            //getValueTimer = new System.Windows.Forms.Timer();
-            //getValueTimer.Interval = 1000;
-            //getValueTimer.Tick += new EventHandler(getValueTimer1_Tick);
-            //getValueTimer.Enabled = true;
-
-            //UpdateLocalFileToSFTP();  // 包裝不上傳了，直接取資料庫
-            #endregion
         }
         private void InitialModelItems()
         {
@@ -273,12 +263,25 @@ namespace ATSDeploySystem
                         var ReadData = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(ReadSqlString);
                         if (ReadData!=null)
                         {
-                            ReadCartonIDModel = ReadData.Model;
-                            ReadCartonIDPN = ReadData.PN;
-                            ReadCartonIDFullQty = ReadData.FullQty.Value;
-                            ReadCartonIDInBoxQty = ReadData.InQty.Value;
-                            ReadCartonIDSN1Check = ReadData.SN1Checked.Value;
-                            ReadCartonIDSN2Check = ReadData.SN2Checked.Value;
+                            if (ReadData.InQty == 0)
+                            {
+                                ReadSqlString = "delete from otherscompanycartonidtracking where No=@No";
+                                connection.Execute(ReadSqlString, new { No = ReadData.No });
+                                Program.InsertTaskTodo(ReadSqlString, new { No = ReadData.No }, "delete", groupId);
+
+                                ReadSqlString = "update otherscompany_carton_setting set IsActive=0 where CartonId=@CartonId and IsActive=1";
+                                connection.Execute(ReadSqlString, new { CartonID = CartonID });
+                                Program.InsertTaskTodo(ReadSqlString, new { CartonID = CartonID }, "update", groupId);
+                            }
+                            else
+                            {
+                                ReadCartonIDModel = ReadData.Model;
+                                ReadCartonIDPN = ReadData.PN;
+                                ReadCartonIDFullQty = ReadData.FullQty.Value;
+                                ReadCartonIDInBoxQty = ReadData.InQty.Value;
+                                ReadCartonIDSN1Check = ReadData.SN1Checked.Value;
+                                ReadCartonIDSN2Check = ReadData.SN2Checked.Value;
+                            }
                         }
 
                         ReadSqlString = "select * from otherscompany_carton_setting where CartonId=@CartonId and IsActive=1";
@@ -759,197 +762,6 @@ namespace ATSDeploySystem
 
         }
 
-
-        #region #. SFCS Communtication Function
-        private string AddTestItem(string Total, string TestTeimString)
-        {
-            if (Total == "")
-            {
-                Total = TestTeimString;
-            }
-            else
-            {
-                Total = Total + "\r\n" + TestTeimString;
-            }
-            return Total;
-        }
-        private void WriteIntoSFCS(string InputMAC, string FirstLine, string TestItemFrom, string CheckSFCSOutCompanyCode, string CARTONID)
-        {
-            try
-            {
-                string TestResult = "";
-                string TestItem = "";
-                TestResult = "OK";
-                TestItem = TestItemFrom;
-                sfcs_con Temp = new sfcs_con();
-                Temp.sSN = FirstLine;
-                Temp.sResult = TestResult;
-                Temp.sFixNum = "";
-                Temp.sTestSoftware = "V1.0.0";
-                Temp.sTestItemsMark = "";
-                Temp.sTestItemsRaw = "OUTSOURCE:" + CheckSFCSOutCompanyCode + ";CARTONID:" + CARTONID;
-                Temp.sErrItems = TestItem;
-                string FileName = "SFCS_MAC_" + InputMAC;
-                write2sfcs(Temp, FileName, CheckSFCSOutCompanyCode);
-            }
-            catch (Exception e)
-            {
-                ReadRichBox(rth_LogShow, "Create SFCS Bak file Error: " + e.Message, true);
-            }
-        }
-
-        bool UpdateFileIsbusy = false;
-        private void UpdateLocalFileToSFTP()
-        {
-            Thread _thUpdateSFCSFile = new Thread(UpdateSFTPFile);
-            _thUpdateSFCSFile.IsBackground = true;
-            _thUpdateSFCSFile.Start();
-        }
-
-
-
-
-
-        private void UpdateSFTPFile()
-        {
-            string DirectionShow = @"C:\SFCS_Back";
-            if (!Directory.Exists(DirectionShow))
-            {
-                Directory.CreateDirectory(DirectionShow);
-            }
-            string[] AllFileLocationSaveArray = Directory.GetFiles(@DirectionShow);
-            string[] AllFileNameSaveArray = new string[AllFileLocationSaveArray.Length];
-            for (int i = 0; i < AllFileLocationSaveArray.Length; i++)
-            {
-                AllFileNameSaveArray[i] = AllFileLocationSaveArray[i].Split(new string[] { "\\" }, StringSplitOptions.None)[AllFileLocationSaveArray[i].Split(new string[] { "\\" }, StringSplitOptions.None).Length - 1];
-            }
-
-			var ftpClient = new FtpClient(Program.SFTPAddress, Program.FTPLoginUser, Program.FTPLoginPasswd);
-			try
-            {
-                for (int item = 0; item < AllFileLocationSaveArray.Length; item++)
-                {
-					string SourceFile = AllFileLocationSaveArray[item];
-					string FileName = AllFileNameSaveArray[item];
-					ftpClient.MakeDir("Packing");
-					ftpClient.Upload(SourceFile, "Packing");
-
-					if (File.Exists(SourceFile))
-                    {
-                        if (!Directory.Exists(@"C:\SFCS_Back\bak"))
-                        { Directory.CreateDirectory(@"C:\SFCS_Back\bak"); }
-                        File.Move(SourceFile, @"C:\SFCS_Back\bak\" + FileName.Split('.')[0] + "_" + DateTime.Now.ToString("yyyyMMddHHmssffff") + ".txt");
-                        File.Delete(SourceFile);
-                    }
-                    this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "数据上传成功", false); }));
-                }
-            }
-            catch (Exception ex)
-            {
-                this.Invoke(new EventHandler(delegate { ReadRichBox(rth_LogShow, "数据上传失败，请确认网络连接是否异常。\n异常报错信息:" + ex.ToString(), true); }));
-            }
-
-        }
-
-        private struct sfcs_con
-        {
-            public string sSN;
-            public string sResult;
-            public string sFixNum;
-            public string sTestSoftware;
-            public string sTestItemsMark;
-            public string sTestItemsRaw;
-            public string sErrItems;
-        }
-        private void write2sfcs(sfcs_con msfcs, string sFileName, string CheckSFCSOutCompanyCode)
-        {
-            string sfcs_log_dir = "";
-            sfcs_log_dir = @"C:\SFCS_Back";
-            if (!Directory.Exists(sfcs_log_dir))
-                Directory.CreateDirectory(sfcs_log_dir);
-            FileStream fs = null;
-            StreamWriter sw = null;
-            string _gettime = "";
-            string fp = sfcs_log_dir + "\\" + sFileName + ".txt";
-            try
-            {
-                fs = new FileStream(fp, FileMode.Create);
-                sw = new StreamWriter(fs);
-                sw.WriteLine(msfcs.sSN);
-                sw.WriteLine(msfcs.sResult);
-                sw.WriteLine(msfcs.sFixNum);
-                sw.WriteLine(msfcs.sTestSoftware);
-                sw.WriteLine("NPACK," + CheckSFCSOutCompanyCode + "Line");
-                sw.WriteLine("");
-                sw.WriteLine("");
-                sw.WriteLine("");
-                sw.WriteLine("");
-                sw.WriteLine("");
-                sw.WriteLine("");
-                sw.WriteLine("");
-                sw.WriteLine(msfcs.sTestItemsMark);
-                sw.WriteLine("");
-                sw.WriteLine(msfcs.sTestItemsRaw);
-                sw.WriteLine("##");
-                sw.Write(msfcs.sErrItems + "\r\n");
-                sw.WriteLine("##");
-                _gettime = "TimeStamp=" + DateTime.Now.ToString("MM/dd/yyyy HH:mm:ss");
-                sw.WriteLine(_gettime);
-                sw.WriteLine(CheckSum(msfcs, _gettime));
-                sw.Close();
-                fs.Close();
-            }
-            catch (IOException e)
-            {
-                MessageBox.Show(e.ToString());
-            }
-            finally
-            {
-
-            }
-        }
-        private string CheckSum(sfcs_con msfcs, string stime)
-        {
-            string str;
-            string checksum = msfcs.sSN + msfcs.sResult + msfcs.sFixNum + msfcs.sTestSoftware + "##" + msfcs.sErrItems.Replace("\r", "").Replace("\n", "").Replace("\r\n", "") + "##" + stime;
-            checksum = checksum.Replace("\r", "").Replace("\n", "");
-            string CheckSum = new WNC.API.Crc32().GetCRC32(checksum, out str);
-            return "CHECKSUM=" + CheckSum + "," + cmb_SerachPN.Text.Trim().ToUpper();
-        }
-
-
-
-        #endregion
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            UpdateLocalFileToSFTP();
-        }
-
-        private object getValueTimer1_Lock = new object();
-        private int getValueTimer1_CountTime_Sorting = 0;
-        private int getValueTimer1_SetCountTime_Sorting = 60 * 60;//一个小时统计一次
-        private void getValueTimer1_Tick(object sender, EventArgs e)
-        {
-            lock (getValueTimer1_Lock)
-            {
-                try
-                {
-                    getValueTimer1_CountTime_Sorting++;
-                    if (getValueTimer1_CountTime_Sorting == getValueTimer1_SetCountTime_Sorting)
-                    {
-                        UpdateLocalFileToSFTP();
-                    }
-                }
-                catch (Exception Ex)
-                {
-                    string SendDebugMessage = "服務器更新報表數據異常,異常信息:" + Ex.ToString();
-                    FunctionPublicUse.WriteDailyLog("ServerWarninng", SendDebugMessage);
-                    return;
-                }
-            }
-        }
-
         private void ch_SN1_CheckedChanged(object sender, EventArgs e)
         {
             if (ch_SN1.Checked)
@@ -1020,6 +832,17 @@ namespace ATSDeploySystem
                     }
                     btn_SetCartonID_Click(null, null);
                 }
+            }
+        }
+
+        private void cmb_SearchModel_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+            {
+                string SearchModel = cmb_SearchModel.Text.Trim();
+                string sql = "SELECT distinct Pn FROM atspndetails WHERE model = @model AND status = 'Approved'";
+                var listPn = connection.Query<string>(sql, new { model = SearchModel }).ToList();
+                cmb_SerachPN.DataSource = listPn;
             }
         }
     }

@@ -1,4 +1,5 @@
 ﻿using ATSDeploySystem.SFCSService;
+using ATSDeploySystem.V4;
 using Dapper;
 using MySql.Data.MySqlClient;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 using System.Web.UI;
 using System.Windows.Forms;
 using WNC.Equipment;
+using static System.Net.WebRequestMethods;
 
 namespace ATSDeploySystem
 {
@@ -42,10 +44,12 @@ namespace ATSDeploySystem
         public static string UserForm = string.Empty;
         public static LangType langType = LangType.zh_Hant;
 
-		/// <summary>
-		/// 應用程式的主要進入點。
-		/// </summary>
-		[STAThread]
+        public static string SyncApiUrl = "http://172.26.100.101:9950/OthersCompanyAtsDeploy/";
+
+        /// <summary>
+        /// 應用程式的主要進入點。
+        /// </summary>
+        [STAThread]
         static void Main()
         {
             //定义服务器信息
@@ -60,8 +64,10 @@ namespace ATSDeploySystem
 				Properties.Settings.Default["ATSDeploySystem_LabelService_Label"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/Label.asmx";
 				Properties.Settings.Default.Save();
                 langType = LangType.vi;
+                SyncApiUrl = "http://10.169.100.130:9950/OthersCompanyAtsDeploy/";
 
-			}
+
+            }
 			//初始化所有SQL表格信息
 			SQLTableList.SQLTableUserPermission = "UserPermission";
             SQLTableList.TableVersionCheck = "versioncheck";
@@ -78,11 +84,11 @@ namespace ATSDeploySystem
             //廠內 讀取app.config文件
             if (SafeMonitorBaseBLL.TestConnection(Program.ServerName, 3306, 1000)) 
             {
-				ExternalLogin externalLogin = new ExternalLogin();
+                ExternalLogin externalLogin=new ExternalLogin();
                 externalLogin.ShowDialog();
                 if (externalLogin.DialogResult == DialogResult.OK)
                 {
-                    Application.Run(new MainForm());
+                    Application.Run(new frmMain());
                 }
                 else
                 {
@@ -92,11 +98,11 @@ namespace ATSDeploySystem
 			else  //是外包商 讀取Setting文件
 			{
                 SafeMonitorBaseBLL.InitConfig();  //從配置文件中初始化參數
-                ExternalLogin externalLogin = new ExternalLogin();
+                ExternalLoginOld externalLogin = new ExternalLoginOld();
                 externalLogin.ShowDialog();
                 if (externalLogin.DialogResult == DialogResult.OK)
                 {
-                    Application.Run(new MainForm());
+                    Application.Run(new frmMain());
                 }
                 else
                 {

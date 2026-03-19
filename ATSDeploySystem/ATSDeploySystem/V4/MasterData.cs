@@ -37,13 +37,6 @@ namespace ATSDeploySystem
 				return;
 			}
 			long Id = SnowFlakeId.Instance().Next();
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-			{
-				connection.Open();
-				var sql = $"insert into sys_dictionaryinfo(Id,DictType,DictLabel,DictValue) values('{Id}','ErrorCode','{dictLabel}','{dictValue}')";
-				connection.Execute(sql);
-				RefreshDataGridErrCode();
-			}
 			foreach(var itemSetting in listsettings)
 			{
 				using (var connection = new MySqlConnection(itemSetting.WarningValueSet))
@@ -53,7 +46,8 @@ namespace ATSDeploySystem
 					connection.Execute(sql);
 				}
 			}
-			reset();
+            RefreshDataGridErrCode();
+            reset();
 		}
 
 		private void RefreshDataGridErrCode()
@@ -74,13 +68,6 @@ namespace ATSDeploySystem
 			if (this.ShowAskDialog("确认删除", "确定要删除这條記錄吗？"))
 			{
 				var dictionaryinfo = (sys_dictionaryinfo)dgvMainTable.CurrentRow.DataBoundItem;
-				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-				{
-					connection.Open();
-					var sql = $"delete from sys_dictionaryinfo where ID='{dictionaryinfo.Id}'";
-					var rowsAffected = connection.Execute(sql);
-					connection.Close();
-				}
 				foreach (var itemSetting in listsettings)
 				{
 					using (var connection = new MySqlConnection(itemSetting.WarningValueSet))

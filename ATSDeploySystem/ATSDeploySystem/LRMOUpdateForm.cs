@@ -398,7 +398,7 @@ namespace ATSDeploySystem
                                     return;
                                 }
                             }
-                            connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'");
+                            connection.Execute($"delete from otherscompanysfcssorting where MO='{SearchMO}'", tran);
 
                             connection.Execute(sqlDelete1, new { Mo = SearchMO }, tran);
 							connection.Execute(sqlDelete2, new { Mo = SearchMO }, tran);

@@ -16,9 +16,9 @@ using System.Windows.Forms;
 
 namespace ATSDeploySystem
 {
-	public partial class ExternalLogin : UILoginForm
+	public partial class ExternalLoginOld : UILoginForm
 	{
-		public ExternalLogin()
+		public ExternalLoginOld()
 		{
 			InitializeComponent();
 		}

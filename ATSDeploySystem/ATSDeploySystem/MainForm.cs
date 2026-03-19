@@ -15,12 +15,15 @@ using Dapper;
 using System.Reflection;
 using Sunny.UI;
 using Sunny.UI.Win32;
+using System.Web.UI.WebControls;
+using System.Web.UI;
 
 namespace ATSDeploySystem
 {
-    public partial class MainForm : UIForm
+    public partial class MainForm : UIForm2
     {
 		string ver = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+        List<otherscompany_menu_button> listMenu =new List<otherscompany_menu_button>();
 		public MainForm()
         {
             InitializeComponent();
@@ -36,7 +39,9 @@ namespace ATSDeploySystem
             CheckVersionWithServer();
             //InitializeTimer();
             InitPermission();
-		}
+            //InitMenu();
+
+        }
 
         private void button4_Click(object sender, EventArgs e)
         {
@@ -107,7 +112,7 @@ namespace ATSDeploySystem
 
         private void button11_Click(object sender, EventArgs e)
         {
-            frmHold hold = new frmHold();
+            frmHoldOld hold = new frmHoldOld();
             hold.Show();
         }
 
@@ -167,6 +172,7 @@ namespace ATSDeploySystem
             button4.Enabled = false;
             button2.Enabled = false;
             button1.Enabled = false;
+            button9.Enabled = false;
             btnUpdate.Enabled = false;
             btnSetting.Enabled = false;
             if (Program.CompanyCode == "NYC")
@@ -187,6 +193,10 @@ namespace ATSDeploySystem
                 {
                     btnUpdate.Enabled = true;
                 }
+                if (Program.UserForm.Contains("主數據維護"))
+                {
+                    button9.Enabled = true;
+                }
                 if (Program.UserForm.Contains("設定資料"))
                 {
                     btnSetting.Enabled = true;
@@ -199,5 +209,123 @@ namespace ATSDeploySystem
 			frmPrinter FormShow = new frmPrinter();
 			FormShow.Show();
 		}
-	}
+
+        private void InitMenu()
+        {
+            uiFlowLayoutPanel1.Clear();
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+            {
+                listMenu = connection.Query<otherscompany_menu_button>("SELECT * FROM otherscompany_menu_button order by seq").ToList();
+                foreach (var menu in listMenu) 
+                {
+                    if (menu.Type == "LINE")
+                    {
+                        UILine line = new UILine();
+                        line.Text = menu.Text;
+                        line.Name = menu.Name;
+                        line.TextAlign = ContentAlignment.MiddleLeft;
+                        line.Location = new Point(menu.LocationX, menu.LocationY);
+                        if (menu.Width > 0)
+                        {
+                            line.Size = new Size(menu.Width, menu.Height);
+                        }
+                        else
+                        {
+                            line.Size = new Size(this.Width - 30, menu.Height);
+                        }
+                        uiFlowLayoutPanel1.Controls.Add(line);
+                    }
+                    else
+                    {
+                        UIButton btn = new UIButton();
+                        btn.Text = menu.Text;
+                        btn.Name = menu.Name;
+                        btn.Location = new Point(menu.LocationX, menu.LocationY);
+                        btn.Size = new Size(menu.Width, menu.Height);
+                        //btn.Style = (UIStyle)menu.Style;
+                        btn.Click += new EventHandler(btnAll_Click);
+                        uiFlowLayoutPanel1.Controls.Add(btn);
+                    }
+
+                }
+            }
+            uiFlowLayoutPanel1.Update();
+
+        }
+
+        private void btnAll_Click(object sender, EventArgs e)
+        {
+            var btn = (UIButton)sender;
+            switch (btn.Name)
+            {
+                case "SfcsMo":
+                    frmInputStation frmInputStation = new frmInputStation(btn.Text);
+                    frmInputStation.Show();
+                    break;
+                case "AtsDownLoad":
+                    OtherCompanyATSDownload AtsDownLoad = new OtherCompanyATSDownload();
+                    AtsDownLoad.Show();
+                    break;
+                case "Packing":
+                    OthersCompanyPackingForm Packing = new OthersCompanyPackingForm();
+                    Packing.Show();
+                    break;
+                case "PackingPrinter":
+                    OthersCompanyPackingPrintForm PackingPrinter = new OthersCompanyPackingPrintForm();
+                    PackingPrinter.Show();
+                    break;
+                case "Routing":
+                    RoutingCreateForm Routing = new RoutingCreateForm();
+                    Routing.LoginAccount = Program.LoginUser;
+                    Routing.CheckAdimn = Program.Permission;
+                    Routing.Show();
+                    break;
+                case "MoUpload":
+                    LRMOUpdateForm FormShow = new LRMOUpdateForm();
+                    FormShow.LoginAccount = Program.LoginUser;
+                    FormShow.CheckAdimn = Program.Permission;
+                    FormShow.Show();
+                    break;
+                case "AtsUpload":
+                    ATSDeployForm AtsUpload = new ATSDeployForm();
+                    AtsUpload.LoginAccount = Program.LoginUser;
+                    AtsUpload.CheckAdimn = Program.Permission;
+                    AtsUpload.Show();
+                    break;
+                case "Repair":
+                    frmRepair repair = new frmRepair();
+                    repair.Show();
+                    break;
+                case "Hold":
+                    frmHoldOld hold = new frmHoldOld();
+                    hold.Show();
+                    break;
+                case "Printer":
+                    frmPrinter Printer = new frmPrinter();
+                    Printer.Show();
+                    break;
+                case "User":
+                    UserManager userManager = new UserManager();
+                    userManager.Show();
+                    break;
+                case "BaseData":
+                    MasterData masterData = new MasterData();
+                    masterData.Show();
+                    break;
+                case "Setting":
+                    frmSetting setting = new frmSetting();
+                    setting.Show();
+                    break;
+                case "Update":
+                    frmUpdate update = new frmUpdate();
+                    update.Show();
+                    break;
+            }
+        }
+
+        private void MainForm_Resize(object sender, EventArgs e)
+        {
+            InitMenu();
+        }
+    }
 }

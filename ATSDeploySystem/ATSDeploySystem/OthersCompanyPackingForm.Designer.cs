@@ -188,6 +188,7 @@
             this.cmb_SearchModel.Name = "cmb_SearchModel";
             this.cmb_SearchModel.Size = new System.Drawing.Size(202, 29);
             this.cmb_SearchModel.TabIndex = 43;
+            this.cmb_SearchModel.SelectedIndexChanged += new System.EventHandler(this.cmb_SearchModel_SelectedIndexChanged);
             // 
             // label1
             // 

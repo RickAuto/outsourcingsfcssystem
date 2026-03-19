@@ -41,26 +41,26 @@ namespace ATSDeploySystem
            /// </summary>           
            public string DictValue {get;set;}
 
-           /// <summary>
-           /// Desc:
-           /// Default:
-           /// Nullable:True
-           /// </summary>           
-           public bool? IsDefault {get;set;}
+        /// <summary>
+        /// Desc:
+        /// Default:
+        /// Nullable:True
+        /// </summary>           
+        public bool? IsDefault { get; set; } 
 
            /// <summary>
            /// Desc:
            /// Default:b'0'
            /// Nullable:False
            /// </summary>           
-           public bool IsDeleted {get;set;}
+           public bool IsDeleted {get;set;} = false;
 
-           /// <summary>
-           /// Desc:
-           /// Default:
-           /// Nullable:True
-           /// </summary>           
-           public int? OrderNum {get;set;}
+        /// <summary>
+        /// Desc:
+        /// Default:
+        /// Nullable:True
+        /// </summary>           
+        public int? OrderNum {get;set;}
 
            /// <summary>
            /// Desc:

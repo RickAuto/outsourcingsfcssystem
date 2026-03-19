@@ -1,6 +1,6 @@
-﻿namespace ATSDeploySystem.V4
+﻿namespace ATSDeploySystem
 {
-	partial class frmHold
+	partial class frmHoldOld
 	{
 		/// <summary>
 		/// Required designer variable.

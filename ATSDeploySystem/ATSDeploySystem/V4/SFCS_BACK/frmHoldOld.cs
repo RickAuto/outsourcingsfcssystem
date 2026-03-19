@@ -15,12 +15,12 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Media.Imaging;
 
-namespace ATSDeploySystem.V4
+namespace ATSDeploySystem
 {
-	public partial class frmHold : UIEditForm
+	public partial class frmHoldOld : UIEditForm
 	{
 		private static long groupId = 0;
-		public frmHold()
+		public frmHoldOld()
 		{
 			InitializeComponent();
 		}
@@ -49,7 +49,16 @@ namespace ATSDeploySystem.V4
 					var tran = connection.BeginTransaction();
 					try
 					{
-						if (uiComboBox1.Text == "SN")
+
+                        string sqlHold = $"select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
+                        int i = connection.ExecuteScalar<int>(sqlHold, new { Sn = txtSn1.Text.Trim() }, tran);
+                        if (i > 0)
+                        {
+                            this.ShowErrorTip("不能重複Hold！");
+                            return;
+                        }
+
+                        if (uiComboBox1.Text == "SN")
 						{
 							otherscompany_hold_record hold_Record = new otherscompany_hold_record();
 							hold_Record.Sn = txtSn1.Text.Trim();

@@ -23,7 +23,7 @@ namespace ATSDeploySystem
     {
         public string model;
         public string pn;
-        public string stationno;
+        public int? stationno;
         public string stationname;
         public string ver;
         public string status;
@@ -208,7 +208,7 @@ namespace ATSDeploySystem
                 ATSDeployUpdateSQLDetails TempUpdatePNDetails = new ATSDeployUpdateSQLDetails { };
                 TempUpdatePNDetails.model = SerachModel;
                 TempUpdatePNDetails.pn = SerachPN;
-                TempUpdatePNDetails.stationno = SearchStationNo;
+                TempUpdatePNDetails.stationno =Convert.ToInt32(SearchStationNo);
                 TempUpdatePNDetails.stationname = SearchStationName;
                 TempUpdatePNDetails.ver = DateTime.Now.ToString("ffffyyyyHHMMmmddss");
                 TempUpdatePNDetails.status = "create";

@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Text;
 
-namespace slnWncReq.Models.DB
+namespace ATSDeploySystem
 {
     ///<summary>
     ///
