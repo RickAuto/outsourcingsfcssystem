@@ -106,7 +106,7 @@ namespace ATSDeploySystem
 
         private void button10_Click(object sender, EventArgs e)
         {
-            frmRepair repair = new frmRepair();
+            frmRepairOld repair = new frmRepairOld();
             repair.Show();
         }
 
@@ -293,7 +293,7 @@ namespace ATSDeploySystem
                     AtsUpload.Show();
                     break;
                 case "Repair":
-                    frmRepair repair = new frmRepair();
+                    frmRepairOld repair = new frmRepairOld();
                     repair.Show();
                     break;
                 case "Hold":

@@ -1,6 +1,6 @@
 ﻿namespace ATSDeploySystem.V4
 {
-	partial class frmRepair
+	partial class frmRepairOld
 	{
 		/// <summary>
 		/// Required designer variable.

@@ -16,9 +16,9 @@ using System.Xml.Linq;
 
 namespace ATSDeploySystem.V4
 {
-	public partial class frmRepair : UIEditForm
+	public partial class frmRepairOld : UIEditForm
 	{
-		public frmRepair()
+		public frmRepairOld()
 		{
 			InitializeComponent();
 			InitializeUI();

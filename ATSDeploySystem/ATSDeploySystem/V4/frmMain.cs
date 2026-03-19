@@ -2,6 +2,7 @@
 using ATSDeploySystem.V4.BasicSetting;
 using ATSDeploySystem.V4.Report;
 using ATSDeploySystem.V4.SFCS;
+using ATSDeploySystem.V4.SFCS_BACK;
 using ATSDeploySystem.V4.SFCS_PRE;
 using Dapper;
 using Sunny.UI;
@@ -127,7 +128,7 @@ namespace ATSDeploySystem.V4
                     AtsUpload.Show();
                     break;
                 case "Repair":
-                    frmRepair repair = new frmRepair();
+                    frmRepair repair = new frmRepair(btn.Text);
                     repair.Show();
                     break;
                 case "Hold":
@@ -168,6 +169,10 @@ namespace ATSDeploySystem.V4
                 case "PrinterSetting":
                     frmPrinterSetting PrinterSetting = new frmPrinterSetting(btn.Text);
                     PrinterSetting.Show();
+                    break;
+                case "RepairReport":
+                    frmRepairRecord RepairReport = new frmRepairRecord(btn.Text);
+                    RepairReport.Show();
                     break;
             }
         }

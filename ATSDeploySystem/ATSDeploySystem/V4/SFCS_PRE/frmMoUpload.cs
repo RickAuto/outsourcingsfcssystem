@@ -27,7 +27,7 @@ namespace ATSDeploySystem
         private string sqlDelete4 = "delete from otherscompanysfcssorting where MO=@Mo";
 
         string sqlDelete3 = "delete from otherscompany_mo where Mo=@Mo";
-        string sqlInsert3 = "insert into otherscompany_mo(Mo,OutCompany,UpdateBy,UpdateDate,Qty,Model,PN,PO,DateCode,IsWG) value(@Mo,@OutCompany,@UpdateBy,@UpdateDate,@Qty,@Model,@PN,@PO,@DateCode,@IsWG)";
+        string sqlInsert3 = "insert into otherscompany_mo(Mo,OutCompany,UpdateBy,UpdateDate,Qty,Model,PN,PO,DateCode,IsWG,IsSync) value(@Mo,@OutCompany,@UpdateBy,@UpdateDate,@Qty,@Model,@PN,@PO,@DateCode,@IsWG,@IsSync)";
         public frmMoUpload(string title)
         {
             InitializeComponent();
@@ -288,7 +288,7 @@ namespace ATSDeploySystem
                         ReqCode = new SFCSService.ReqCode()
                         {
                             AppName = "ATS",
-                            LangType = SFCSService.LangType.zh_Hant,
+                            LangType = Program.langType,
                             UserID = "TE",
                             UserPwd = "zHheIRhxPwFR9TAxgw7kYA=="
                         }
