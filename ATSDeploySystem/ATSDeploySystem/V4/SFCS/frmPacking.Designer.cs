@@ -31,7 +31,6 @@
             this.splitter1 = new AntdUI.Splitter();
             this.input_stationName = new AntdUI.Input();
             this.input_stationNo = new AntdUI.Input();
-            this.input_pn = new AntdUI.Input();
             this.button_sure = new AntdUI.Button();
             this.select_model = new AntdUI.Select();
             this.label4 = new AntdUI.Label();
@@ -61,6 +60,7 @@
             this.label7 = new AntdUI.Label();
             this.input_carton = new AntdUI.Input();
             this.label13 = new AntdUI.Label();
+            this.select_pn = new AntdUI.Select();
             ((System.ComponentModel.ISupportInitialize)(this.splitter1)).BeginInit();
             this.splitter1.Panel1.SuspendLayout();
             this.splitter1.Panel2.SuspendLayout();
@@ -78,9 +78,9 @@
             // 
             // splitter1.Panel1
             // 
+            this.splitter1.Panel1.Controls.Add(this.select_pn);
             this.splitter1.Panel1.Controls.Add(this.input_stationName);
             this.splitter1.Panel1.Controls.Add(this.input_stationNo);
-            this.splitter1.Panel1.Controls.Add(this.input_pn);
             this.splitter1.Panel1.Controls.Add(this.button_sure);
             this.splitter1.Panel1.Controls.Add(this.select_model);
             this.splitter1.Panel1.Controls.Add(this.label4);
@@ -130,14 +130,6 @@
             this.input_stationNo.Name = "input_stationNo";
             this.input_stationNo.Size = new System.Drawing.Size(150, 40);
             this.input_stationNo.TabIndex = 20;
-            // 
-            // input_pn
-            // 
-            this.input_pn.Enabled = false;
-            this.input_pn.Location = new System.Drawing.Point(123, 91);
-            this.input_pn.Name = "input_pn";
-            this.input_pn.Size = new System.Drawing.Size(150, 40);
-            this.input_pn.TabIndex = 19;
             // 
             // button_sure
             // 
@@ -426,6 +418,13 @@
             this.label13.TabIndex = 10;
             this.label13.Text = "箱號：";
             // 
+            // select_pn
+            // 
+            this.select_pn.Location = new System.Drawing.Point(123, 91);
+            this.select_pn.Name = "select_pn";
+            this.select_pn.Size = new System.Drawing.Size(150, 40);
+            this.select_pn.TabIndex = 22;
+            // 
             // frmPacking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -453,7 +452,6 @@
         private AntdUI.Splitter splitter1;
         private AntdUI.Input input_stationName;
         private AntdUI.Input input_stationNo;
-        private AntdUI.Input input_pn;
         private AntdUI.Button button_sure;
         private AntdUI.Select select_model;
         private AntdUI.Label label4;
@@ -483,5 +481,6 @@
         private AntdUI.FlowPanel flowPanel1;
         private AntdUI.Button button_carton;
         private AntdUI.Button button_query;
+        private AntdUI.Select select_pn;
     }
 }

@@ -161,6 +161,12 @@
     <Compile Include="V4\Report\frmRepairRecord.Designer.cs">
       <DependentUpon>frmRepairRecord.cs</DependentUpon>
     </Compile>
+    <Compile Include="V4\Report\frmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\Report\frmReport.Designer.cs">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </Compile>
     <Compile Include="V4\SFCS\frmPacking.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -561,6 +567,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="V4\Report\frmRepairRecord.resx">
       <DependentUpon>frmRepairRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\Report\frmReport.resx">
+      <DependentUpon>frmReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V4\SFCS\frmAtsDownLoad.resx">
       <DependentUpon>frmAtsDownLoad.cs</DependentUpon>

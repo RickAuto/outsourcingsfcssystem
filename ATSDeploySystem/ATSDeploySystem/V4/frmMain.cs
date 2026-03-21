@@ -159,8 +159,9 @@ namespace ATSDeploySystem.V4
                     dict.Show();
                     break;
                 case "DataReport":
-                    OthersCompanyProductionSerachForm AAATepm = new OthersCompanyProductionSerachForm();
-                    AAATepm.Show();
+                    //OthersCompanyProductionSerachForm AAATepm = new OthersCompanyProductionSerachForm();
+                    frmReport report = new frmReport(btn.Text);
+                    report.Show();
                     break;
                 case "PrinterReport":
                     frmPrinterRecord PrinterReport = new frmPrinterRecord(btn.Text);

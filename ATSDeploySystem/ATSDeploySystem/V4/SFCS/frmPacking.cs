@@ -31,11 +31,12 @@ namespace ATSDeploySystem.V4.SFCS
         {
             if (select_model.Text.IsEmpty())
             {
-                input_pn.Text = input_stationNo.Text = input_stationNo.Text = "";
+                select_pn.Text = input_stationNo.Text = input_stationNo.Text = "";
+                select_pn.Items.Clear();
             }
             else
             {
-                input_pn.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).PN;
+                select_pn.Items.AddRange(listPnRouting.Where(x => x.Model == select_model.Text).Select(p => p.PN).Distinct().ToArray());
                 input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
                 input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
                 button_sure.Enabled = true;
@@ -76,7 +77,7 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 connection.Open();
                 string Model = select_model.Text.Trim();
-                string PN = input_pn.Text.Trim();
+                string PN = select_pn.Text.Trim();
                 string StationID = input_stationNo.Text.Trim();
                 string StationName = input_stationName.Text.Trim();
                 string CartonID = input_carton.Text.ToUpper().Trim();
@@ -170,6 +171,8 @@ namespace ATSDeploySystem.V4.SFCS
                                 ReadCartonIDSN1Check = ReadData.SN1Checked.Value;
                                 ReadCartonIDSN2Check = ReadData.SN2Checked.Value;
                             }
+                            shield1.Text = ReadData.InQty.ToString();
+                            shield2.Text = (ReadData.FullQty - ReadData.InQty).ToString();
                         }
 
                         ReadSqlString = "select * from otherscompany_carton_setting where CartonId=@CartonId and IsActive=1";
@@ -367,9 +370,11 @@ namespace ATSDeploySystem.V4.SFCS
                         var ReadData = connection.QueryFirstOrDefault<otherscompanycartonidtracking>(ReadSqlString,new { CartonID= CartonID });
                         if (ReadData != null)
                         {
-                            input_carton.Text = ReadData.FullQty.ToString();
+                            input_fullqty.Text = ReadData.FullQty.ToString();
                             checkbox_sn1.Checked = ReadData.SN1Checked == 1;
                             checkbox_sn2.Checked = ReadData.SN2Checked == 1;
+                            shield1.Text = ReadData.InQty.ToString();
+                            shield2.Text = (ReadData.FullQty - ReadData.InQty).ToString();
 
                             ReadSqlString = "select * from otherscompany_carton_setting where CartonId=@CartonId and IsActive=1";
                             otherscompany_carton_setting cartonSetting = connection.QueryFirstOrDefault<otherscompany_carton_setting>(ReadSqlString, new { CartonID = CartonID });
@@ -483,7 +488,7 @@ namespace ATSDeploySystem.V4.SFCS
                 string _sInputSN2 = input_sn2.Text.Trim().ToUpper();
 
                 string ReadATSDeployModel = select_model.Text.Trim().ToUpper();
-                string ReadATSDeployPN = input_pn.Text.Trim().ToUpper();
+                string ReadATSDeployPN = select_pn.Text.Trim().ToUpper();
                 string ReadATSDeployStationNo = input_stationNo.Text.Trim().ToUpper();
                 string ReadATSDeployStationName = input_stationName.Text.Trim().ToUpper();
 

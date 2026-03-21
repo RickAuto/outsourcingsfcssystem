@@ -182,7 +182,7 @@ namespace ATSDeploySystem.V4.SFCS
                 string pn = input_pn.Text.Trim();
                 int stationNo = input_stationNo.Text.Trim().ToInt();
                 string cartonId = input_carton1.Text.Trim();
-                carton= input_carton1.Text.Trim();
+                carton = input_carton1.Text.Trim();
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
                     connection.Open();
@@ -192,7 +192,7 @@ namespace ATSDeploySystem.V4.SFCS
                         #region 检测资料是否符合要求
 
                         string ReadSqlString = "select OutCompanyCode,MO, Model,PN,DateCode from otherscompanysfcssorting where PPID=@PPID";
-                        var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = sn },tran);
+                        var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = sn }, tran);
                         if (sfcssorting == null)
                         {
                             alert1.Text = "當前SN不存在，請檢查";
@@ -260,13 +260,22 @@ namespace ATSDeploySystem.V4.SFCS
 
 
                         tran.Commit();
-                        alert1.Text = sn + "已包装完成！！！";
+                        if (shield2.Text == "0")
+                        {
+                            alert1.Text = cartonId + "已全部包裝完成，如繼續包裝請更換箱號！！！";
+
+                            CartonPrinter();
+                        }
+                        else
+                        {
+                            alert1.Text = sn + "已包装完成！！！";
+                        }
                         alert1.Icon = AntdUI.TType.Success;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
                         Reset1();
                         #endregion
                     }
-                    catch (Exception ex) 
+                    catch (Exception ex)
                     {
                         tran.Rollback();
                         alert1.Text = "包裝異常，異常原因：" + ex.Message;
@@ -460,7 +469,10 @@ namespace ATSDeploySystem.V4.SFCS
 
                     foreach (var key in jsonArr)
                     {
-                        activeDocument.Variables.FormVariables.Item(key).Value = PrinterParameterDict[key].ToString();
+                        if (!string.IsNullOrEmpty(PrinterParameterDict[key].ToString()))
+                        {
+                            activeDocument.Variables.FormVariables.Item(key).Value = PrinterParameterDict[key].ToString();
+                        }
                     }
 
                     var r = activeDocument.PrintDocument(1);
@@ -513,7 +525,10 @@ namespace ATSDeploySystem.V4.SFCS
                     activeDocument.Printer.SwitchTo(Printer);
                     foreach (var key in jsonArr)
                     {
-                        activeDocument.Variables.FormVariables.Item(key).Value = PrinterParameterDict[key].ToString();
+                        if (!string.IsNullOrEmpty(PrinterParameterDict[key].ToString()))
+                        {
+                            activeDocument.Variables.FormVariables.Item(key).Value = PrinterParameterDict[key].ToString();
+                        }
                     }
 
                     var r = activeDocument.PrintDocument(1);

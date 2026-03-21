@@ -99,7 +99,10 @@ namespace ATSDeploySystem.V4.Report
                     {
                         try
                         {
-                            activeDocument.Variables.FormVariables.Item(key).Value = jsonObj[key].ToString();
+                            if (!string.IsNullOrEmpty(jsonObj[key]))
+                            {
+                                activeDocument.Variables.FormVariables.Item(key).Value = jsonObj[key].ToString();
+                            }
                         }
                         catch
                         {

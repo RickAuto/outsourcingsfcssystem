@@ -119,10 +119,10 @@ namespace ATSDeploySystem
                 string UpdateMOSattus = BBBTemp.Tables[0].Rows[0]["STATUS_TYPE"].ToString();
                 string CompanyCode = OutdoorCompanyCode.Replace("-OSP", "");
 
-                if (!OutdoorCompanyCode.Contains("OSP"))
+                if (!OutdoorCompanyCode.Contains("OSP")&& mo.Substring(4, 1) != "L")
                 {
-                    AntdUI.Message.open(new AntdUI.Message.Config(this, "当前查询工单不是外包工单，请确认！！！", AntdUI.TType.Error).SetEnableSound());
-                    return;
+                        AntdUI.Message.open(new AntdUI.Message.Config(this, "当前查询工单不是外包工单，请确认！！！", AntdUI.TType.Error).SetEnableSound());
+                        return;
                 }
                 else//获取PPID
                 {
@@ -242,7 +242,7 @@ namespace ATSDeploySystem
             string UpdateModel = table1.GetRow(0).cells["MODEL"].ToString();
             string UpdatePN = table1.GetRow(0).cells["PN"].ToString();
             int UpdateMOQty = Convert.ToInt32(table1.GetRow(0).cells["QTY"]);
-            string OutdoorCompanyCode = table1.GetRow(0).cells["LINE_CODE"].ToString().Replace("-OSP", "");
+            string OutdoorCompanyCode = table1.GetRow(0).cells["LINE_CODE"].ToString().Split('-')[0];
             string UpdateMOSattus = table1.GetRow(0).cells["STATUS_TYPE"].ToString();
 
             int orgId = Program.OrgDic[SearchMO.Substring(0, 3)];
