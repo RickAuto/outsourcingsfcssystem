@@ -38,30 +38,30 @@ namespace ATSDeploySystem
             {
             }
 
-            try
-            {
-                MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-                SQLCommunicationFunction.OpenSqlConn(PublicConn);
-                SQLCommunicationFunction.CloseSqlConn(PublicConn);
-            }
-            catch
-            {
-                ServerIPSetting ServerSettingForm = new ServerIPSetting();
-                ServerSettingForm.ShowDialog();
-                ServerSettingForm.Dispose();
-                //检查外包商本地服务器是否连接成功
-                try
-                {
-                    MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
-                    SQLCommunicationFunction.OpenSqlConn(PublicConn);
-                    SQLCommunicationFunction.CloseSqlConn(PublicConn);
-                }
-                catch
-                {
-                    MessageBox.Show("服务器设定异常，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-            }
+            //try
+            //{
+            //    MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
+            //    SQLCommunicationFunction.OpenSqlConn(PublicConn);
+            //    SQLCommunicationFunction.CloseSqlConn(PublicConn);
+            //}
+            //catch
+            //{
+            //    ServerIPSetting ServerSettingForm = new ServerIPSetting();
+            //    ServerSettingForm.ShowDialog();
+            //    ServerSettingForm.Dispose();
+            //    //检查外包商本地服务器是否连接成功
+            //    try
+            //    {
+            //        MySqlConnection PublicConn = SQLCommunicationFunction.BuildQueryConnection();
+            //        SQLCommunicationFunction.OpenSqlConn(PublicConn);
+            //        SQLCommunicationFunction.CloseSqlConn(PublicConn);
+            //    }
+            //    catch
+            //    {
+            //        MessageBox.Show("服务器设定异常，请确认！！！", "提示框", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //        return;
+            //    }
+            //}
         }
 
 

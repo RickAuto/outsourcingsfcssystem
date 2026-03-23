@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.splitter1 = new AntdUI.Splitter();
+            this.select_pn = new AntdUI.Select();
             this.input_stationName = new AntdUI.Input();
             this.input_stationNo = new AntdUI.Input();
             this.button_sure = new AntdUI.Button();
@@ -60,7 +61,6 @@
             this.label7 = new AntdUI.Label();
             this.input_carton = new AntdUI.Input();
             this.label13 = new AntdUI.Label();
-            this.select_pn = new AntdUI.Select();
             ((System.ComponentModel.ISupportInitialize)(this.splitter1)).BeginInit();
             this.splitter1.Panel1.SuspendLayout();
             this.splitter1.Panel2.SuspendLayout();
@@ -114,6 +114,14 @@
             this.splitter1.Size = new System.Drawing.Size(1044, 489);
             this.splitter1.SplitterDistance = 348;
             this.splitter1.TabIndex = 1;
+            // 
+            // select_pn
+            // 
+            this.select_pn.Location = new System.Drawing.Point(123, 91);
+            this.select_pn.Name = "select_pn";
+            this.select_pn.Size = new System.Drawing.Size(150, 40);
+            this.select_pn.TabIndex = 22;
+            this.select_pn.SelectedIndexChanged += new AntdUI.IntEventHandler(this.select_pn_SelectedIndexChanged);
             // 
             // input_stationName
             // 
@@ -417,13 +425,6 @@
             this.label13.Size = new System.Drawing.Size(58, 23);
             this.label13.TabIndex = 10;
             this.label13.Text = "箱號：";
-            // 
-            // select_pn
-            // 
-            this.select_pn.Location = new System.Drawing.Point(123, 91);
-            this.select_pn.Name = "select_pn";
-            this.select_pn.Size = new System.Drawing.Size(150, 40);
-            this.select_pn.TabIndex = 22;
             // 
             // frmPacking
             // 

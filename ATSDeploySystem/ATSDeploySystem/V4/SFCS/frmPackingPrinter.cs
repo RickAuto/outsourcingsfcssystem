@@ -56,14 +56,12 @@ namespace ATSDeploySystem.V4.SFCS
         {
             if (select_model.Text.IsEmpty())
             {
-                input_pn.Text = input_stationNo.Text = input_stationNo.Text = "";
+                select_pn.Text = input_stationNo.Text = input_stationNo.Text = "";
+                select_pn.Items.Clear();
             }
             else
             {
-                input_pn.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).PN;
-                input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
-                input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
-                button_sure.Enabled = true;
+                select_pn.Items.AddRange(listPnRouting.Where(x => x.Model == select_model.Text).Select(p => p.PN).Distinct().ToArray());
             }
         }
 
@@ -77,7 +75,7 @@ namespace ATSDeploySystem.V4.SFCS
             }
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
-                pnInfo = connection.Query<otherscompany_pn>("select * from otherscompany_pn  where PN=@PN", new { PN = input_pn.Text }).FirstOrDefault();
+                pnInfo = connection.Query<otherscompany_pn>("select * from otherscompany_pn  where PN=@PN", new { PN = select_pn.Text }).FirstOrDefault();
                 if (pnInfo.PackingType == "CartonPn")
                 {
                     tabs1.SelectedTab = tabPage1;
@@ -107,14 +105,14 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 connection.Open();
                 string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y'";
-                var listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = input_pn.Text }).ToList();
+                var listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = select_pn.Text }).ToList();
                 if (listCartonPrintInfo.Count() == 0)
                 {
                     AntdUI.Message.error(this, "未配置當前料號的箱子的打印機，请确认！", Font);
                     return;
                 }
                 sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InQty and (UseIp=@UseIp or UseIp is null or UseIp ='') and Pn=@Pn and Model=@Model and IsClosed=0 order by UseIp desc";
-                var cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { UseIp = ToolHelper.DisplayLocalIP(), Pn = input_pn.Text.Trim(), Model = select_model.Text.Trim() }).FirstOrDefault();
+                var cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { UseIp = ToolHelper.DisplayLocalIP(), Pn = select_pn.Text.Trim(), Model = select_model.Text.Trim() }).FirstOrDefault();
                 if (cartonidtracking == null)
                 {
                     AntdUI.Message.error(this, "沒有可用的箱號，請先確認是否有可生產的工單！", Font);
@@ -137,14 +135,14 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 connection.Open();
                 string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y'";
-                var listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = input_pn.Text }).ToList();
+                var listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = select_pn.Text }).ToList();
                 if (listCartonPrintInfo.Count() == 0)
                 {
                     AntdUI.Message.error(this, "未配置當前料號的箱子的打印機，请确认！", Font);
                     return;
                 }
                 sqlSearch = "select * from otherscompanycartonidtracking where FullQty>InQty and (UseIp=@UseIp or UseIp is null or UseIp ='') and Pn=@Pn and Model=@Model and IsClosed=0 order by UseIp desc";
-                var cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { UseIp = ToolHelper.DisplayLocalIP(), Pn = input_pn.Text.Trim(), Model = select_model.Text.Trim() }).FirstOrDefault();
+                var cartonidtracking = connection.Query<otherscompanycartonidtracking>(sqlSearch, new { UseIp = ToolHelper.DisplayLocalIP(), Pn = select_pn.Text.Trim(), Model = select_model.Text.Trim() }).FirstOrDefault();
                 if (cartonidtracking == null)
                 {
                     AntdUI.Message.error(this, "沒有可用的箱號，請先確認是否有可生產的工單！", Font);
@@ -179,7 +177,7 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 string sn = input_sn1.Text.Trim();
                 string model = select_model.Text.Trim();
-                string pn = input_pn.Text.Trim();
+                string pn = select_pn.Text.Trim();
                 int stationNo = input_stationNo.Text.Trim().ToInt();
                 string cartonId = input_carton1.Text.Trim();
                 carton = input_carton1.Text.Trim();
@@ -428,8 +426,9 @@ namespace ATSDeploySystem.V4.SFCS
         {
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
+                connection.Open();
                 string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Carton%'";
-                var listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = input_pn.Text }).ToList();
+                var listCartonPrintInfo = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = select_pn.Text }).ToList();
 
                 foreach (var printerInfo in listCartonPrintInfo)
                 {
@@ -484,7 +483,8 @@ namespace ATSDeploySystem.V4.SFCS
         {
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
-                var Pn =input_pn.Text.Trim();
+                connection.Open();
+                var Pn = select_pn.Text.Trim();
 
                 string sqlSearch = "select * from otherscompany_printer_setting where Pn=@Pn and Status='Y' and PrinterType like 'Box%'";
                 var printerInfos = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = Pn }).ToList();
@@ -541,7 +541,7 @@ namespace ATSDeploySystem.V4.SFCS
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
                 string strCartonOrBox = input_xz.Text.Trim().ToUpper();
-                if (input_pn.Text == "")
+                if (select_pn.Text == "")
                 {
                     alert1.Text = "請先選擇料號！";
                     alert1.Icon = AntdUI.TType.Error;
@@ -613,7 +613,7 @@ namespace ATSDeploySystem.V4.SFCS
                 string sn = input_sn2.Text.Trim(); ;
                 int stationNo = input_stationNo.Text.Trim().ToInt();
                 string model = select_model.Text.Trim();
-                string pn = input_pn.Text.Trim();
+                string pn = select_pn.Text.Trim();
                 carton = input_carton2.Text.Trim();
                 box = input_box2.Text.Trim();
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
@@ -847,6 +847,16 @@ namespace ATSDeploySystem.V4.SFCS
         private void input_xz_KeyPress(object sender, KeyPressEventArgs e)
         {
             button_close_Click(null, null);
+        }
+
+        private void select_pn_SelectedIndexChanged(object sender, IntEventArgs e)
+        {
+            if (select_pn.Text.Length > 0)
+            {
+                input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
+                input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
+                button_sure.Enabled = true;
+            }
         }
     }
 }

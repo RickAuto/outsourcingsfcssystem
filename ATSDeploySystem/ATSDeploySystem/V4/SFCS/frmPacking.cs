@@ -37,9 +37,6 @@ namespace ATSDeploySystem.V4.SFCS
             else
             {
                 select_pn.Items.AddRange(listPnRouting.Where(x => x.Model == select_model.Text).Select(p => p.PN).Distinct().ToArray());
-                input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
-                input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
-                button_sure.Enabled = true;
             }
         }
 
@@ -69,6 +66,8 @@ namespace ATSDeploySystem.V4.SFCS
             input_length.Text = "";
             input_length1.Text = "";
             input_length2.Text = "";
+            input_length1.Enabled = input_firstword1.Enabled = input_sn1.Enabled = false;
+            input_length2.Enabled = input_firstword2.Enabled = input_sn2.Enabled = false;
         }
 
         private void button_change_Click(object sender, EventArgs e)
@@ -87,7 +86,7 @@ namespace ATSDeploySystem.V4.SFCS
                 int ReadCartonIDInBoxQty = 0;
                 int ReadCartonIDSN1Check = 0;
                 int ReadCartonIDSN2Check = 0;
-                if (button_carton.Text == "设定")
+                if (button_change.Text == "設定")
                 {
                     string _sPSNLength = input_length.Text.Trim().ToUpper();
                     string _sPSNFirstWord = input_firstword.Text.Trim().ToUpper();
@@ -97,7 +96,7 @@ namespace ATSDeploySystem.V4.SFCS
                     string _sPSNFirstWord2 = input_firstword2.Text.Trim().ToUpper();
 
                     long groupId = SnowFlakeId.Instance().Next();
-                    int CartionIDQty = 0;
+                    int CartionIDQty = input_fullqty.Value.ToInt();
                     if (CartonID == "")
                     {
                         alert1.Text = "请输入箱号！！！";
@@ -171,8 +170,6 @@ namespace ATSDeploySystem.V4.SFCS
                                 ReadCartonIDSN1Check = ReadData.SN1Checked.Value;
                                 ReadCartonIDSN2Check = ReadData.SN2Checked.Value;
                             }
-                            shield1.Text = ReadData.InQty.ToString();
-                            shield2.Text = (ReadData.FullQty - ReadData.InQty).ToString();
                         }
 
                         ReadSqlString = "select * from otherscompany_carton_setting where CartonId=@CartonId and IsActive=1";
@@ -217,8 +214,8 @@ namespace ATSDeploySystem.V4.SFCS
                         {
                             if (DialogResult.Yes == MessageBox.Show("请确认当前作业信息是否正确\n机种:" + Model + "\n料号:" + PN + "\n箱号:" + CartonID + "\n满箱数量:" + CartionIDQty + "\n串号SN1是否串号:" + (checkbox_sn1.Checked ? "是" : "否") + "\n串号SN2是否串号:" + (checkbox_sn2.Checked ? "是" : "否"), "提示框", MessageBoxButtons.YesNo, MessageBoxIcon.Information))
                             {
-                                string InsertString = "insert into otherscompanycartonidtracking (No,CartonID,Model,PN,FullQty,InQty,SN1Checked,SN2Checked,OutCompany) value (@No,@CartonID,@Model,@PN,@FullQty,@InQty,@SN1Checked,@SN2Checked,@OutCompany)";
-                                connection.Execute(InsertString, new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InQty = 0, SN1Checked = (checkbox_sn1.Checked ? 1 : 0), SN2Checked = (checkbox_sn2.Checked ? 1 : 0), OutCompany = Program.CompanyCode });
+                                string InsertString = "insert into otherscompanycartonidtracking (No,CartonID,Model,PN,FullQty,InQty,SN1Checked,SN2Checked,OutCompany,CreateDate) value (@No,@CartonID,@Model,@PN,@FullQty,@InQty,@SN1Checked,@SN2Checked,@OutCompany,@CreateDate)";
+                                connection.Execute(InsertString, new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InQty = 0, SN1Checked = (checkbox_sn1.Checked ? 1 : 0), SN2Checked = (checkbox_sn2.Checked ? 1 : 0), OutCompany = Program.CompanyCode, CreateDate = DateTime.Now });
                                 ReadCartonIDFullQty = CartionIDQty;
                             }
                             else
@@ -272,7 +269,7 @@ namespace ATSDeploySystem.V4.SFCS
                         #endregion
 
                         #region #.信息检查OK，设置界面
-                        button_carton.Text = "重新/r/n设定";
+                        button_change.Text = "重新设定";
                         input_carton.Enabled = false;
                         input_fullqty.Enabled = false;
                         input_sn.Clear();
@@ -305,6 +302,7 @@ namespace ATSDeploySystem.V4.SFCS
                         input_length2.Enabled = false;
                         input_firstword1.Enabled = false;
                         input_firstword2.Enabled = false;
+                        input_sn.Focus();
                         #endregion
 
                     }
@@ -410,13 +408,16 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 input_firstword1.Enabled = true;
                 input_length1.Enabled = true;
+                input_sn1.Enabled = true;
             }
             else
             {
                 input_firstword1.Enabled = false;
                 input_length1.Enabled = false;
+                input_sn1.Enabled = false;
                 input_firstword1.Clear();
                 input_length1.Clear();
+                input_sn1.Clear();
             }
         }
 
@@ -426,13 +427,16 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 input_firstword2.Enabled = true;
                 input_length2.Enabled = true;
+                input_sn2.Enabled = true;
             }
             else
             {
                 input_firstword2.Enabled = false;
                 input_length2.Enabled = false;
+                input_sn2.Enabled = false;
                 input_firstword2.Clear();
                 input_length2.Clear();
+                input_sn2.Clear();
             }
         }
 
@@ -446,7 +450,7 @@ namespace ATSDeploySystem.V4.SFCS
                 string firstWord = input_firstword.Text;
                 if (_sImputMAC.Length != len)
                 {
-                    alert1.Text = "輸入的PSN長度與設定的長度不一致！！！";
+                    alert1.Text = $"輸入的PSN長度與設定的長度不一致，{_sImputMAC.Length}/{len}";
                     alert1.Icon = AntdUI.TType.Error;
                     alert1.TextAlign = ContentAlignment.MiddleCenter;
                     Reset();
@@ -713,7 +717,7 @@ namespace ATSDeploySystem.V4.SFCS
                 string firstWord = input_firstword1.Text;
                 if (input_sn1.Text.Length != len)
                 {
-                    alert1.Text = "輸入的SN1長度與設定的長度不一致！！！";
+                    alert1.Text = $"輸入的SN1長度與設定的長度不一致，{input_sn1.Text.Length}/{len}";
                     alert1.Icon = AntdUI.TType.Error;
                     alert1.TextAlign = ContentAlignment.MiddleCenter;
                     Reset();
@@ -751,7 +755,7 @@ namespace ATSDeploySystem.V4.SFCS
                 string firstWord = input_firstword2.Text;
                 if (input_sn2.Text.Length != len)
                 {
-                    alert1.Text = "輸入的SN2長度與設定的長度不一致！！！";
+                    alert1.Text = $"輸入的SN2長度與設定的長度不一致，{input_sn2.Text.Length}/{len}";
                     alert1.Icon = AntdUI.TType.Error;
                     alert1.TextAlign = ContentAlignment.MiddleCenter;
                     Reset();
@@ -793,6 +797,13 @@ namespace ATSDeploySystem.V4.SFCS
             {
                 Size = new Size(300, 300)
             }, AntdUI.TAlignMini.Right);
+        }
+
+        private void select_pn_SelectedIndexChanged(object sender, IntEventArgs e)
+        {
+            input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
+            input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
+            button_sure.Enabled = true;
         }
     }
 }

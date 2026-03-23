@@ -109,7 +109,7 @@ namespace ATSDeploySystem
 
         public DateTime CreateTime { get; set; }
 
-        public bool IsSync { get; set; }
+        public int IsSync { get; set; } = 0;
 
 		public string BoxNo { get; set; }
 

@@ -98,7 +98,7 @@ namespace ATSDeploySystem
 			else  //是外包商 讀取Setting文件
 			{
                 SafeMonitorBaseBLL.InitConfig();  //從配置文件中初始化參數
-                ExternalLoginOld externalLogin = new ExternalLoginOld();
+                ExternalLogin externalLogin = new ExternalLogin();
                 externalLogin.ShowDialog();
                 if (externalLogin.DialogResult == DialogResult.OK)
                 {

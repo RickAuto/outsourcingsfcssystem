@@ -1,5 +1,6 @@
 ﻿using AntdUI;
 using ATSDeploySystem.V4.BasicSetting;
+using ATSDeploySystem.V4.Other;
 using ATSDeploySystem.V4.Report;
 using ATSDeploySystem.V4.SFCS;
 using ATSDeploySystem.V4.SFCS_BACK;
@@ -74,6 +75,12 @@ namespace ATSDeploySystem.V4
                             btn.Type = tt;
                             if(btn.Type == TTypeMini.Default)
                             {
+                                btn.BorderWidth = 2;
+                            }
+                            if (btn.Type == TTypeMini.Info)
+                            {
+                                btn.BackColor = Color.GreenYellow;
+                                btn.BackHover = Color.LightGreen;
                                 btn.BorderWidth = 2;
                             }
                         }
@@ -174,6 +181,10 @@ namespace ATSDeploySystem.V4
                 case "RepairReport":
                     frmRepairRecord RepairReport = new frmRepairRecord(btn.Text);
                     RepairReport.Show();
+                    break;
+                case "AtsTest":
+                    frmAtsTest AtsTest = new frmAtsTest(btn.Text);
+                    AtsTest.Show();
                     break;
             }
         }

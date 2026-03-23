@@ -166,11 +166,42 @@ public class FtpHelper
         }
     }
 
-	/// <summary>
-	/// 删除文件夹
-	/// </summary>
-	/// <param name="folderName"></param>
-	public void RemoveDirectory(string folderName)
+    public void DeleteFile(string fileToDelete)
+    {
+        using (var client = new FluentFTP.FtpClient(ftpServerIP, ftpUserID, ftpPassword))
+        {
+            try
+            {
+                // 连接到 FTP 服务器
+                client.Connect();
+
+                // 检查目录是否存在
+                if (client.FileExists(fileToDelete))
+                {
+                    // 删除目录
+                    client.DeleteFile(fileToDelete);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("发生错误：" + ex.Message);
+            }
+            finally
+            {
+                // 断开连接
+                if (client.IsConnected)
+                {
+                    client.Disconnect();
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 删除文件夹
+    /// </summary>
+    /// <param name="folderName"></param>
+    public void RemoveDirectory(string folderName)
 	{
 		try
 		{
@@ -482,16 +513,9 @@ public class FtpHelper
 			ReadTimeout = 300000,
 		})
 		{
-            //var remoteFile = Path.Combine(remoteDir, Path.GetFileName(localFile));
-            //client.UploadFile(localFile, remoteFile);
-            using (var fileStream = new FileStream(localFile, FileMode.Open))
-            {
-                byte[] fileBytes = new byte[fileStream.Length];
-                fileStream.Read(fileBytes, 0, fileBytes.Length);
-                var remoteFile = Path.Combine(remoteDir, Path.GetFileName(localFile));
-                client.UploadBytes(fileBytes, remoteFile);
-            }
-        }
+			var remoteFile = Path.Combine(remoteDir, Path.GetFileName(localFile));
+			client.UploadFile(localFile, remoteFile);
+		}
 	}
 
     public void UploadFile(byte[] fileBytes, string localFile, string remoteDir)

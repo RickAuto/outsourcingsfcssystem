@@ -149,11 +149,24 @@
     <Compile Include="ATSDeployForm.Designer.cs">
       <DependentUpon>ATSDeployForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Entity\otherscompanyatssetting.cs" />
+    <Compile Include="V4\Other\UserCotrol\AtsTestOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\Other\UserCotrol\AtsTestOper.Designer.cs">
+      <DependentUpon>AtsTestOper.cs</DependentUpon>
+    </Compile>
     <Compile Include="Component\ProgressForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Component\ProgressForm.Designer.cs">
       <DependentUpon>ProgressForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="V4\Other\frmAtsTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="V4\Other\frmAtsTest.Designer.cs">
+      <DependentUpon>frmAtsTest.cs</DependentUpon>
     </Compile>
     <Compile Include="V4\Report\frmRepairRecord.cs">
       <SubType>Form</SubType>
@@ -329,29 +342,11 @@
     <Compile Include="LRMOUpdateForm.Designer.cs">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="MainForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="MainForm.Designer.cs">
-      <DependentUpon>MainForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="NYCServerForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="NYCServerForm.Designer.cs">
-      <DependentUpon>NYCServerForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="OtherCompanyATSDownload.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="OtherCompanyATSDownload.Designer.cs">
       <DependentUpon>OtherCompanyATSDownload.cs</DependentUpon>
-    </Compile>
-    <Compile Include="OtherCompanyServerForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="OtherCompanyServerForm.Designer.cs">
-      <DependentUpon>OtherCompanyServerForm.cs</DependentUpon>
     </Compile>
     <Compile Include="OthersCompanyPackingForm.cs">
       <SubType>Form</SubType>
@@ -397,21 +392,9 @@
     <Compile Include="RoutingCreateForm.Designer.cs">
       <DependentUpon>RoutingCreateForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="ServerIPSetting.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ServerIPSetting.Designer.cs">
-      <DependentUpon>ServerIPSetting.cs</DependentUpon>
-    </Compile>
     <Compile Include="sftpHelper.cs" />
     <Compile Include="SQLCommunicationFunction.cs" />
     <Compile Include="SQLTableList.cs" />
-    <Compile Include="V4\Login\ExternalLoginOld.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="V4\Login\ExternalLoginOld.Designer.cs">
-      <DependentUpon>ExternalLoginOld.cs</DependentUpon>
-    </Compile>
     <Compile Include="V4\SFCS_BACK\frmHoldOld.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -436,12 +419,6 @@
     <Compile Include="V4\MasterData.Designer.cs">
       <DependentUpon>MasterData.cs</DependentUpon>
     </Compile>
-    <Compile Include="V4\frmSetting.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="V4\frmSetting.Designer.cs">
-      <DependentUpon>frmSetting.cs</DependentUpon>
-    </Compile>
     <Compile Include="V4\BasicSetting\frmDict.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -465,12 +442,6 @@
     </Compile>
     <Compile Include="V4\SFCS_PRE\frmRoutingCreate.Designer.cs">
       <DependentUpon>frmRoutingCreate.cs</DependentUpon>
-    </Compile>
-    <Compile Include="V4\UserManager.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="V4\UserManager.Designer.cs">
-      <DependentUpon>UserManager.cs</DependentUpon>
     </Compile>
     <Compile Include="Web References\LabelService\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -541,17 +512,8 @@
     <EmbeddedResource Include="LRMOUpdateForm.resx">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="MainForm.resx">
-      <DependentUpon>MainForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="NYCServerForm.resx">
-      <DependentUpon>NYCServerForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="OtherCompanyATSDownload.resx">
       <DependentUpon>OtherCompanyATSDownload.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="OtherCompanyServerForm.resx">
-      <DependentUpon>OtherCompanyServerForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="OthersCompanyPackingForm.resx">
       <DependentUpon>OthersCompanyPackingForm.cs</DependentUpon>
@@ -561,6 +523,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Public\WncForm.resx">
       <DependentUpon>WncForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\Other\frmAtsTest.resx">
+      <DependentUpon>frmAtsTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\Other\UserCotrol\AtsTestOper.resx">
+      <DependentUpon>AtsTestOper.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V4\Report\frmPrinterRecord.resx">
       <DependentUpon>frmPrinterRecord.cs</DependentUpon>
@@ -596,12 +564,6 @@
     <EmbeddedResource Include="RoutingCreateForm.resx">
       <DependentUpon>RoutingCreateForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ServerIPSetting.resx">
-      <DependentUpon>ServerIPSetting.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="V4\Login\ExternalLoginOld.resx">
-      <DependentUpon>ExternalLoginOld.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="V4\SFCS\frmPacking.resx">
       <DependentUpon>frmPacking.cs</DependentUpon>
     </EmbeddedResource>
@@ -632,9 +594,6 @@
     <EmbeddedResource Include="V4\MasterData.resx">
       <DependentUpon>MasterData.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="V4\frmSetting.resx">
-      <DependentUpon>frmSetting.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="V4\BasicSetting\frmDict.resx">
       <DependentUpon>frmDict.cs</DependentUpon>
     </EmbeddedResource>
@@ -652,9 +611,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="V4\SFCS_PRE\UserControl\RouteOper.resx">
       <DependentUpon>RouteOper.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="V4\UserManager.resx">
-      <DependentUpon>UserManager.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Lab\81VPAF15.G05-BOX_EF.Lab" />
     <None Include="Lab\81VPAF15.G05-CARTON2_EF.Lab" />

@@ -202,7 +202,7 @@ namespace ATSDeploySystem.V4
                 testInfo.TestResult = "PASS";
                 testInfo.CreateBy = Program.LoginUser;
                 testInfo.CreateTime = DateTime.Now;
-                testInfo.IsSync = false;
+                testInfo.IsSync = 0;
                 testInfo.Line = Program.CompanyCode + "Line";
                 testInfo.SN = input_sn.Text;
                 connection.Execute(insertOtherscompanyatstestdetails, testInfo);
