@@ -149,7 +149,9 @@
     <Compile Include="ATSDeployForm.Designer.cs">
       <DependentUpon>ATSDeployForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Core\Helper\INIHelper.cs" />
     <Compile Include="Entity\otherscompanyatssetting.cs" />
+    <Compile Include="Entity\version_read.cs" />
     <Compile Include="V4\Other\UserCotrol\AtsTestOper.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -342,12 +344,6 @@
     <Compile Include="LRMOUpdateForm.Designer.cs">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="OtherCompanyATSDownload.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="OtherCompanyATSDownload.Designer.cs">
-      <DependentUpon>OtherCompanyATSDownload.cs</DependentUpon>
-    </Compile>
     <Compile Include="OthersCompanyPackingForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -412,12 +408,6 @@
     </Compile>
     <Compile Include="V4\frmUpdate.Designer.cs">
       <DependentUpon>frmUpdate.cs</DependentUpon>
-    </Compile>
-    <Compile Include="V4\MasterData.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="V4\MasterData.Designer.cs">
-      <DependentUpon>MasterData.cs</DependentUpon>
     </Compile>
     <Compile Include="V4\BasicSetting\frmDict.cs">
       <SubType>Form</SubType>
@@ -512,9 +502,6 @@
     <EmbeddedResource Include="LRMOUpdateForm.resx">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="OtherCompanyATSDownload.resx">
-      <DependentUpon>OtherCompanyATSDownload.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="OthersCompanyPackingForm.resx">
       <DependentUpon>OthersCompanyPackingForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -590,9 +577,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="V4\frmUpdate.resx">
       <DependentUpon>frmUpdate.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="V4\MasterData.resx">
-      <DependentUpon>MasterData.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V4\BasicSetting\frmDict.resx">
       <DependentUpon>frmDict.cs</DependentUpon>

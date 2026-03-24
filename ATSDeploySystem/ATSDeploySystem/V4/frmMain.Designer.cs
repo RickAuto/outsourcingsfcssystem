@@ -28,9 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.windowBar = new AntdUI.PageHeader();
             this.flowLayoutPanel1 = new AntdUI.In.FlowLayoutPanel();
+            this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
             this.SuspendLayout();
             // 
             // windowBar
@@ -55,6 +57,11 @@
             this.flowLayoutPanel1.Size = new System.Drawing.Size(1300, 670);
             this.flowLayoutPanel1.TabIndex = 3;
             // 
+            // notifyIcon1
+            // 
+            this.notifyIcon1.Text = "notifyIcon1";
+            this.notifyIcon1.Visible = true;
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -74,5 +81,6 @@
         #endregion
         private AntdUI.PageHeader windowBar;
         private AntdUI.In.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.NotifyIcon notifyIcon1;
     }
 }

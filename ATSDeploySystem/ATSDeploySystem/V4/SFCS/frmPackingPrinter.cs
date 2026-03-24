@@ -1,9 +1,6 @@
 ﻿using AntdUI;
 using Dapper;
 using LabelManager2;
-using OfficeOpenXml.FormulaParsing.Excel.Functions.Text;
-using Renci.SshNet.Security;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using WNC.API;
+using static ICSharpCode.SharpZipLib.Zip.ExtendedUnixData;
 
 namespace ATSDeploySystem.V4.SFCS
 {
@@ -22,7 +19,6 @@ namespace ATSDeploySystem.V4.SFCS
         private List<pnroutingdetails> listPnRouting = null;
         private otherscompany_pn pnInfo = null;
         public List<string> dataSource = new List<string>();
-        private IniFile ini = new IniFile(Program.SettingIni);
         private static ApplicationClass labApp = null;
         private string Mo = string.Empty;
         private string carton = string.Empty;
@@ -71,6 +67,16 @@ namespace ATSDeploySystem.V4.SFCS
             if (select_model.Text.IsEmpty())
             {
                 AntdUI.Message.error(this, "機種必須選擇！", Font);
+                return;
+            }
+            if (select_model.Text!= select_model.SelectedValue.ToString())
+            {
+                AntdUI.Message.error(this, "機種必須選擇,不能手輸！", Font);
+                return;
+            }
+            if (select_pn.Text != select_pn.SelectedValue.ToString())
+            {
+                AntdUI.Message.error(this, "料號必須選擇,不能手輸！", Font);
                 return;
             }
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
@@ -185,8 +191,10 @@ namespace ATSDeploySystem.V4.SFCS
                 {
                     connection.Open();
                     var tran = connection.BeginTransaction();
+                    bool flag = true;
                     try
                     {
+
                         #region 检测资料是否符合要求
 
                         string ReadSqlString = "select OutCompanyCode,MO, Model,PN,DateCode from otherscompanysfcssorting where PPID=@PPID";
@@ -256,13 +264,9 @@ namespace ATSDeploySystem.V4.SFCS
                         string sqlInsert = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
                         connection.Execute(sqlInsert, new { No = SnowflakeIDcreator.nextId(), OutCompanyCode = Program.CompanyCode, Mo = sfcssorting.MO, Model = model, PN = pn, SN = sn, SN1 = "", SN2 = "", CartonID = cartonId, StationID = stationNo, StationName = input_stationName.Text, TestTime = System.DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = System.DateTime.Now, Stage = "NPACK", Line = Program.CompanyCode + "Line" }, tran);
 
-
-                        tran.Commit();
                         if (shield2.Text == "0")
                         {
                             alert1.Text = cartonId + "已全部包裝完成，如繼續包裝請更換箱號！！！";
-
-                            CartonPrinter();
                         }
                         else
                         {
@@ -271,6 +275,8 @@ namespace ATSDeploySystem.V4.SFCS
                         alert1.Icon = AntdUI.TType.Success;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
                         Reset1();
+
+                        tran.Commit();
                         #endregion
                     }
                     catch (Exception ex)
@@ -280,8 +286,26 @@ namespace ATSDeploySystem.V4.SFCS
                         alert1.Icon = AntdUI.TType.Error;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
                         Reset1();
-                    }
 
+                        flag = false;
+                    }
+                    if (flag)
+                    {
+                        alert1.Refresh();
+                        if (shield2.Text == "0")
+                        {
+                            try
+                            {
+                                CartonPrinter();
+                            }
+                            catch (Exception ex)
+                            {
+                                alert1.Text = "包裝打印，異常原因：" + ex.Message;
+                                alert1.Icon = AntdUI.TType.Error;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -289,7 +313,7 @@ namespace ATSDeploySystem.V4.SFCS
 
         private object BindCartonPrinterValue1(string key)
         {
-            if (key == "[[CARTONID]]1" || key == "[[CARTONID]]")
+            if (key == "[[CARTONID]]1")
             {
                 return carton;
             }
@@ -432,7 +456,7 @@ namespace ATSDeploySystem.V4.SFCS
 
                 foreach (var printerInfo in listCartonPrintInfo)
                 {
-                    string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
+                    string Printer = INIHelper.Read("Printer", printerInfo.PrinterType, Program.SettingIni);
                     labApp = new ApplicationClass();
                     string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
                     string strDocName = $"{baseDirectory}Lab\\{printerInfo.LabName}";
@@ -452,7 +476,7 @@ namespace ATSDeploySystem.V4.SFCS
                     #region 打印記錄
                     string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
                     otherscompany_printer_record printerRecord = new otherscompany_printer_record();
-                    printerRecord.Id = SnowFlakeId.Instance().Next();
+                    printerRecord.Id = SnowflakeIDcreator.nextId();
                     printerRecord.No = input_carton1.Text;
                     printerRecord.Num = 1;
                     printerRecord.CreateBy = Program.LoginUser;
@@ -490,7 +514,7 @@ namespace ATSDeploySystem.V4.SFCS
                 var printerInfos = connection.Query<otherscompany_printer_setting>(sqlSearch, new { Pn = Pn }).ToList();
                 foreach (var printerInfo in printerInfos)
                 {
-                    string Printer = ini.ReadString("Printer", printerInfo.PrinterType, "");
+                    string Printer = INIHelper.Read("Printer", printerInfo.PrinterType, Program.SettingIni);
                     labApp = new ApplicationClass();
                     string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
                     string strDocName = $"{baseDirectory}Lab\\{printerInfo.LabName}";
@@ -510,7 +534,7 @@ namespace ATSDeploySystem.V4.SFCS
                     #region 打印記錄
                     string sqlInsert = "insert into otherscompany_printer_record (Id,No,OutCompany,Num,PrinterTemplate,PrinterParameter,PrinterType,CreateBy,CreateTime) values (@Id,@No,@OutCompany,@Num,@PrinterTemplate,@PrinterParameter,@PrinterType,@CreateBy,@CreateTime)";
                     otherscompany_printer_record printerRecord = new otherscompany_printer_record();
-                    printerRecord.Id = SnowFlakeId.Instance().Next();
+                    printerRecord.Id = SnowflakeIDcreator.nextId();
                     printerRecord.No = input_box2.Text;
                     printerRecord.Num = 1;
                     printerRecord.CreateBy = Program.LoginUser;
@@ -618,10 +642,12 @@ namespace ATSDeploySystem.V4.SFCS
                 box = input_box2.Text.Trim();
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
+                    bool flag = true;
                     connection.Open();
                     var tran = connection.BeginTransaction();
                     try
                     {
+
                         #region 检测资料是否符合要求
 
                         string ReadSqlString = "select * from otherscompanysfcssorting where PPID=@PPID";
@@ -728,9 +754,9 @@ namespace ATSDeploySystem.V4.SFCS
 
                             sqlUpdate = "update otherscompany_cartonbox set IsClosed=1 where BoxNo=@BoxNo";
                             connection.Execute(sqlUpdate, new { BoxNo = input_box2.Text }, tran);
-                            tran.Commit();
-                            BoxPrinter();
-                            CartonPrinter();
+                            shield3.Text = (shield3.Text.ToInt() + 1).ToString();
+                            shield4.Text = (shield4.Text.ToInt() - 1).ToString();
+                            shield5.Text = (shield5.Text.ToInt() - 1).ToString();
                         }
                         else if (NoBoxPack == 1)
                         {
@@ -738,19 +764,14 @@ namespace ATSDeploySystem.V4.SFCS
                             connection.Execute(sqlUpdate, new { BoxNo = input_box2.Text }, tran);
                             shield3.Text = (shield3.Text.ToInt() + 1).ToString();
                             shield5.Text = (shield5.Text.ToInt() - 1).ToString();
-                            tran.Commit();
-                            BoxPrinter();
-
-                            button_changeBox_Click(null, null); //此段需要在列印之後
                         }
                         else
                         {
-                            tran.Commit();
                             shield3.Text = (shield3.Text.ToInt() + 1).ToString();
                             shield5.Text = (shield5.Text.ToInt() - 1).ToString();
                             shield4.Text = (shield4.Text.ToInt() - 1).ToString();
                         }
-
+                        tran.Commit();
                         alert1.Text = $"箱子：{input_carton2.Text},盒子：{input_box2.Text},SN:{sn}包裝成功！";
                         alert1.Icon = AntdUI.TType.Success;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
@@ -767,8 +788,46 @@ namespace ATSDeploySystem.V4.SFCS
                         alert1.Icon = AntdUI.TType.Error;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
                         Reset2();
+                        flag = false;
                     }
+                    if (flag)
+                    {
+                        if (shield5.Text == "0" && shield4.Text == "0")
+                        {
+                            try
+                            {
+                                alert1.Refresh();
+                                BoxPrinter();
+                                CartonPrinter();
+                                alert1.Text = $"箱子：{input_carton2.Text},打印完成，並已全部包裝，請點擊更換箱號繼續包裝！";
+                                alert1.Icon = AntdUI.TType.Success;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
+                            }
+                            catch (Exception ex)
+                            {
+                                alert1.Text = "打印異常，異常原因：" + ex.Message;
+                                alert1.Icon = AntdUI.TType.Error;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
 
+                            }
+                        }
+                        else if (shield4.Text == "0")
+                        {
+                            try
+                            {
+                                alert1.Refresh();
+                                BoxPrinter();
+                                button_changeBox_Click(null, null); //此段需要在列印之後
+                                alert1.Text = $"盒子：{input_box2.Text},打印完成，請繼續包裝！";
+                            }
+                            catch (Exception ex)
+                            {
+                                alert1.Text = "打印異常，異常原因：" + ex.Message;
+                                alert1.Icon = AntdUI.TType.Error;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
+                            }
+                        }
+                    }
                 }
             }
         }

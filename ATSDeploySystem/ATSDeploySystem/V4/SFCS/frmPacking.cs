@@ -58,6 +58,16 @@ namespace ATSDeploySystem.V4.SFCS
                 AntdUI.Message.error(this, "機種必須選擇！", Font);
                 return;
             }
+            if (select_model.Text!= select_model.SelectedValue.ToString())
+            {
+                AntdUI.Message.error(this, "機種必須選擇,不能手動輸入！", Font);
+                return;
+            }
+            if (select_pn.Text != select_pn.SelectedValue.ToString())
+            {
+                AntdUI.Message.error(this, "料號必須選擇,不能手動輸入！", Font);
+                return;
+            }
             input_carton.Text = "";
             input_carton.Enabled = true;
             input_carton.Focus();

@@ -249,6 +249,7 @@ namespace ATSDeploySystem
 
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
+                connection.Open();
                 //Routing檢測
                 string SerchString = $"select Model,PN,StationNo,StationStyle,StationName from pnroutingdetails where model='{UpdateModel}' and PN='{UpdatePN}' and TerminalStatus='Approved'";
                 var Searchtable = connection.Query<pnroutingdetails>(SerchString).ToList();

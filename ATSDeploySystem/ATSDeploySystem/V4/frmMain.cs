@@ -35,6 +35,23 @@ namespace ATSDeploySystem.V4
             this.Text = "SFCS生产管控系统_" + ver;
             this.windowBar.Text = "SFCS生产管控系统_" + ver;
             InitMenu();
+
+            #region 線上更新內容
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+            {
+                notifyIcon1.Icon = this.Icon;
+                string sql = "SELECT * FROM versioncheck where versionStatus='Approved' order by versionnumber desc";
+                var version = connection.Query<versioncheck>(sql).FirstOrDefault();
+
+                sql = "SELECT count(1) FROM version_read where Ver=@Ver and UserIp=@UserIp";
+                var read = connection.ExecuteScalar<int>(sql, new { Ver = version.VersionNumber, UserIp = ToolHelper.DisplayLocalIP() });
+                if (read == 0) notifyIcon1.ShowBalloonTip(2000, "已更新最新版本：" + version.VersionNumber, version.Marks, ToolTipIcon.Info);
+
+                sql = "insert into version_read(Ver,UserIp,CreateTime)value(@Ver,@UserIp,@CreateTime)";
+                connection.Execute(sql, new { Ver = version.VersionNumber, UserIp = ToolHelper.DisplayLocalIP(), CreateTime = DateTime.Now });
+            }
+            #endregion
+
         }
 
         private void InitMenu()

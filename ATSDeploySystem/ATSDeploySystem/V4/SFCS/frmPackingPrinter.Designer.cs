@@ -201,13 +201,14 @@
             this.tabs1.Controls.Add(this.tabPage1);
             this.tabs1.Controls.Add(this.tabPage2);
             this.tabs1.Controls.Add(this.tabPage3);
-            this.tabs1.Cursor = System.Windows.Forms.Cursors.Default;
+            this.tabs1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.tabs1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabs1.Location = new System.Drawing.Point(0, 0);
             this.tabs1.Name = "tabs1";
             this.tabs1.Pages.Add(this.tabPage1);
             this.tabs1.Pages.Add(this.tabPage2);
             this.tabs1.Pages.Add(this.tabPage3);
+            this.tabs1.SelectedIndex = 1;
             this.tabs1.Size = new System.Drawing.Size(770, 392);
             this.tabs1.Style = styleLine1;
             this.tabs1.TabIndex = 2;
@@ -224,8 +225,7 @@
             this.tabPage1.Controls.Add(this.label12);
             this.tabPage1.Controls.Add(this.input_carton1);
             this.tabPage1.Controls.Add(this.label13);
-            this.tabPage1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabPage1.Location = new System.Drawing.Point(0, 29);
+            this.tabPage1.Location = new System.Drawing.Point(-1540, -726);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Size = new System.Drawing.Size(770, 363);
             this.tabPage1.TabIndex = 0;
@@ -337,7 +337,8 @@
             this.tabPage2.Controls.Add(this.label14);
             this.tabPage2.Controls.Add(this.label7);
             this.tabPage2.Controls.Add(this.label6);
-            this.tabPage2.Location = new System.Drawing.Point(-1540, -726);
+            this.tabPage2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabPage2.Location = new System.Drawing.Point(0, 29);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Size = new System.Drawing.Size(770, 363);
             this.tabPage2.TabIndex = 1;
@@ -350,7 +351,7 @@
             this.button_changeCarton2.Name = "button_changeCarton2";
             this.button_changeCarton2.Size = new System.Drawing.Size(75, 40);
             this.button_changeCarton2.TabIndex = 26;
-            this.button_changeCarton2.Text = "更改箱子";
+            this.button_changeCarton2.Text = "更換箱子";
             this.button_changeCarton2.Type = AntdUI.TTypeMini.Error;
             this.button_changeCarton2.Click += new System.EventHandler(this.button_changeCarton2_Click);
             // 
@@ -361,7 +362,7 @@
             this.button_changeBox.Name = "button_changeBox";
             this.button_changeBox.Size = new System.Drawing.Size(75, 40);
             this.button_changeBox.TabIndex = 25;
-            this.button_changeBox.Text = "更改盒子";
+            this.button_changeBox.Text = "更換盒子";
             this.button_changeBox.Type = AntdUI.TTypeMini.Warn;
             this.button_changeBox.Click += new System.EventHandler(this.button_changeBox_Click);
             // 
