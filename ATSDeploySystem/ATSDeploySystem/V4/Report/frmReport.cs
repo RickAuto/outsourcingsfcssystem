@@ -175,7 +175,8 @@ namespace ATSDeploySystem.V4.Report
                     dt.Columns.Remove("OutCompanyCode");
                     dt.Columns.Remove("PO");
                     dt.Columns.Remove("DateCode");
-                    dt.Columns.Remove("IsSync");
+                    dt.TableName = input_key.Text;
+                    epp.AppendSheetToWorkBook(dt);
                 }
                 else if (segmented1.SelectIndex == 2)
                 {

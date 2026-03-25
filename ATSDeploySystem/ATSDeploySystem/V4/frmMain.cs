@@ -45,7 +45,7 @@ namespace ATSDeploySystem.V4
 
                 sql = "SELECT count(1) FROM version_read where Ver=@Ver and UserIp=@UserIp";
                 var read = connection.ExecuteScalar<int>(sql, new { Ver = version.VersionNumber, UserIp = ToolHelper.DisplayLocalIP() });
-                if (read == 0) notifyIcon1.ShowBalloonTip(2000, "已更新最新版本：" + version.VersionNumber, version.Marks, ToolTipIcon.Info);
+                if (read == 0) notifyIcon1.ShowBalloonTip(2000, "已更新最新版本：" + version.VersionNumber, version.Marks ?? "", ToolTipIcon.Info);
 
                 sql = "insert into version_read(Ver,UserIp,CreateTime)value(@Ver,@UserIp,@CreateTime)";
                 connection.Execute(sql, new { Ver = version.VersionNumber, UserIp = ToolHelper.DisplayLocalIP(), CreateTime = DateTime.Now });

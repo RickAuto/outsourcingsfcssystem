@@ -481,7 +481,7 @@ namespace ATSDeploySystem
                     catch (Exception ex)
                     {
                         tran.Rollback();
-                        AntdUI.Message.open(new AntdUI.Message.Config(this, ex.ToString(), AntdUI.TType.Error).SetEnableSound());
+                        AntdUI.Message.error(this, ex.Message, Font);
                         return;
                     }
                 }
@@ -492,8 +492,7 @@ namespace ATSDeploySystem
 
                 connection.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode });
                 connection.Execute(sqlInsert3, moInfo);
-
-                AntdUI.Message.open(new AntdUI.Message.Config(this, "上傳成功！", AntdUI.TType.Success).SetEnableSound());
+                AntdUI.Message.error(this, "上傳成功", Font);
             }
         }
 
