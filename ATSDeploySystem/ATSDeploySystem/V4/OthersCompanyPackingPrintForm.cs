@@ -12,7 +12,6 @@ using System.Diagnostics;
 using MySql.Data.MySqlClient;
 using Sunny.UI;
 using Dapper;
-using slnWncReq.Models.DB;
 using Sunny.UI.Win32;
 using ATSDeploySystem.SFCSService;
 using LabelManager2;

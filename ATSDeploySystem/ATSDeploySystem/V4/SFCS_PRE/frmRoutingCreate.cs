@@ -79,6 +79,7 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                 select_model.Items.AddRange(listPnRouting.Select(p => p.Model).Distinct().ToArray());
             }
             GetPageData(1, 20);
+            tabs1.SelectedTab = tabPage1;
         }
 
         private void select_model_SelectedIndexChanged(object sender, IntEventArgs e)
@@ -137,6 +138,76 @@ namespace ATSDeploySystem.V4.SFCS_PRE
         private string pagination1_ShowTotalChanged(object sender, PagePageEventArgs e)
         {
             return $"{e.PageSize} / {e.Total}条 {e.PageTotal}页";
+        }
+
+        private void btn_add_Click(object sender, EventArgs e)
+        {
+            AntdUI.Drawer.open(this, new MoRouteOper("", "")
+            {
+                Size = new Size(500, 300),
+            }, AntdUI.TAlignMini.Right);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+            {
+                var sql = $"select distinct TerminalNo,TerminalStatus,Model,PN,Mo from otherscompanypnrouting where 1=1";
+                if (!select_model.Text.IsEmpty())
+                {
+                    sql += " and Mo = @Mo";
+
+                }
+                var routinginfoRea = connection.Query<dynamic>(sql, new { Mo = input_mo.Text}).ToList();
+                table1.Columns = new ColumnCollection
+                {
+                    new AntdUI.Column("Mo","工單"),
+                    new AntdUI.Column("Model","機種"),
+                    new AntdUI.Column("PN","料號"),
+                    new AntdUI.Column("TerminalNo","版本"),
+                    new AntdUI.Column("TerminalStatus","狀態"),
+                    new AntdUI.Column("btns", "操作").SetFixed().SetWidth("auto"),
+                };
+                routinginfoRea.ForEach(item => {
+                    item.btns = new AntdUI.CellLink[] {
+                        new AntdUI.CellButton("query", "查詢明細", AntdUI.TTypeMini.Success),
+                        new AntdUI.CellButton("approve", "Approve", AntdUI.TTypeMini.Primary),
+                    };
+                });
+                table1.DataSource = routinginfoRea.ToList();
+            }
+        }
+
+        private void table1_CellButtonClick(object sender, TableButtonEventArgs e)
+        {
+            if (e.Btn.Id == "query")
+            {
+                var data = (dynamic)e.Record;
+                AntdUI.Drawer.open(this, new MoRouteOper(data.Mo, data.TerminalNo)
+                {
+                    Size = new Size(500, 300),
+                }, AntdUI.TAlignMini.Right);
+            }
+            else if (e.Btn.Id == "approve")
+            {
+                var data = (dynamic)e.Record;
+                if (data.TerminalStatus != "Create")
+                {
+                    AntdUI.Message.error(this, "只有Create狀態的數據才能Approve！", Font);
+                    return;
+                }
+                using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                {
+                    connection.Open();
+                    connection.Execute("update otherscompanypnrouting set TerminalStatus='Frozen' where Mo=@Mo  and TerminalStatus='Approved'", new { Mo = data.Mo });
+                    connection.Execute("update otherscompanypnrouting set TerminalStatus='Approved' where TerminalNo=@TerminalNo and Mo=@Mo", new { TerminalNo = data.TerminalNo, Mo = data.Mo });
+                    HttpHelper.HttpGet(Program.SyncApiUrl + "SyncMoRouting?ver=" + data.TerminalNo);
+                    AntdUI.Message.error(this, "Approve成功！", Font);
+                    button1_Click(null, null);
+
+
+                }
+            }
         }
     }
 

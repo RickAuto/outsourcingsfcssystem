@@ -2,10 +2,10 @@
 using System.Linq;
 using System.Text;
 
-namespace slnWncReq.Models.DB
+namespace ATSDeploySystem
 {
     ///<summary>
-    ///
+    ///工單Routing表
     ///</summary>
     public partial class otherscompanypnrouting
     {
@@ -68,6 +68,20 @@ namespace slnWncReq.Models.DB
            /// Nullable:True
            /// </summary>           
            public string StationStyle {get;set;}
+
+           /// <summary>
+           /// Desc:
+           /// Default:
+           /// Nullable:True
+           /// </summary>           
+           public string Mo {get;set;}
+
+        /// <summary>
+        /// Desc:
+        /// Default:b'1'
+        /// Nullable:False
+        /// </summary>           
+        public bool IsSync { get; set; } = false;
 
     }
 }

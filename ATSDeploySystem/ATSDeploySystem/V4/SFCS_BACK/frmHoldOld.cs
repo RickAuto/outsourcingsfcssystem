@@ -1,7 +1,6 @@
 ﻿using ATSDeploySystem.SFCSService;
 using Dapper;
 using MySql.Data.MySqlClient;
-using slnWncReq.Models.DB;
 using Sunny.UI;
 using System;
 using System.Collections.Generic;

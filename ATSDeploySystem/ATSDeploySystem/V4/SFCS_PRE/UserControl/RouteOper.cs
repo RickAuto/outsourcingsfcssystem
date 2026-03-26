@@ -116,5 +116,28 @@ namespace ATSDeploySystem
             {
             }
         }
+
+        private void select_stationStyle_SelectedIndexChanged(object sender, IntEventArgs e)
+        {
+            if (select_stationStyle.Text == "投入站")
+            {
+                input_stationName.Text = "INPUT";
+                input_stationName.Enabled = false;
+            }
+            else if (select_stationStyle.Text == "包装站")
+            {
+                input_stationName.Text = "PACKING";
+                input_stationName.Enabled = false;
+            }
+            else
+            {
+                input_stationName.Enabled = true;
+            }
+        }
+
+        private void input_stationName_TextChanged(object sender, EventArgs e)
+        {
+            input_stationName.Text = input_stationName.Text.ToUpper();
+        }
     }
 }

@@ -31,13 +31,16 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.windowBar = new AntdUI.PageHeader();
+            this.btn_global = new AntdUI.Dropdown();
             this.flowLayoutPanel1 = new AntdUI.In.FlowLayoutPanel();
             this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
+            this.windowBar.SuspendLayout();
             this.SuspendLayout();
             // 
             // windowBar
             // 
             this.windowBar.BackColor = System.Drawing.Color.White;
+            this.windowBar.Controls.Add(this.btn_global);
             this.windowBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.windowBar.Icon = global::ATSDeploySystem.Properties.Resources.favicon;
             this.windowBar.Location = new System.Drawing.Point(0, 0);
@@ -47,6 +50,19 @@
             this.windowBar.Size = new System.Drawing.Size(1300, 50);
             this.windowBar.TabIndex = 2;
             this.windowBar.Text = "首頁";
+            // 
+            // btn_global
+            // 
+            this.btn_global.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btn_global.IconSvg = "GlobalOutlined";
+            this.btn_global.Items.AddRange(new object[] {
+            "繁體中文",
+            "越南文"});
+            this.btn_global.Location = new System.Drawing.Point(1063, 7);
+            this.btn_global.Name = "btn_global";
+            this.btn_global.Size = new System.Drawing.Size(90, 40);
+            this.btn_global.TabIndex = 0;
+            this.btn_global.SelectedValueChanged += new AntdUI.ObjectNEventHandler(this.btn_global_SelectedValueChanged);
             // 
             // flowLayoutPanel1
             // 
@@ -74,6 +90,7 @@
             this.Text = "首頁";
             this.Load += new System.EventHandler(this.frmMain_Load);
             this.Resize += new System.EventHandler(this.frmMain_Resize);
+            this.windowBar.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -82,5 +99,6 @@
         private AntdUI.PageHeader windowBar;
         private AntdUI.In.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.NotifyIcon notifyIcon1;
+        private AntdUI.Dropdown btn_global;
     }
 }

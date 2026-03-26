@@ -215,17 +215,38 @@ namespace ATSDeploySystem.V4.SFCS
                             Reset1();
                             return;
                         }
+
+                        //新增工單routing 檢測
+                        ReadSqlString = "select * from otherscompanypnrouting where Mo=@Mo and TerminalStatus='Approved' order by StationNo";
+                        var moList = connection.Query<otherscompanypnrouting>(ReadSqlString, new { Mo = sfcssorting.MO }).ToList();
+                        if (moList.Count() > 0) //存在工單routing，檢測工單routing
+                        {
+                            if (!moList.Any(x => x.StationName.ToUpper() == "PACKING"))
+                            {
+                                alert1.Text = "該SN對應的工單沒有包裝站，請檢查！！！";
+                                alert1.Icon = AntdUI.TType.Error;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
+                                Reset1();
+                                return;
+                            }
+                            stationNo = moList.FirstOrDefault(x => x.StationName.ToUpper() == "PACKING").StationNo.Value;
+                        }
+
+
                         ReadSqlString = "select OutCompanyCode,MO, Model,PN,StationID,StationName from otherscompanyatstestdetails where SN=@SN and TestResult='PASS' order by TestTime desc";
                         var ReadData = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(ReadSqlString, new { SN = sn }, tran);
                         if (ReadData == null)
                         {
-                            alert1.Text = "流程错误:包裝流程错误，请确认！！！";
-                            alert1.Icon = AntdUI.TType.Error;
-                            alert1.TextAlign = ContentAlignment.MiddleCenter;
-                            Reset1();
-                            return;
+                            if (stationNo != 1)
+                            {
+                                alert1.Text = "流程错误:包裝流程错误，请确认！！！";
+                                alert1.Icon = AntdUI.TType.Error;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
+                                Reset1();
+                                return;
+                            }
                         }
-                        if (stationNo != ReadData.StationID.ToInt() + 1)
+                        else if (stationNo != ReadData.StationID.ToInt() + 1)
                         {
                             alert1.Text = "流程错误:包裝流程错误，请确认！！！";
                             alert1.Icon = AntdUI.TType.Error;
@@ -669,6 +690,25 @@ namespace ATSDeploySystem.V4.SFCS
                             Reset2();
                             return;
                         }
+
+                        //新增工單routing 檢測
+                        ReadSqlString = "select * from otherscompanypnrouting where Mo=@Mo and TerminalStatus='Approved' order by StationNo";
+                        var moList = connection.Query<otherscompanypnrouting>(ReadSqlString, new { Mo = sfcssorting.MO }).ToList();
+                        if (moList.Count() > 0) //存在工單routing，檢測工單routing
+                        {
+                            if (!moList.Any(x => x.StationName.ToUpper() == "PACKING"))
+                            {
+                                alert1.Text = "該SN對應的工單沒有包裝站，請檢查！！！";
+                                alert1.Icon = AntdUI.TType.Error;
+                                alert1.TextAlign = ContentAlignment.MiddleCenter;
+                                Reset1();
+                                return;
+                            }
+                            stationNo = moList.FirstOrDefault(x => x.StationName.ToUpper() == "PACKING").StationNo.Value;
+                        }
+
+
+
                         ReadSqlString = "select OutCompanyCode,MO, Model,PN,StationID,StationName from otherscompanyatstestdetails where SN=@SN and TestResult='PASS' order by No desc";
                         var ReadData = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(ReadSqlString, new { SN = sn ,tran});
                         if (stationNo > 1)
@@ -745,7 +785,7 @@ namespace ATSDeploySystem.V4.SFCS
                         connection.Execute(sqlUpdate, new { CartonID = input_carton2.Text }, tran);
 
                         string sqlInsert = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line,BoxNo) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line,@BoxNo)";
-                        connection.Execute(sqlInsert, new { No = SnowflakeIDcreator.nextId(), OutCompanyCode = Program.CompanyCode, Mo = Mo, Model = model, PN = pn, SN = sn, SN1 = "", SN2 = "", CartonID = input_carton2.Text.Trim(), StationID = input_stationNo.Text, StationName = input_stationName.Text, TestTime = System.DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = System.DateTime.Now, Stage = "NPACK", Line = Program.CompanyCode + "Line", BoxNo = input_box2.Text });
+                        connection.Execute(sqlInsert, new { No = SnowflakeIDcreator.nextId(), OutCompanyCode = Program.CompanyCode, Mo = Mo, Model = model, PN = pn, SN = sn, SN1 = "", SN2 = "", CartonID = input_carton2.Text.Trim(), StationID = stationNo, StationName = input_stationName.Text, TestTime = System.DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = System.DateTime.Now, Stage = "NPACK", Line = Program.CompanyCode + "Line", BoxNo = input_box2.Text });
 
                         if (NoPack == 1 && NoBoxPack == 1)
                         {
@@ -912,8 +952,8 @@ namespace ATSDeploySystem.V4.SFCS
         {
             if (select_pn.Text.Length > 0)
             {
-                input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
-                input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
+                input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text && x.PN == select_pn.Text).StationNo.ToString();
+                input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text && x.PN == select_pn.Text).StationName;
                 button_sure.Enabled = true;
             }
         }

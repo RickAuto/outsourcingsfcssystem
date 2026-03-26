@@ -150,6 +150,8 @@
       <DependentUpon>ATSDeployForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\Helper\INIHelper.cs" />
+    <Compile Include="Core\Localizer\Localization.cs" />
+    <Compile Include="Core\Localizer\Localizer.cs" />
     <Compile Include="Entity\otherscompanyatssetting.cs" />
     <Compile Include="Entity\version_read.cs" />
     <Compile Include="V4\Other\UserCotrol\AtsTestOper.cs">
@@ -252,6 +254,12 @@
     <Compile Include="V4\SFCS_BACK\frmRepair.Designer.cs">
       <DependentUpon>frmRepair.cs</DependentUpon>
     </Compile>
+    <Compile Include="V4\SFCS_PRE\UserControl\MoRouteOper.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="V4\SFCS_PRE\UserControl\MoRouteOper.Designer.cs">
+      <DependentUpon>MoRouteOper.cs</DependentUpon>
+    </Compile>
     <Compile Include="V4\SFCS_PRE\UserControl\RouteOper.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -344,12 +352,6 @@
     <Compile Include="LRMOUpdateForm.Designer.cs">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="OthersCompanyPackingForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="OthersCompanyPackingForm.Designer.cs">
-      <DependentUpon>OthersCompanyPackingForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="OthersCompanyProductionSerachForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -368,12 +370,6 @@
     <Compile Include="V4\SFCS\frmInputStation.Designer.cs">
       <DependentUpon>frmInputStation.cs</DependentUpon>
     </Compile>
-    <Compile Include="V4\frmPrinter.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="V4\frmPrinter.Designer.cs">
-      <DependentUpon>frmPrinter.cs</DependentUpon>
-    </Compile>
     <Compile Include="V4\OthersCompanyPackingPrintForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -382,12 +378,6 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="RoutingCreateForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="RoutingCreateForm.Designer.cs">
-      <DependentUpon>RoutingCreateForm.cs</DependentUpon>
-    </Compile>
     <Compile Include="sftpHelper.cs" />
     <Compile Include="SQLCommunicationFunction.cs" />
     <Compile Include="SQLTableList.cs" />
@@ -402,12 +392,6 @@
     </Compile>
     <Compile Include="V4\SFCS_BACK\frmRepairOld.Designer.cs">
       <DependentUpon>frmRepairOld.cs</DependentUpon>
-    </Compile>
-    <Compile Include="V4\frmUpdate.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="V4\frmUpdate.Designer.cs">
-      <DependentUpon>frmUpdate.cs</DependentUpon>
     </Compile>
     <Compile Include="V4\BasicSetting\frmDict.cs">
       <SubType>Form</SubType>
@@ -502,9 +486,6 @@
     <EmbeddedResource Include="LRMOUpdateForm.resx">
       <DependentUpon>LRMOUpdateForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="OthersCompanyPackingForm.resx">
-      <DependentUpon>OthersCompanyPackingForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="OthersCompanyProductionSerachForm.resx">
       <DependentUpon>OthersCompanyProductionSerachForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -532,9 +513,6 @@
     <EmbeddedResource Include="V4\SFCS\frmInputStation.resx">
       <DependentUpon>frmInputStation.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="V4\frmPrinter.resx">
-      <DependentUpon>frmPrinter.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="V4\OthersCompanyPackingPrintForm.resx">
       <DependentUpon>OthersCompanyPackingPrintForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -548,9 +526,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="RoutingCreateForm.resx">
-      <DependentUpon>RoutingCreateForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="V4\SFCS\frmPacking.resx">
       <DependentUpon>frmPacking.cs</DependentUpon>
     </EmbeddedResource>
@@ -575,9 +550,6 @@
     <EmbeddedResource Include="V4\SFCS_BACK\frmRepairOld.resx">
       <DependentUpon>frmRepairOld.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="V4\frmUpdate.resx">
-      <DependentUpon>frmUpdate.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="V4\BasicSetting\frmDict.resx">
       <DependentUpon>frmDict.cs</DependentUpon>
     </EmbeddedResource>
@@ -592,6 +564,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="V4\SFCS_PRE\frmRoutingCreate.resx">
       <DependentUpon>frmRoutingCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V4\SFCS_PRE\UserControl\MoRouteOper.resx">
+      <DependentUpon>MoRouteOper.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V4\SFCS_PRE\UserControl\RouteOper.resx">
       <DependentUpon>RouteOper.cs</DependentUpon>

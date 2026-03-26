@@ -1,6 +1,5 @@
 ﻿using AntdUI;
 using Dapper;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -105,7 +104,6 @@ namespace ATSDeploySystem.V4.SFCS
                     string _sPSNLength2 = input_length2.Text.Trim().ToUpper();
                     string _sPSNFirstWord2 = input_firstword2.Text.Trim().ToUpper();
 
-                    long groupId = SnowFlakeId.Instance().Next();
                     int CartionIDQty = input_fullqty.Value.ToInt();
                     if (CartonID == "")
                     {
@@ -225,7 +223,7 @@ namespace ATSDeploySystem.V4.SFCS
                             if (DialogResult.Yes == MessageBox.Show("请确认当前作业信息是否正确\n机种:" + Model + "\n料号:" + PN + "\n箱号:" + CartonID + "\n满箱数量:" + CartionIDQty + "\n串号SN1是否串号:" + (checkbox_sn1.Checked ? "是" : "否") + "\n串号SN2是否串号:" + (checkbox_sn2.Checked ? "是" : "否"), "提示框", MessageBoxButtons.YesNo, MessageBoxIcon.Information))
                             {
                                 string InsertString = "insert into otherscompanycartonidtracking (No,CartonID,Model,PN,FullQty,InQty,SN1Checked,SN2Checked,OutCompany,CreateDate) value (@No,@CartonID,@Model,@PN,@FullQty,@InQty,@SN1Checked,@SN2Checked,@OutCompany,@CreateDate)";
-                                connection.Execute(InsertString, new { No = SnowFlakeId.Instance().Next(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InQty = 0, SN1Checked = (checkbox_sn1.Checked ? 1 : 0), SN2Checked = (checkbox_sn2.Checked ? 1 : 0), OutCompany = Program.CompanyCode, CreateDate = DateTime.Now });
+                                connection.Execute(InsertString, new { No = SnowflakeIDcreator.nextId(), CartonID = CartonID, Model = Model, PN = PN, FullQty = CartionIDQty, InQty = 0, SN1Checked = (checkbox_sn1.Checked ? 1 : 0), SN2Checked = (checkbox_sn2.Checked ? 1 : 0), OutCompany = Program.CompanyCode, CreateDate = DateTime.Now });
                                 ReadCartonIDFullQty = CartionIDQty;
                             }
                             else
@@ -494,7 +492,6 @@ namespace ATSDeploySystem.V4.SFCS
         {
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
-                long groupId = SnowFlakeId.Instance().Next();
 
                 string CartonID = input_carton.Text.Trim();
                 string _sInputMAC = input_sn.Text.Trim().ToUpper();
@@ -505,7 +502,6 @@ namespace ATSDeploySystem.V4.SFCS
                 string ReadATSDeployPN = select_pn.Text.Trim().ToUpper();
                 string ReadATSDeployStationNo = input_stationNo.Text.Trim().ToUpper();
                 string ReadATSDeployStationName = input_stationName.Text.Trim().ToUpper();
-
 
                 string CheckSFCSTestMoNumber = "";
                 string CheckSFCSTestModel = "";
@@ -562,15 +558,51 @@ namespace ATSDeploySystem.V4.SFCS
                 }
                 #endregion
 
-                #region#. Check SFCS            
-                //if (Func.ReadINI("setting", "TestOption", "CheckSFCS", "1") == "1")
-                //{
+                #region 檢測SN的信息的準確性
+                string ReadSqlString = "select OutCompanyCode,MO, Model,PN from otherscompanysfcssorting where PPID=@PPID";
+                var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString, new { PPID = _sInputMAC });
+                if (sfcssorting == null)
+                {
+                    alert1.Text = "序号不存在:当前测试序号SFCS系统中不存在，请确认！！！";
+                    alert1.Icon = AntdUI.TType.Error;
+                    alert1.TextAlign = ContentAlignment.MiddleCenter;
+                    Reset();
+                    return;
+                }
+                CheckSFCSOutCompanyCode = sfcssorting.OutCompanyCode;
+                CheckSFCSTestMoNumber = sfcssorting.MO;
+                CheckSFCSTestPN = sfcssorting.PN;
+                CheckSFCSTestModel = sfcssorting.Model;
+                ReadSqlString = "select * from otherscompanypnrouting where Mo=@Mo and TerminalStatus='Approved' order by StationNo";
+                var moList = connection.Query<otherscompanypnrouting>(ReadSqlString, new { Mo = CheckSFCSTestMoNumber }).ToList();
+                if (moList.Count() > 0) //存在工單routing，檢測工單routing
+                {
+                    if(!moList.Any(x=>x.StationName.ToUpper()== "PACKING"))
+                    {
+                        alert1.Text = "該SN對應的工單沒有包裝站，請檢查！！！";
+                        alert1.Icon = AntdUI.TType.Error;
+                        alert1.TextAlign = ContentAlignment.MiddleCenter;
+                        Reset();
+                        return;
+                    }
+                    ReadATSDeployStationNo = moList.FirstOrDefault(x => x.StationName.ToUpper() == "PACKING").StationNo.ToString();
+                    ReadATSDeployStationName = "PACKING";
+                }
+                if (CheckSFCSTestPN != ReadATSDeployPN)//用错程序，料号与PPID对应的料号不匹配
+                {
+                    alert1.Text = "料号不匹配:当前测试料号与SFCS系统中料号不匹配，请确认！！！";
+                    alert1.Icon = AntdUI.TType.Error;
+                    alert1.TextAlign = ContentAlignment.MiddleCenter;
+                    Reset();
+                    return;
+                }
+                #endregion
+
+
                 #region #. 获取最後一次測試PASS的站別序號信息
 
-                string ReadSqlString = string.Format("select OutCompanyCode,MO, Model,PN,StationID,StationName from {0} where SN='{1}' and TestResult='PASS' order by TestTime desc", SQLTableList.TableOthersCompanyATSTestResults, _sInputMAC);
+                ReadSqlString = string.Format("select OutCompanyCode,MO, Model,PN,StationID,StationName from {0} where SN='{1}' and TestResult='PASS' order by TestTime desc", SQLTableList.TableOthersCompanyATSTestResults, _sInputMAC);
                 var ReadData = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(ReadSqlString);
-
-
                 if (ReadData != null)
                 {
                     CheckSFCSOutCompanyCode = ReadData.OutCompanyCode;
@@ -578,81 +610,33 @@ namespace ATSDeploySystem.V4.SFCS
                     CheckSFCSTestPN = ReadData.PN;
                     CheckSFCSTestModel = ReadData.Model;
                     CheckSFCSTestStationNo = ReadData.StationID;
-                }
-                #endregion
 
-                #region #. 检查流程信息
-                if (CheckSFCSTestMoNumber == "")//不存在测试数据
-                {
-                    if (ReadATSDeployStationNo == "1")//第一站，只檢查PPID是否存在，不檢查上一站測試結果
-                    {
-                        #region #. 获取工单料号信息
-                        ReadSqlString = "select OutCompanyCode,MO, Model,PN from otherscompanysfcssorting where PPID=@PPID";
-                        var sfcssorting = connection.QueryFirstOrDefault<otherscompanysfcssorting>(ReadSqlString,new { PPID= _sInputMAC });
-                        if (sfcssorting != null)
-                        {
-                            CheckSFCSOutCompanyCode = sfcssorting.OutCompanyCode;
-                            CheckSFCSTestMoNumber = sfcssorting.MO;
-                            CheckSFCSTestPN = sfcssorting.PN;
-                            CheckSFCSTestModel = sfcssorting.Model;
-                        }
-                        #endregion
-
-                        #region #. 自检PPID信息
-                        if (CheckSFCSTestMoNumber == "")//工单不存在
-                        {
-                            alert1.Text = "序号不存在:当前测试序号SFCS系统中不存在，请确认！！！";
-                            alert1.Icon = AntdUI.TType.Error;
-                            alert1.TextAlign = ContentAlignment.MiddleCenter;
-                            Reset();
-                            return;
-                        }
-                        else if (CheckSFCSTestPN != ReadATSDeployPN)//用错程序，料号与PPID对应的料号不匹配
-                        {
-                            alert1.Text = "料号不匹配:当前测试料号与SFCS系统中料号不匹配，请确认！！！";
-                            alert1.Icon = AntdUI.TType.Error;
-                            alert1.TextAlign = ContentAlignment.MiddleCenter;
-                            Reset();
-                            return;
-                        }
-                        #endregion
-                    }
-                    else
-                    {
-                        alert1.Text = "流程错误:测试流程错误，请确认！！！";
-                        alert1.Icon = AntdUI.TType.Error;
-                        alert1.TextAlign = ContentAlignment.MiddleCenter;
-                        Reset();
-                        return;
-                    }
-                }
-                else//存在测试PASS的数据，检擦当前站别是否最后一次PASS的下一站
-                {
                     #region #. 自检PPID信息
-                    if (CheckSFCSTestPN != ReadATSDeployPN)//用错程序，料号与PPID对应的料号不匹配
-                    {
-                        alert1.Text = "料号不匹配:当前测试料号与SFCS系统中料号不匹配，请确认！！！";
-                        alert1.Icon = AntdUI.TType.Error;
-                        alert1.TextAlign = ContentAlignment.MiddleCenter;
-                        Reset();
-                        return;
-                    }
-                    else if (Int32.Parse(ReadATSDeployStationNo) != Int32.Parse(CheckSFCSTestStationNo) + 1)
+                    if (Int32.Parse(ReadATSDeployStationNo) != Int32.Parse(CheckSFCSTestStationNo) + 1)
                     {
                         alert1.Text = "流程错误:测试流程错误，请确认！！！";
                         alert1.Icon = AntdUI.TType.Error;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
                         Reset();
                         return;
-                    }
-                    else
-                    {
                     }
                     #endregion
                 }
+                else  //第一站就是包裝  檢測流程
+                {
+                    if (ReadATSDeployStationNo != "1")
+                    {
+                        alert1.Text = "流程错误:测试流程错误，请确认！！！";
+                        alert1.Icon = AntdUI.TType.Error;
+                        alert1.TextAlign = ContentAlignment.MiddleCenter;
+                        Reset();
+                        return;
+                    }
+                }
                 #endregion
-                //}
-                #endregion
+
+
+
 
                 #region Check Hold
                 string sql = "select count(1) from otherscompany_hold_record where Sn=@Sn and Status='Open'";
@@ -688,7 +672,6 @@ namespace ATSDeploySystem.V4.SFCS
                 string DateTimeNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 ReadSqlString = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line)";
                 connection.Execute(ReadSqlString, new { No = SnowflakeIDcreator.nextId(), OutCompanyCode = CheckSFCSOutCompanyCode, Mo = CheckSFCSTestMoNumber, Model = ReadATSDeployModel, PN = ReadATSDeployPN, SN = _sInputMAC, SN1 = _sInputSN1, SN2 = _sInputSN2, CartonID = CartonID, StationID = ReadATSDeployStationNo, StationName = ReadATSDeployStationName, TestTime = System.DateTime.Now, TestResult = "PASS", CreateBy = Program.LoginUser, CreateTime = DateTime.Now, Stage = "NPACK", Line = CheckSFCSOutCompanyCode + "Line" });
-                Program.InsertTaskTodo(ReadSqlString, new { CartonID = CartonID }, "update", groupId);
 
                 #region#. 更新箱号数据，检查是否满箱，若满箱报错
                 ReadSqlString = "update otherscompanycartonidtracking set InQty=InQty+1 where CartonID=@CartonID and  InQty<FullQty";
@@ -811,8 +794,8 @@ namespace ATSDeploySystem.V4.SFCS
 
         private void select_pn_SelectedIndexChanged(object sender, IntEventArgs e)
         {
-            input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationNo.ToString();
-            input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text).StationName;
+            input_stationNo.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text && x.PN == select_pn.Text).StationNo.ToString();
+            input_stationName.Text = listPnRouting.FirstOrDefault(x => x.Model == select_model.Text && x.PN == select_pn.Text).StationName;
             button_sure.Enabled = true;
         }
     }

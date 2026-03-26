@@ -12,7 +12,6 @@ using MySql.Data.MySqlClient;
 using Dapper;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
 using Sunny.UI;
-using slnWncReq.Models.DB;
 
 namespace ATSDeploySystem
 {

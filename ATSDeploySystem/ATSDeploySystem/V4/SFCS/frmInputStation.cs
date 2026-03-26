@@ -19,7 +19,7 @@ namespace ATSDeploySystem.V4
         private readonly string sqlOtherscompanyMo = "select * from otherscompany_mo where mo=@Mo and DelFlag=0";
         private readonly string sqlOtherscompanySfcsSorting = "select count(1) from otherscompanysfcssorting where mo=@Mo";
         private readonly string sqlPnroutingDetails = "select * from pnroutingdetails where TerminalStatus='Approved' and PN=@PN and Model=@Model order by StationNo";
-
+        private readonly string sqlMoroutingDetails = "select * from otherscompanypnrouting where TerminalStatus='Approved' and Mo=@Mo order by StationNo";
 
         private readonly string insertOtherscompanySfcsSorting = "insert into otherscompanysfcssorting (No,OutCompanyCode,MO,Model,PN,Moqty,MOUpdateTime,PPID,PO,DateCode) values (@No,@OutCompanyCode,@MO,@Model,@PN,@Moqty,@MOUpdateTime,@PPID,@PO,@DateCode)";
         private readonly string insertOtherscompanyatstestdetails = "insert into otherscompanyatstestdetails (No,OutCompanyCode,Mo,Model,PN,SN,SN1,SN2,CartonID,StationID,StationName,TestTime,TestResult,CreateBy,CreateTime,Stage,Line,BoxNo) value (@No,@OutCompanyCode,@Mo,@Model,@PN,@SN,@SN1,@SN2,@CartonID,@StationID,@StationName,@TestTime,@TestResult,@CreateBy,@CreateTime,@Stage,@Line,@BoxNo)";
@@ -47,7 +47,7 @@ namespace ATSDeploySystem.V4
                 }
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
-                    var moInfo = connection.QueryFirstOrDefault<otherscompany_mo>(sqlOtherscompanyMo,new {Mo= mo });
+                    var moInfo = connection.QueryFirstOrDefault<otherscompany_mo>(sqlOtherscompanyMo, new { Mo = mo });
                     if (moInfo == null)
                     {
                         alert1.Text = "工單不存在，請檢查！";
@@ -66,24 +66,40 @@ namespace ATSDeploySystem.V4
                         input_mo.Focus();
                         return;
                     }
-                    var RoutingInfo =  connection.QueryFirstOrDefault<pnroutingdetails>(sqlPnroutingDetails, new { PN = moInfo.PN,Model= moInfo.Model });
-                    if (RoutingInfo == null)
+                    var RoutingInfo = connection.QueryFirstOrDefault<pnroutingdetails>(sqlPnroutingDetails, new { PN = moInfo.PN, Model = moInfo.Model });
+                    var MoRountingInfo = connection.QueryFirstOrDefault<otherscompanypnrouting>(sqlMoroutingDetails, new { Mo = input_mo.Text.Trim() });
+                    if (MoRountingInfo == null)
                     {
-                        alert1.Text = "該料號沒有配置Routing，請先聯繫WNC配置Routing！";
-                        alert1.Icon = AntdUI.TType.Error;
-                        alert1.TextAlign = ContentAlignment.MiddleCenter;
-                        input_mo.Text = "";
-                        input_mo.Focus();
-                        return;
+                        if (RoutingInfo == null)
+                        {
+                            alert1.Text = "該料號沒有配置Routing，請先聯繫WNC配置Routing！";
+                            alert1.Icon = AntdUI.TType.Error;
+                            alert1.TextAlign = ContentAlignment.MiddleCenter;
+                            input_mo.Text = "";
+                            input_mo.Focus();
+                            return;
+                        }
+                        if (RoutingInfo.StationStyle != "投入站")
+                        {
+                            alert1.Text = "該站為投入站，實際料號的Routing為" + RoutingInfo.StationName;
+                            alert1.Icon = AntdUI.TType.Error;
+                            alert1.TextAlign = ContentAlignment.MiddleCenter;
+                            input_mo.Text = "";
+                            input_mo.Focus();
+                            return;
+                        }
                     }
-                    if(RoutingInfo.StationStyle!= "投入站")
+                    else
                     {
-                        alert1.Text = "該站為投入站，實際料號的Routing為" + RoutingInfo.StationName;
-                        alert1.Icon = AntdUI.TType.Error;
-                        alert1.TextAlign = ContentAlignment.MiddleCenter;
-                        input_mo.Text = "";
-                        input_mo.Focus();
-                        return;
+                        if (MoRountingInfo.StationStyle!= "投入站")
+                        {
+                            alert1.Text = "該站為投入站，實際料號的Routing為" + RoutingInfo.StationName;
+                            alert1.Icon = AntdUI.TType.Error;
+                            alert1.TextAlign = ContentAlignment.MiddleCenter;
+                            input_mo.Text = "";
+                            input_mo.Focus();
+                            return;
+                        }
                     }
 
                     input_num.Text = moInfo.Qty.ToString();
@@ -126,7 +142,7 @@ namespace ATSDeploySystem.V4
                     alert1.TextAlign = ContentAlignment.MiddleCenter;
                     return;
                 }
-                if(rnum.ToInt()>= num.ToInt())
+                if (rnum.ToInt() >= num.ToInt())
                 {
                     alert1.Text = "該工單已經全部刷滿SN，請更換工單";
                     alert1.Icon = AntdUI.TType.Error;
@@ -149,7 +165,7 @@ namespace ATSDeploySystem.V4
                         input_sn.Text = "";
                         return;
                     }
-                    var  firstModel = connection.QueryFirstOrDefault<otherscompanysfcssorting>("select * from otherscompanysfcssorting where PPID=@PPID",new { PPID = input_sn.Text });
+                    var firstModel = connection.QueryFirstOrDefault<otherscompanysfcssorting>("select * from otherscompanysfcssorting where PPID=@PPID", new { PPID = input_sn.Text });
                     if (firstModel != null)
                     {
                         alert1.Text = "該SN已經存在，請忽重複刷入！！";
@@ -173,49 +189,46 @@ namespace ATSDeploySystem.V4
                     #endregion
 
                     #region 寫入資料庫
+                    otherscompanysfcssorting snInfo = new otherscompanysfcssorting();
+                    snInfo.MO = mo;
+                    snInfo.No = SnowflakeIDcreator.nextId();
+                    snInfo.OutCompanyCode = Program.CompanyCode;
+                    snInfo.PN = input_pn.Text;
+                    snInfo.Model = input_model.Text;
+                    snInfo.Moqty = input_num.Text.ToInt();
+                    snInfo.MOUpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    snInfo.PPID = input_sn.Text;
+                    snInfo.PO = "";
+                    snInfo.DateCode = DateTime.Now.ToString("yyyy/MM/dd");
+                    connection.Execute(insertOtherscompanySfcsSorting, snInfo);
 
-                    var RoutingInfo = connection.QueryFirstOrDefault<pnroutingdetails>(sqlPnroutingDetails, new { PN = input_pn.Text, Model = input_model.Text });
+                    otherscompanyatstestdetails testInfo = new otherscompanyatstestdetails();
+                    testInfo.No = SnowflakeIDcreator.nextId();
+                    testInfo.OutCompanyCode = Program.CompanyCode;
+                    testInfo.Mo = mo;
+                    testInfo.PN = input_pn.Text;
+                    testInfo.Model = input_model.Text;
+                    testInfo.CartonID = "";
+                    testInfo.StationID = "1";  //投入站只能是1
+                    testInfo.StationName = "INPUT";
+                    testInfo.TestTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    testInfo.TestResult = "PASS";
+                    testInfo.CreateBy = Program.LoginUser;
+                    testInfo.CreateTime = DateTime.Now;
+                    testInfo.IsSync = 0;
+                    testInfo.Line = Program.CompanyCode + "Line";
+                    testInfo.SN = input_sn.Text;
+                    connection.Execute(insertOtherscompanyatstestdetails, testInfo);
 
-                otherscompanysfcssorting snInfo = new otherscompanysfcssorting();
-                snInfo.MO = mo;
-                snInfo.No = SnowflakeIDcreator.nextId();
-                snInfo.OutCompanyCode = Program.CompanyCode;
-                snInfo.PN = input_pn.Text;
-                snInfo.Model = input_model.Text;
-                snInfo.Moqty = input_num.Text.ToInt();
-                snInfo.MOUpdateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                snInfo.PPID = input_sn.Text;
-                snInfo.PO = "";
-                snInfo.DateCode = DateTime.Now.ToString("yyyy/MM/dd");
-                connection.Execute(insertOtherscompanySfcsSorting, snInfo);
+                    alert1.Text = input_sn.Text + "過站成功，請繼續刷入";
+                    alert1.Icon = AntdUI.TType.Success;
+                    alert1.TextAlign = ContentAlignment.MiddleCenter;
+                    input_sn.Focus();
+                    input_sn.Text = "";
+                    input_rnum.Text = (rnum.ToInt() + 1).ToString();
 
-                otherscompanyatstestdetails testInfo =new otherscompanyatstestdetails();
-                testInfo.No = SnowflakeIDcreator.nextId();
-                testInfo.OutCompanyCode = Program.CompanyCode;
-                testInfo.Mo = mo;
-                testInfo.PN = input_pn.Text;
-                testInfo.Model = input_model.Text;
-                testInfo.CartonID = "";
-                testInfo.StationID = RoutingInfo.StationNo.ToString();  //投入站只能是1
-                testInfo.StationName = RoutingInfo.StationName;
-                testInfo.TestTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                testInfo.TestResult = "PASS";
-                testInfo.CreateBy = Program.LoginUser;
-                testInfo.CreateTime = DateTime.Now;
-                testInfo.IsSync = 0;
-                testInfo.Line = Program.CompanyCode + "Line";
-                testInfo.SN = input_sn.Text;
-                connection.Execute(insertOtherscompanyatstestdetails, testInfo);
-
-                alert1.Text = input_sn.Text + "過站成功，請繼續刷入";
-                alert1.Icon = AntdUI.TType.Success;
-                alert1.TextAlign = ContentAlignment.MiddleCenter;
-                input_sn.Focus();
-                input_sn.Text = "";
-                input_rnum.Text = (rnum.ToInt() + 1).ToString();
-
-                dataSource.Add(alert1.Text);
-                #endregion
+                    dataSource.Add(alert1.Text);
+                    #endregion
 
                 }
             }

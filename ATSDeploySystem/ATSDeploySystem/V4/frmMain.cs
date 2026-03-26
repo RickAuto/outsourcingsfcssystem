@@ -17,6 +17,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.UI.WebControls;
 using System.Windows.Forms;
 using Button = AntdUI.Button;
 
@@ -35,7 +36,17 @@ namespace ATSDeploySystem.V4
             this.Text = "SFCS生产管控系统_" + ver;
             this.windowBar.Text = "SFCS生产管控系统_" + ver;
             InitMenu();
+            var globals = new AntdUI.SelectItem[] {
+                new AntdUI.SelectItem("繁體中文","zh-TW"),
+                new AntdUI.SelectItem("Chữ Quốc Ngữ‌","vi")
+            };
+            btn_global.Items.Clear();
+            btn_global.Items.AddRange(globals);
 
+            var lang = AntdUI.Localization.CurrentLanguage;
+            if (lang.StartsWith("zh")) btn_global.SelectedValue = globals[0].Tag;
+            else btn_global.SelectedValue = globals[1].Tag;
+            btn_global.Text = btn_global.SelectedValue.ToString();
             #region 線上更新內容
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
@@ -67,6 +78,7 @@ namespace ATSDeploySystem.V4
                         Divider line = new Divider();
                         line.Text = menu.Text;
                         line.Name = menu.Name;
+                        line.LocalizationText = menu.Name;
                         line.Orientation = TOrientation.Left;
                         line.Location = new Point(menu.LocationX, menu.LocationY);
                         if (menu.Width > 0)
@@ -85,6 +97,7 @@ namespace ATSDeploySystem.V4
                         Button btn = new Button();
                         btn.Text = menu.Text;
                         btn.Name = menu.Name;
+                        btn.LocalizationText = menu.Name;
                         btn.Location = new Point(menu.LocationX, menu.LocationY);
                         btn.Size = new Size(menu.Width, menu.Height);
                         if (Enum.TryParse(menu.Style, out tt)) 
@@ -209,6 +222,22 @@ namespace ATSDeploySystem.V4
         private void frmMain_Resize(object sender, EventArgs e)
         {
             InitMenu();
+        }
+
+        private void btn_global_SelectedValueChanged(object sender, ObjectNEventArgs e)
+        {
+            if (e.Value is string lang)
+            {
+                btn_global.Loading = true;
+                if (!lang.StartsWith("zh")) AntdUI.Localization.Provider = new Localizer();
+                else AntdUI.Localization.Provider = null;
+                AntdUI.Localization.SetLanguage(lang);
+                Refresh();
+                InitMenu();
+                btn_global.Loading = false;
+
+                btn_global.Text = lang;
+            }
         }
     }
 }

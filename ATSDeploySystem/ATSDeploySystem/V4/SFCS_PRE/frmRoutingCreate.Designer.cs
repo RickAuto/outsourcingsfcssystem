@@ -42,8 +42,14 @@
             this.label2 = new AntdUI.Label();
             this.label1 = new AntdUI.Label();
             this.tabPage2 = new AntdUI.TabPage();
+            this.button1 = new AntdUI.Button();
+            this.btn_add = new AntdUI.Button();
+            this.table1 = new AntdUI.Table();
+            this.input_mo = new AntdUI.Input();
+            this.label4 = new AntdUI.Label();
             this.tabs1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            this.tabPage2.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabs1
@@ -175,11 +181,64 @@
             // 
             // tabPage2
             // 
+            this.tabPage2.Controls.Add(this.button1);
+            this.tabPage2.Controls.Add(this.btn_add);
+            this.tabPage2.Controls.Add(this.table1);
+            this.tabPage2.Controls.Add(this.input_mo);
+            this.tabPage2.Controls.Add(this.label4);
             this.tabPage2.Location = new System.Drawing.Point(-1556, -966);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Size = new System.Drawing.Size(778, 483);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "工單routing";
+            // 
+            // button1
+            // 
+            this.button1.JoinMode = AntdUI.TJoinMode.Right;
+            this.button1.Location = new System.Drawing.Point(435, 17);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 46);
+            this.button1.TabIndex = 13;
+            this.button1.Text = "查詢";
+            this.button1.Type = AntdUI.TTypeMini.Success;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // btn_add
+            // 
+            this.btn_add.Location = new System.Drawing.Point(555, 17);
+            this.btn_add.Name = "btn_add";
+            this.btn_add.Size = new System.Drawing.Size(75, 46);
+            this.btn_add.TabIndex = 12;
+            this.btn_add.Text = "新增";
+            this.btn_add.Type = AntdUI.TTypeMini.Primary;
+            this.btn_add.Click += new System.EventHandler(this.btn_add_Click);
+            // 
+            // table1
+            // 
+            this.table1.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.table1.Gap = 12;
+            this.table1.Location = new System.Drawing.Point(0, 113);
+            this.table1.Name = "table1";
+            this.table1.Size = new System.Drawing.Size(778, 370);
+            this.table1.TabIndex = 2;
+            this.table1.Text = "table1";
+            this.table1.CellButtonClick += new AntdUI.Table.ClickButtonEventHandler(this.table1_CellButtonClick);
+            // 
+            // input_mo
+            // 
+            this.input_mo.JoinMode = AntdUI.TJoinMode.Left;
+            this.input_mo.Location = new System.Drawing.Point(140, 17);
+            this.input_mo.Name = "input_mo";
+            this.input_mo.Size = new System.Drawing.Size(298, 46);
+            this.input_mo.TabIndex = 1;
+            // 
+            // label4
+            // 
+            this.label4.Location = new System.Drawing.Point(97, 29);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(75, 23);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "工單：";
             // 
             // frmRoutingCreate
             // 
@@ -195,6 +254,7 @@
             this.Controls.SetChildIndex(this.tabs1, 0);
             this.tabs1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
+            this.tabPage2.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -214,5 +274,10 @@
         private AntdUI.Pagination pagination1;
         private AntdUI.Input input_ver;
         private AntdUI.Label label3;
+        private AntdUI.Input input_mo;
+        private AntdUI.Label label4;
+        private AntdUI.Table table1;
+        private AntdUI.Button button1;
+        private AntdUI.Button btn_add;
     }
 }

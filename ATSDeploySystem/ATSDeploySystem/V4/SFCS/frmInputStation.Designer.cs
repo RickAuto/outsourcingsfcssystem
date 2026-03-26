@@ -148,11 +148,12 @@
             // 
             this.label5.BackColor = System.Drawing.Color.White;
             this.label5.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label5.LocalizationText = "PN";
             this.label5.Location = new System.Drawing.Point(92, 193);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(58, 23);
             this.label5.TabIndex = 11;
-            this.label5.Text = "料號：";
+            this.label5.Text = "料號";
             // 
             // input_pn
             // 
