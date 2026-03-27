@@ -1,5 +1,4 @@
 ﻿using Dapper;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,17 +23,15 @@ namespace ATSDeploySystem.V4.BasicSetting
         {
             try
             {
-                if (select_printer.Text.IsNullOrEmpty() || select_printertype.Text.IsNullOrEmpty())
+                if (select_printer.Text.IsEmpty() || select_printertype.Text.IsEmpty())
                 {
                     alert1.Text = "打印機或類別不能為空";
                     alert1.Icon = AntdUI.TType.Error;
                     alert1.TextAlign = ContentAlignment.MiddleCenter;
                     return;
                 }
-
-                IniFile ini = new IniFile(Program.SettingIni);
                 string printerType = select_printertype.Text;
-                ini.Write("Printer", printerType, select_printer.Text);
+                INIHelper.Write("Printer", printerType, select_printer.Text, Program.SettingIni);
                 AntdUI.Message.success(this, "保存成功！", Font);
             }
             catch (Exception ex)

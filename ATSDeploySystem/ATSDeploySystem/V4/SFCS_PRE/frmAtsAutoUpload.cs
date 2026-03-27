@@ -1,7 +1,6 @@
 ﻿using AntdUI;
 using Dapper;
 using MySql.Data.MySqlClient;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -165,11 +164,11 @@ namespace ATSDeploySystem.V4.SFCS_PRE
             openFileDialog1.Filter = "壓縮程式檔|*.zip";
             if (openFileDialog1.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
-                ATSDeployUpdateSQLDetails TempUpdatePNDetails = new ATSDeployUpdateSQLDetails { };
+                atspndetails TempUpdatePNDetails = new atspndetails { };
                 TempUpdatePNDetails.model = SerachModel;
                 TempUpdatePNDetails.pn = SerachPN;
-                TempUpdatePNDetails.stationno = SearchStationNo;
-                TempUpdatePNDetails.stationname = SearchStationName;
+                TempUpdatePNDetails.StationNo = SearchStationNo;
+                TempUpdatePNDetails.StationName = SearchStationName;
                 TempUpdatePNDetails.ver = DateTime.Now.ToString("ffffyyyyHHMMmmddss");
                 TempUpdatePNDetails.status = "create";
                 TempUpdatePNDetails.createaccount = Program.LoginUser;
@@ -195,7 +194,7 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                         {
                             var dbSetting = listsettingDb.FirstOrDefault(x => x.WarningItem == CompanyCode);
                             FtpHelper ftp = new FtpHelper(outCompanyList[n].WarningValueSet, "ATSDeploySystem", Program.FTPLoginUser, Program.FTPLoginPasswd);
-                            string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.stationno + "_" + TempUpdatePNDetails.stationname + "/" + TempUpdatePNDetails.ver;
+                            string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.StationNo + "_" + TempUpdatePNDetails.StationName + "/" + TempUpdatePNDetails.ver;
                             ftp.MakeDir(ATSDeploySaveLocation);
                             ftp.UploadFile(fileBytes, openFileDialog1.FileName, ATSDeploySaveLocation);
 
@@ -203,7 +202,7 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                             {
                                 connection.Open();
                                 string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
-                                connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.stationno, StationName = TempUpdatePNDetails.stationname, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
+                                connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.StationNo, StationName = TempUpdatePNDetails.StationName, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
                             }
                         }
                         catch (Exception ex)

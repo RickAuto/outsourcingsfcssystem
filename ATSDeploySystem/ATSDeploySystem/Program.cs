@@ -3,7 +3,6 @@ using ATSDeploySystem.V4;
 using Dapper;
 using MySql.Data.MySqlClient;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +11,6 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Web.UI;
 using System.Windows.Forms;
-using WNC.Equipment;
 using static System.Net.WebRequestMethods;
 
 namespace ATSDeploySystem
@@ -112,48 +110,5 @@ namespace ATSDeploySystem
             }
 
         }
-
-        /// <summary>
-        /// sql履歷
-        /// </summary>
-        /// <param name="Sql"></param>
-        /// <param name="SqlParm"></param>
-        /// <param name="Type"></param>
-        public static void InsertTaskTodo(string Sql, object SqlParm, string Type, long GroupId = 0)
-        {
-            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-            {
-                connection.Open();
-                sys_task_todo todo = new sys_task_todo();
-                todo.Id = SnowFlakeId.Instance().Next();
-                todo.SqlText = Sql;
-                todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(SqlParm);
-                todo.Type = Type;
-                todo.OutCompany = Program.CompanyCode;
-                todo.CreateBy = Program.LoginUser;
-                todo.CreateTime = DateTime.Now;
-                todo.GroupId = GroupId;
-                string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime,GroupId) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime,@GroupId)";
-                connection.Execute(todoSql, todo);
-            }
-        }
-
-		public static void InsertErrorLog(string Keyword, string Control, string ErrorMsg)
-		{
-			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
-			{
-				connection.Open();
-				//sys_task_todo todo = new sys_task_todo();
-				//todo.Id = SnowFlakeId.Instance().Next();
-				//todo.SqlText = Sql;
-				//todo.SqlParm = Newtonsoft.Json.JsonConvert.SerializeObject(SqlParm);
-				//todo.Type = Type;
-				//todo.OutCompany = Program.CompanyCode;
-				//todo.CreateBy = Program.LoginUser;
-				//todo.CreateTime = DateTime.Now;
-				//string todoSql = "insert into sys_task_todo(Id,SqlText,SqlParm,Type,OutCompany,CreateBy,CreateTime) VALUES(@Id,@SqlText,@SqlParm,@Type,@OutCompany,@CreateBy,@CreateTime)";
-				//connection.Execute(todoSql, todo);
-			}
-		}
 	}
 }

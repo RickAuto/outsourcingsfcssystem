@@ -73,6 +73,7 @@
             this.Controls.Add(this.table_data);
             this.Controls.Add(this.pagination1);
             this.Controls.Add(this.input_key);
+            this.Icon = global::ATSDeploySystem.Properties.Resources.favicon;
             this.Name = "frmRepairRecord";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmRepairRecord";

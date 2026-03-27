@@ -47,12 +47,12 @@ namespace ATSDeploySystem
                 routingInfo.No = SnowflakeIDcreator.nextId();
                 routingInfo.TerminalNo = TerminalNo;
                 routingInfo.TerminalStatus = "Create";
-                routingInfo.Model = input_model.Text;
-                routingInfo.PN = input_pn.Text;
+                routingInfo.Model = input_model.Text.Trim();
+                routingInfo.PN = input_pn.Text.Trim();
                 routingInfo.StationNo = select_stationNo.Text.ToInt();
-                routingInfo.StationName = input_stationName.Text;
-                routingInfo.StationStyle = select_stationStyle.Text;
-                routingInfo.Mo = input_mo.Text;
+                routingInfo.StationName = input_stationName.Text.Trim();
+                routingInfo.StationStyle = select_stationStyle.Text.Trim();
+                routingInfo.Mo = input_mo.Text.Trim();
                 routingInfo.IsSync = false;
                 connection.Execute("insert into otherscompanypnrouting (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle,Mo,IsSync) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle,@Mo,@IsSync)", routingInfo);
                 BindData();

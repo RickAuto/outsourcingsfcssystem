@@ -46,6 +46,8 @@ namespace ATSDeploySystem.V4.SFCS
                 select_model.Items.Clear();
                 select_model.Items.AddRange(listPnRouting.Select(p => p.Model).Distinct().ToArray());
             }
+
+            tabs1.SelectedTab = tabPage1;
         }
 
         private void select_model_SelectedIndexChanged(object sender, AntdUI.IntEventArgs e)

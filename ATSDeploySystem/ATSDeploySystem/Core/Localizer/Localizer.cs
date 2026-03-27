@@ -59,12 +59,7 @@ public class Localizer : AntdUI.ILocalization
                 return "Thiết lập máy in";
             case "PN":
                 return "mã số vật liệu";
-
-
-                
-
             default:
-                System.Diagnostics.Debug.WriteLine(key);
                 return null;
         }
     }

@@ -8,8 +8,6 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Windows.Forms;
 using System.Web.UI.WebControls;
 using static System.Windows.Forms.LinkLabel;
-using Sunny.UI.Win32;
-
 public class FtpHelper
 {
 	string ftpServerIP;

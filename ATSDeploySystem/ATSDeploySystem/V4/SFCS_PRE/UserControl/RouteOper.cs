@@ -38,11 +38,11 @@ namespace ATSDeploySystem
                 routingInfo.No = SnowflakeIDcreator.nextId();
                 routingInfo.TerminalNo = TerminalNo;
                 routingInfo.TerminalStatus = "Create";
-                routingInfo.Model = select_model.Text;
-                routingInfo.PN = select_pn.Text;
+                routingInfo.Model = select_model.Text.Trim();
+                routingInfo.PN = select_pn.Text.Trim();
                 routingInfo.StationNo = select_stationNo.Text.ToInt();
-                routingInfo.StationName = input_stationName.Text;
-                routingInfo.StationStyle = select_stationStyle.Text;
+                routingInfo.StationName = input_stationName.Text.Trim();
+                routingInfo.StationStyle = select_stationStyle.Text.Trim();
                 routingInfo.CreateAccount = Program.LoginUser;
                 routingInfo.CreateTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 connection.Execute("insert into pnroutingdetails (No,TerminalNo,TerminalStatus,Model,PN,StationNo,StationName,StationStyle,CreateAccount,CreateTime) values (@No,@TerminalNo,@TerminalStatus,@Model,@PN,@StationNo,@StationName,@StationStyle,@CreateAccount,@CreateTime)", routingInfo);

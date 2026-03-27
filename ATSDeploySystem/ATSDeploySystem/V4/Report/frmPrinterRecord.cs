@@ -1,7 +1,6 @@
 ﻿using AntdUI;
 using Dapper;
 using LabelManager2;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -86,8 +85,7 @@ namespace ATSDeploySystem.V4.Report
                 var data = (dynamic)e.Record;
                 if (data != null)
                 {
-                    IniFile ini = new IniFile(Program.SettingIni);
-                    string Printer = ini.ReadString("Printer", data.PrinterType, "");
+                    string Printer = INIHelper.Read("Printer", data.PrinterType, Program.SettingIni);
                     labApp = new ApplicationClass();
                     string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
                     string strDocName = baseDirectory + "Lab\\" + data.PrinterTemplate;
