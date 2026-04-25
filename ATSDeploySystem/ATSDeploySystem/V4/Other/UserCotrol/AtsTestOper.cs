@@ -18,7 +18,7 @@ namespace ATSDeploySystem
     public partial class AtsTestOper : UserControl
     {
         private List<pnroutingdetails> listPnRouting = null;
-        private string[] fileList = null;
+        private string[] fileList = new string[] { };
         public AtsTestOper()
         {
             InitializeComponent();
@@ -57,6 +57,7 @@ namespace ATSDeploySystem
 
         private void button_save_Click(object sender, EventArgs e)
         {
+            button_save.Loading = true;
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
                 connection.Open();
@@ -89,6 +90,11 @@ namespace ATSDeploySystem
                         return;
                     }
                 }
+                if (fileList.Length == 0)
+                {
+                    AntdUI.Message.error(this.ParentForm, "請選擇上傳的文件！", Font);
+                    return;
+                }
                 otherscompanyatssetting setting = new otherscompanyatssetting();
                 setting.ATSVersion = input_ats_version.Text;
                 setting.Model = select_model.Text;
@@ -102,14 +108,15 @@ namespace ATSDeploySystem
                 connection.Execute("insert into otherscompanyatssetting(Model,PN,ATSVersion,CompanyCode,SetAccount,SetTime,FixtureNo,ApplicationOpenFloder)value(@Model,@PN,@ATSVersion,@CompanyCode,@SetAccount,@SetTime,@FixtureNo,@ApplicationOpenFloder)", setting);
 
                 var dbSetting = connection.Query<warningdetailssettingtable>("select * from warningdetailssettingtable where FormControl='DbConnection' and WarningItem=@WarningItem", new { WarningItem = setting.CompanyCode }).FirstOrDefault();
-
-                using (var dbCompany = new MySqlConnection(dbSetting.WarningValueSet))
+                if (dbSetting.WarningItem != "NYC")
                 {
-                    dbCompany.Open();
-                    dbCompany.Execute("insert into otherscompanyatssetting(Model,PN,ATSVersion,CompanyCode,SetAccount,SetTime,FixtureNo,ApplicationOpenFloder)value(@Model,@PN,@ATSVersion,@CompanyCode,@SetAccount,@SetTime,@FixtureNo,@ApplicationOpenFloder)", setting);
+                    using (var dbCompany = new MySqlConnection(dbSetting.WarningValueSet))
+                    {
+                        dbCompany.Open();
+                        dbCompany.Execute("insert into otherscompanyatssetting(Model,PN,ATSVersion,CompanyCode,SetAccount,SetTime,FixtureNo,ApplicationOpenFloder)value(@Model,@PN,@ATSVersion,@CompanyCode,@SetAccount,@SetTime,@FixtureNo,@ApplicationOpenFloder)", setting);
 
+                    }
                 }
-
                 var ftpSetting = connection.Query<warningdetailssettingtable>("select * from warningdetailssettingtable where FormControl='FtpConnection2' and WarningItem=@WarningItem", new { WarningItem = setting.CompanyCode }).FirstOrDefault();
                 FtpHelper ftp = new FtpHelper(ftpSetting.WarningValueSet, "", Program.FTPLoginUser, Program.FTPLoginPasswd);
                 ftp.MakeDir(setting.ApplicationOpenFloder);
@@ -118,6 +125,7 @@ namespace ATSDeploySystem
                 AntdUI.Message.success(this.ParentForm, "保存成功", Font);
                 this.FindPARENT().Close();
             }
+            button_save.Loading = false;
         }
 
         private void uploadDragger1_DragChanged(object sender, StringsEventArgs e)

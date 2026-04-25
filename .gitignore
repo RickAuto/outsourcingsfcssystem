@@ -44,6 +44,7 @@ x64/
 *.svclog
 *.scc
 *.backup
+*.zip
 
 # Visual C++ cache files
 ipch/
@@ -132,3 +133,5 @@ $RECYCLE.BIN/
 .DS_Store
 
 _NCrunch*
+
+*.zip

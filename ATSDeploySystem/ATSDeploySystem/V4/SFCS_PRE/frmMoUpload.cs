@@ -130,7 +130,7 @@ namespace ATSDeploySystem
                         var pnInfo = connection.QueryFirstOrDefault<otherscompany_pn>("select * from otherscompany_pn where PN=@PN",new { PN= UpdatePN });
                         if (pnInfo == null)
                         {
-                            AntdUI.Message.open(new AntdUI.Message.Config(this, "請先維護料號！！！", AntdUI.TType.Error).SetEnableSound());
+                            AntdUI.Message.open(new AntdUI.Message.Config(this, "請先維護料號【"+ UpdatePN + "】！！！", AntdUI.TType.Error).SetEnableSound());
                             return;
                         }
                         this.table1.DataSource = BBBTemp.Tables[0];
@@ -491,7 +491,7 @@ namespace ATSDeploySystem
 
                 connection.Execute("update otherscompany_mo set DelFlag=1 where Mo=@Mo and OutCompany=@OutCompany and DelFlag=0", new { Mo = SearchMO, OutCompany = OutdoorCompanyCode });
                 connection.Execute(sqlInsert3, moInfo);
-                AntdUI.Message.error(this, "上傳成功", Font);
+                AntdUI.Message.success(this, "上傳成功", Font);
             }
         }
 

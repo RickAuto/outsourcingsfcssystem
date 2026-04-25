@@ -67,7 +67,7 @@ namespace ATSDeploySystem.V4.Report
                         var sql = $"select * from otherscompanysfcssorting";
                         if (!string.IsNullOrEmpty(input_key.Text))
                         {
-                            sql += " where Mo like @Key";
+                            sql += " where Mo like @Key or PPID like @Key";
                         }
                         var list = connection.Query<otherscompanysfcssorting>(sql, new { Key = "%" + input_key.Text + "%" }).ToList();
                         table_data.DataSource = list;
@@ -110,7 +110,7 @@ namespace ATSDeploySystem.V4.Report
             else if (segmented1.SelectIndex == 1)
             {
                 input_key.Text = "";
-                input_key.PlaceholderText = "請輸入你要查詢的工單,並回傳查詢";
+                input_key.PlaceholderText = "請輸入你要查詢的工單或SN,並回傳查詢";
             }
             else if (segmented1.SelectIndex == 2)
             {

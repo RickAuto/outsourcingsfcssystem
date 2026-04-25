@@ -175,7 +175,14 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                 TempUpdatePNDetails.createtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 TempUpdatePNDetails.approveaccount = "";
                 TempUpdatePNDetails.approvetime = "";
-                long Id = SnowflakeIDcreator.nextId();
+
+
+                using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+                {
+                    connection.Open();
+                    string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
+                    connection.Execute(sql, new { item = SnowflakeIDcreator.nextId(), model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.StationNo, StationName = TempUpdatePNDetails.StationName, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = Program.CompanyCode });
+                }
                 var arrTask = new Task[listsettings.Count()];
                 List<warningdetailssettingtable> outCompanyList = listsettings;
                 byte[] fileBytes = null;
@@ -197,13 +204,6 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                             string ATSDeploySaveLocation = $"ATSDeploySystem/" + TempUpdatePNDetails.model + "/" + TempUpdatePNDetails.pn + "/" + TempUpdatePNDetails.StationNo + "_" + TempUpdatePNDetails.StationName + "/" + TempUpdatePNDetails.ver;
                             ftp.MakeDir(ATSDeploySaveLocation);
                             ftp.UploadFile(fileBytes, openFileDialog1.FileName, ATSDeploySaveLocation);
-
-                            using (var connection = new MySqlConnection(dbSetting.WarningValueSet))
-                            {
-                                connection.Open();
-                                string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany)";
-                                connection.Execute(sql, new { item = Id, model = TempUpdatePNDetails.model, pn = TempUpdatePNDetails.pn, StationNo = TempUpdatePNDetails.StationNo, StationName = TempUpdatePNDetails.StationName, ver = TempUpdatePNDetails.ver, releaseremarks = releaseremarks, status = TempUpdatePNDetails.status, createaccount = TempUpdatePNDetails.createaccount, createtime = TempUpdatePNDetails.createtime, outCompany = CompanyCode });
-                            }
                         }
                         catch (Exception ex)
                         {
@@ -241,7 +241,14 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                     int SerachStationNo = data.StationNo;
                     string SerachStationName = data.StationName;
                     string SerachVer = data.ver;
+                    string status = data.status;
+                    if(status!= "create")
+                    {
+						AntdUI.Message.error(this, "只能approve創建狀態的數據！", Font);
+                        return;
+					}
 
+					long Item = data.item;
                     foreach (var settingDb in listsettingDb)
                     {
                         try
@@ -249,12 +256,19 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                             using (var connection = new MySqlConnection(settingDb.WarningValueSet))
                             {
                                 connection.Open();
-
                                 string UpdateString = "update atspndetails set status='Frozen' where model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName and status='Approved'";
                                 connection.Execute(UpdateString, new { model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName });
 
-                                UpdateString = "update atspndetails set status='Approved',ApproveAccount=@ApproveAccount,ApproveTime=@ApproveTime where  model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName  and ver=@ver";
-                                connection.Execute(UpdateString, new { ApproveAccount = Program.LoginUser, ApproveTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName, ver = SerachVer });
+                                if (settingDb.WarningItem == "NYC")
+                                {
+                                    UpdateString = "update atspndetails set status='Approved',ApproveAccount=@ApproveAccount,ApproveTime=@ApproveTime where  model=@model and pn=@pn and StationNo=@StationNo and StationName=@StationName  and ver=@ver";
+                                    connection.Execute(UpdateString, new { ApproveAccount = Program.LoginUser, ApproveTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName, ver = SerachVer });
+                                }
+                                else
+                                {
+                                    string sql = "insert into atspndetails (item,model,pn,StationNo,StationName,ver,releaseremarks,status,createaccount,createtime,outCompany,ApproveAccount,ApproveTime) value (@item,@model,@pn,@StationNo,@StationName,@ver,@releaseremarks,@status,@createaccount,@createtime,@outCompany,@ApproveAccount,@ApproveTime)";
+                                    connection.Execute(sql, new { item = Item, model = SearchModel, pn = SearchPN, StationNo = SerachStationNo, StationName = SerachStationName, ver = SerachVer, releaseremarks = data.releaseremarks, status = "Approved", createaccount = Program.LoginUser, createtime = DateTime.Now, outCompany = settingDb.WarningItem, ApproveAccount = Program.LoginUser, ApproveTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") });
+                                }
                             }
                         }
                         catch
@@ -265,7 +279,6 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                     btn_application_Click(null, null);
                     AntdUI.Message.success(this, "操作成功！", Font);
                 }
-                else { }
             }
             else
             {

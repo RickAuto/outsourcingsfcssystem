@@ -120,7 +120,9 @@ public class FtpHelper
 		using (var client = new FluentFTP.FtpClient(ftpServerIP, ftpUserID, ftpPassword))
 		{
 			client.Connect();
-			client.DownloadDirectory(localAddress, remoteAddress, FtpFolderSyncMode.Update, FtpLocalExists.Overwrite);
+			client.ConnectTimeout = 300000;
+            client.ReadTimeout = 300000;
+            var r = client.DownloadDirectory(localAddress, remoteAddress, FtpFolderSyncMode.Update, FtpLocalExists.Overwrite);
 			client.Disconnect();
 		}
 	}

@@ -46,8 +46,9 @@ namespace ATSDeploySystem.V4
             if (lang.StartsWith("zh")) btn_global.SelectedValue = globals[0].Tag;
             else btn_global.SelectedValue = globals[1].Tag;
             btn_global.Text = btn_global.SelectedValue.ToString();
-            #region 線上更新內容
-            using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+
+			#region 線上更新內容
+			using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
                 notifyIcon1.Icon = this.Icon;
                 string sql = "SELECT * FROM versioncheck where versionStatus='Approved' order by versionnumber desc";

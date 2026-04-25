@@ -31,7 +31,7 @@ namespace ATSDeploySystem.V4.SFCS_PRE
         {
             using (var connection = SQLCommunicationFunction.BuildQueryConnection())
             {
-                var sql = $"select distinct TerminalNo,TerminalStatus,Model,PN,CreateAccount,ApproveAccount from pnroutingdetails where 1=1";
+                var sql = $"select distinct TerminalNo,TerminalStatus,Model,PN,CreateAccount,ApproveAccount,DATE_FORMAT(CreateTime, '%Y-%m-%d') AS CreateTime  from pnroutingdetails where 1=1";
                 if (!select_model.Text.IsEmpty())
                 {
                     sql += " and Model = @Model";
@@ -56,13 +56,15 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                     new AntdUI.Column("TerminalStatus","狀態"),
                     new AntdUI.Column("CreateAccount","創建人"),
                     new AntdUI.Column("ApproveAccount","審核人"),
+                    new AntdUI.Column("CreateTime","創建時間"),
                     new AntdUI.Column("btns", "操作").SetFixed().SetWidth("auto"),
                 };
                 routinginfoRea.ForEach(item => {
                     item.btns = new AntdUI.CellLink[] {
                         new AntdUI.CellButton("query", "查詢明細", AntdUI.TTypeMini.Success),
                         new AntdUI.CellButton("approve", "Approve", AntdUI.TTypeMini.Primary),
-                    };
+						new AntdUI.CellButton("freeze", "Frozen", AntdUI.TTypeMini.Error),
+					};
                 });
                 table_routing.DataSource = routinginfoRea.Skip((current - 1) * pageSize).Take(pageSize).ToList();
                 pagination1.Total = routinginfoRea.Count;
@@ -122,13 +124,32 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                     connection.Execute("update pnroutingdetails set TerminalStatus='Frozen' where Model=@Model and PN=@PN  and TerminalStatus='Approved'", new { Model = data.Model, PN = data.PN });
                     connection.Execute("update pnroutingdetails set TerminalStatus='Approved' where TerminalNo=@TerminalNo and Model=@Model and PN=@PN", new { TerminalNo = data.TerminalNo, Model = data.Model, PN = data.PN });
                     HttpHelper.HttpGet(Program.SyncApiUrl + "SyncPnRouting?ver=" + data.TerminalNo);
-                    AntdUI.Message.error(this, "Approve成功！", Font);
+                    AntdUI.Message.success(this, "Approve成功！", Font);
                     button_search_Click(null, null);
 
 
                 }
             }
-        }
+			else if (e.Btn.Id == "freeze")
+			{
+				var data = (dynamic)e.Record;
+				if (data.TerminalStatus != "Approved")
+				{
+					AntdUI.Message.error(this, "只有Approved狀態的數據才能凍結！", Font);
+					return;
+				}
+				using (var connection = SQLCommunicationFunction.BuildQueryConnection())
+				{
+					connection.Open();
+					int i = connection.Execute("update pnroutingdetails set TerminalStatus='Frozen' where TerminalStatus='Approved' AND TerminalNo=@TerminalNo", new { TerminalNo = data.TerminalNo });
+					//HttpHelper.HttpGet(Program.SyncApiUrl + "SyncPnRouting?ver=" + data.TerminalNo+ "&oper=freeze");
+					AntdUI.Message.success(this, "凍結成功！", Font);
+					button_search_Click(null, null);
+
+
+				}
+			}
+		}
 
         private void pagination1_ValueChanged(object sender, PagePageEventArgs e)
         {
@@ -172,7 +193,8 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                     item.btns = new AntdUI.CellLink[] {
                         new AntdUI.CellButton("query", "查詢明細", AntdUI.TTypeMini.Success),
                         new AntdUI.CellButton("approve", "Approve", AntdUI.TTypeMini.Primary),
-                    };
+						new AntdUI.CellButton("freeze", "Freeze", AntdUI.TTypeMini.Error),
+					};
                 });
                 table1.DataSource = routinginfoRea.ToList();
             }
@@ -202,13 +224,13 @@ namespace ATSDeploySystem.V4.SFCS_PRE
                     connection.Execute("update otherscompanypnrouting set TerminalStatus='Frozen' where Mo=@Mo  and TerminalStatus='Approved'", new { Mo = data.Mo });
                     connection.Execute("update otherscompanypnrouting set TerminalStatus='Approved' where TerminalNo=@TerminalNo and Mo=@Mo", new { TerminalNo = data.TerminalNo, Mo = data.Mo });
                     HttpHelper.HttpGet(Program.SyncApiUrl + "SyncMoRouting?ver=" + data.TerminalNo);
-                    AntdUI.Message.error(this, "Approve成功！", Font);
+                    AntdUI.Message.success(this, "Approve成功！", Font);
                     button1_Click(null, null);
 
 
                 }
             }
-        }
+		}
     }
 
     public class RoutingPlus : pnroutingdetails

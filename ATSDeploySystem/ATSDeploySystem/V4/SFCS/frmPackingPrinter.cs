@@ -188,6 +188,16 @@ namespace ATSDeploySystem.V4.SFCS
                 string pn = select_pn.Text.Trim();
                 int stationNo = input_stationNo.Text.Trim().ToInt();
                 string cartonId = input_carton1.Text.Trim();
+
+                if (cartonId.IsEmpty())
+                {
+					alert1.Text = "箱號不能為空，請更換箱號";
+					alert1.Icon = AntdUI.TType.Error;
+					alert1.TextAlign = ContentAlignment.MiddleCenter;
+					Reset1();
+                    return;
+				}
+
                 carton = input_carton1.Text.Trim();
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
@@ -662,6 +672,15 @@ namespace ATSDeploySystem.V4.SFCS
                 string model = select_model.Text.Trim();
                 string pn = select_pn.Text.Trim();
                 carton = input_carton2.Text.Trim();
+
+                if (input_carton2.Text.IsEmpty())
+                {
+					alert1.Text = "箱號不能為空，請確認！！！";
+					alert1.Icon = AntdUI.TType.Error;
+					alert1.TextAlign = ContentAlignment.MiddleCenter;
+					Reset2();
+					return;
+				}
                 box = input_box2.Text.Trim();
                 using (var connection = SQLCommunicationFunction.BuildQueryConnection())
                 {
@@ -814,6 +833,10 @@ namespace ATSDeploySystem.V4.SFCS
                             shield4.Text = (shield4.Text.ToInt() - 1).ToString();
                         }
                         tran.Commit();
+                        if (NoBoxPack == 1)  //更換盒號
+                        {
+                            InitBoxPacking2();
+						}
                         alert1.Text = $"箱子：{input_carton2.Text},盒子：{input_box2.Text},SN:{sn}包裝成功！";
                         alert1.Icon = AntdUI.TType.Success;
                         alert1.TextAlign = ContentAlignment.MiddleCenter;
@@ -834,7 +857,7 @@ namespace ATSDeploySystem.V4.SFCS
                     }
                     if (flag)
                     {
-                        if (shield5.Text == "0" && shield4.Text == "0")
+                        if (shield5.Text == "0")
                         {
                             try
                             {

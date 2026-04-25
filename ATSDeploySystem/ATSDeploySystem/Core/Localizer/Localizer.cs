@@ -59,7 +59,15 @@ public class Localizer : AntdUI.ILocalization
                 return "Thiết lập máy in";
             case "PN":
                 return "mã số vật liệu";
-            default:
+			case "login":
+				return "Đăng nhập";
+			case "close":
+				return "Tắt";
+			case "account":
+				return "Tài khoản";
+			case "password":
+				return "Mật mã";
+			default:
                 return null;
         }
     }

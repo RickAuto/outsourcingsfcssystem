@@ -120,7 +120,9 @@ namespace ATSDeploySystemAPI.Controllers
                         }
                         dto.RepairRecordInfo.Id = SnowFlakeSingle.Instance.NextId();
                         dto.RepairRecordInfo.OutCompany = dto.AtsTestDetailsInfo.OutCompanyCode;
-                        db.Insertable(dto.RepairRecordInfo).ExecuteCommand();
+                        dto.RepairRecordInfo.Stage = dto.AtsTestDetailsInfo.StationID;
+						dto.RepairRecordInfo.Station = dto.AtsTestDetailsInfo.StationName;
+						db.Insertable(dto.RepairRecordInfo).ExecuteCommand();
                     }
                     db.CommitTran();
                 }

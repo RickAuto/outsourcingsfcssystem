@@ -1,0 +1,276 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|e:\\2.source_code\\14.git_job\\outsourcingsfcssystem_new\\atsdeploysystem\\atsdeploysystem\\v4\\sfcs\\frminputstation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\sfcs\\frminputstation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\v4\\sfcs\\frminputstation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\sfcs\\frminputstation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\v4\\sfcs\\frmpackingprinter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\sfcs\\frmpackingprinter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\app.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\v4\\login\\externallogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\login\\externallogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\v4\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\v4\\login\\externallogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\login\\externallogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\v4\\report\\frmprinterrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\v4\\report\\frmprinterrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\packages.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\core\\helper\\inihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\core\\helper\\inihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystem\\core\\helper\\ftphelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D8945F73-1741-43C4-A7DA-71716531C4A6}|ATSDeploySystem\\ATSDeploySystem.csproj|solutionrelative:atsdeploysystem\\core\\helper\\ftphelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystemapi\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|solutionrelative:atsdeploysystemapi\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystemapi\\areas\\helppage\\xmldocumentationprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|solutionrelative:atsdeploysystemapi\\areas\\helppage\\xmldocumentationprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystemapi\\app_start\\filterconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|solutionrelative:atsdeploysystemapi\\app_start\\filterconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystemapi\\web.debug.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|solutionrelative:atsdeploysystemapi\\web.debug.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\atsdeploysystemapi\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{5C4D9F2D-A819-486A-AEE8-356D06C119F4}|ATSDeploySystemAPI\\ATSDeploySystemAPI.csproj|solutionrelative:atsdeploysystemapi\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmInputStation.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T04:37:01.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmInputStation.cs [Design]",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs [Design]",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\SFCS\\frmInputStation.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T04:36:59.12Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ExternalLogin.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\Login\\ExternalLogin.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\Login\\ExternalLogin.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\Login\\ExternalLogin.cs",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\Login\\ExternalLogin.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwCkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T03:54:53.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ExternalLogin.cs [Design]",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\Login\\ExternalLogin.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\Login\\ExternalLogin.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\Login\\ExternalLogin.cs [Design]",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\Login\\ExternalLogin.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T03:54:51.133Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "frmMain.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\frmMain.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\frmMain.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\frmMain.cs",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\frmMain.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAgwFwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-25T03:47:18.233Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "App.config",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\App.config",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\App.config",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\App.config",
+              "RelativeToolTip": "ATSDeploySystem\\App.config",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAABEAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-04-25T03:02:27.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "frmPackingPrinter.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\SFCS\\frmPackingPrinter.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\SFCS\\frmPackingPrinter.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\SFCS\\frmPackingPrinter.cs",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\SFCS\\frmPackingPrinter.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAqwBgAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T10:20:08.867Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "frmPrinterRecord.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\Report\\frmPrinterRecord.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\V4\\Report\\frmPrinterRecord.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\V4\\Report\\frmPrinterRecord.cs",
+              "RelativeToolTip": "ATSDeploySystem\\V4\\Report\\frmPrinterRecord.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T10:20:00.872Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "INIHelper.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\Core\\Helper\\INIHelper.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\Core\\Helper\\INIHelper.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\Core\\Helper\\INIHelper.cs",
+              "RelativeToolTip": "ATSDeploySystem\\Core\\Helper\\INIHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T09:14:40.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FtpHelper.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\Core\\Helper\\FtpHelper.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\Core\\Helper\\FtpHelper.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\Core\\Helper\\FtpHelper.cs",
+              "RelativeToolTip": "ATSDeploySystem\\Core\\Helper\\FtpHelper.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAqwD4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T09:11:29.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "packages.config",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\packages.config",
+              "RelativeDocumentMoniker": "ATSDeploySystem\\packages.config",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystem\\packages.config",
+              "RelativeToolTip": "ATSDeploySystem\\packages.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-04-24T08:59:55.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "ATSDeploySystemAPI\\Views\\Home\\Index.cshtml",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "ATSDeploySystemAPI\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-24T08:53:18.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "XmlDocumentationProvider.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Areas\\HelpPage\\XmlDocumentationProvider.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystemAPI\\Areas\\HelpPage\\XmlDocumentationProvider.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Areas\\HelpPage\\XmlDocumentationProvider.cs",
+              "RelativeToolTip": "ATSDeploySystemAPI\\Areas\\HelpPage\\XmlDocumentationProvider.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAcwCsAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T08:27:22.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FilterConfig.cs",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\App_Start\\FilterConfig.cs",
+              "RelativeDocumentMoniker": "ATSDeploySystemAPI\\App_Start\\FilterConfig.cs",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\App_Start\\FilterConfig.cs",
+              "RelativeToolTip": "ATSDeploySystemAPI\\App_Start\\FilterConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T08:27:15.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Web.config",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Web.config",
+              "RelativeDocumentMoniker": "ATSDeploySystemAPI\\Web.config",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Web.config",
+              "RelativeToolTip": "ATSDeploySystemAPI\\Web.config",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-04-24T07:58:09.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Web.Debug.config",
+              "DocumentMoniker": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Web.Debug.config",
+              "RelativeDocumentMoniker": "ATSDeploySystemAPI\\Web.Debug.config",
+              "ToolTip": "E:\\2.Source_Code\\14.Git_Job\\outsourcingsfcssystem_new\\ATSDeploySystem\\ATSDeploySystemAPI\\Web.Debug.config",
+              "RelativeToolTip": "ATSDeploySystemAPI\\Web.Debug.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-04-24T07:58:07.142Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

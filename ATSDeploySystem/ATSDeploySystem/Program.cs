@@ -52,7 +52,10 @@ namespace ATSDeploySystem
         {
             //定义服务器信息
             Area = System.Configuration.ConfigurationManager.AppSettings["Area"];
-            Localization.DefaultLanguage = "繁體中文";
+			var lang = AntdUI.Localization.CurrentLanguage;
+			if (!lang.StartsWith("zh")) AntdUI.Localization.Provider = new Localizer();
+			else AntdUI.Localization.Provider = null;
+			AntdUI.Localization.SetLanguage(lang);
             if (Area == "VN")
             {
                 Properties.Settings.Default["ATSDeploySystem_WoService_WO"] = "http://v2haproxy_vip.wneweb.com.tw:100/sfcs_webservice/WO.asmx";

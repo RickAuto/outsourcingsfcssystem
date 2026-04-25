@@ -44,7 +44,8 @@ namespace ATSDeploySystem.V4.Other
                     new AntdUI.Column("ATSVersion","ATS版本"),
                     new AntdUI.Column("SetAccount","創建人"),
                     new AntdUI.Column("SetTime","創建時間"),
-                    new AntdUI.Column("btns", "操作").SetFixed().SetWidth("auto"),
+					new AntdUI.Column("CompanyCode","廠商"),
+					new AntdUI.Column("btns", "操作").SetFixed().SetWidth("auto"),
                 };
                 configinfoRea.ForEach(item => {
                     item.btns = new AntdUI.CellLink[] {
@@ -100,12 +101,11 @@ namespace ATSDeploySystem.V4.Other
 
                     string workFtpFile = data.ApplicationOpenFloder;
                     string outDirectory = string.Empty;
-                    var ftpSetting = connection.Query<warningdetailssettingtable>("select * from warningdetailssettingtable where FormControl='FtpConnection2' and WarningItem=@WarningItem", new { WarningItem = data.CompanyCode }).FirstOrDefault();
+                    var ftpSetting = connection.Query<warningdetailssettingtable>("select * from warningdetailssettingtable where FormControl='FtpConnection' and WarningItem=@WarningItem", new { WarningItem = data.CompanyCode }).FirstOrDefault();
 
                     if (!File.Exists(TestProgramSaveDirectory + workFtpFile + "\\Application.exe"))
                     {
                         outDirectory = TestProgramSaveDirectory + workFtpFile;
-
                         FtpHelper ftp = new FtpHelper(ftpSetting.WarningValueSet, workFtpFile , Program.FTPLoginUser, Program.FTPLoginPasswd);
                         ftp.DownloadDirectory(TestProgramSaveDirectory, workFtpFile);
                         var allFile = Directory.GetFiles(outDirectory);
@@ -113,6 +113,11 @@ namespace ATSDeploySystem.V4.Other
                         {
                             ToolHelper.ExtractZipFile(allFile[0], outDirectory);
                             File.Delete(allFile[0]);
+                        }
+                        else
+                        {
+                            AntdUI.Message.error(this, "找不到文件！", Font);
+                            return;
                         }
                     }
                     #region #. 开启ATS
@@ -131,14 +136,14 @@ namespace ATSDeploySystem.V4.Other
                 {
                     connection.Open();
                     var data = (dynamic)e.Record;
-                    string sql = "delete from otherscompanyatssetting where No=@No";
-                    connection.Execute(sql, new { No = data.No });
+                    string sql = "delete from otherscompanyatssetting where ATSVersion=@ATSVersion and CompanyCode=@CompanyCode and PN=@PN";
+                    connection.Execute(sql, new { ATSVersion = data.ATSVersion, CompanyCode = data.CompanyCode, PN = data.PN });
 
                     var dbSetting = connection.Query<warningdetailssettingtable>("select * from warningdetailssettingtable where FormControl='DbConnection' and WarningItem=@WarningItem", new { WarningItem = data.CompanyCode }).FirstOrDefault();
                     using (var dbCompany = new MySqlConnection(dbSetting.WarningValueSet))
                     {
                         dbCompany.Open();
-                        dbCompany.Execute(sql, new { No = data.No });
+                        dbCompany.Execute(sql, new { ATSVersion = data.ATSVersion, CompanyCode = data.CompanyCode, PN = data.PN });
                     }
 
                     var ftpSetting = connection.Query<warningdetailssettingtable>("select * from warningdetailssettingtable where FormControl='FtpConnection2' and WarningItem=@WarningItem", new { WarningItem = data.CompanyCode }).FirstOrDefault();

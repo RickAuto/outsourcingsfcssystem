@@ -98,7 +98,14 @@ namespace ATSDeploySystem.V4.SFCS_BACK
                         AntdUI.Message.error(this, "上一站沒有NG，無法轉維修！", Font);
                         return;
                     }
-                    repair_Record.Station = atstestdetail.StationName;
+					sql = "select count(1) from otherscompany_repair_record where Ssn=@Ssn and Status='Open'";
+                    if(connection.ExecuteScalar<int>(sql,new { Ssn = repair_Record.Ssn }, tran) > 0)
+                    {
+						AntdUI.Message.error(this, "該SSN已經打不良，請忽重複操作！", Font);
+						return;
+					}
+
+					repair_Record.Station = atstestdetail.StationName;
                     repair_Record.Stage = atstestdetail.StationID;
                     sql = $"insert into otherscompany_repair_record (Id,Ssn,CheckInTime,ErrorCode,ReasonCode,Status,CreatedTime,CreatedBy,Station,Stage,OutCompany) VALUES(@Id,@Ssn,@CheckInTime,@ErrorCode,@ReasonCode,@Status,@CreatedTime,@CreatedBy,@Station,@Stage,@OutCompany)";
                     var rowsAffected = connection.Execute(sql, repair_Record, tran);
@@ -161,11 +168,12 @@ namespace ATSDeploySystem.V4.SFCS_BACK
                         AntdUI.Message.error(this, "該SN不需要解修，請檢查！", Font);
                         return;
                     }
+					sql = "select * from otherscompanyatstestdetails where SN=@Ssn order by TestTime desc";
+					var atstestdetail = connection.QueryFirstOrDefault<otherscompanyatstestdetails>(sql, repair_Record, tran);
 
-
-                    //更新測試結果重新投入
-                    sql = "update otherscompanyatstestdetails set TestResult='Rework'  where SN=@Ssn";
-                    connection.Execute(sql, repair_Record, tran);
+					//更新測試結果重新投入
+					sql = "update otherscompanyatstestdetails set TestResult='Rework' where No=@No";
+                    connection.Execute(sql, new { NO = atstestdetail.No }, tran);
 
                     tran.Commit();
                     AntdUI.Message.success(this, "解修成功！", Font);
